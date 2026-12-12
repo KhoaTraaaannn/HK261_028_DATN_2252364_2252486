@@ -1,0 +1,369 @@
+\chapter{Implementation}
+\label{chap:implementation}
+
+\section{Technology Selection}
+\label{sec:impl-stack}
+
+Turning the design in Chapter 5 into working hospital software meant picking tools that keep 24/7 shift rules predictable under load without creating unnecessary operational overhead for a small engineering team. Below we summarize the exact runtime stack verified from both workspace \texttt{package.json} manifests and explain why each layer was chosen.
+
+\paragraph*{Core Backend and API.}
+\begin{itemize}
+    \item \textbf{Runtime and Framework:} Node.js with Express~4.21 (\texttt{express \^{}4.21.2}) organized as a layered modular monolith (\texttt{routes -> controllers -> services -> db}).
+    \item \textbf{Schema Validation:} Zod~3.25 (\texttt{zod \^{}3.25.76}) executed via request-validation middleware before controller logic runs.
+    \item \textbf{Authentication and Session Security:} \texttt{jsonwebtoken}~9.0, \texttt{bcryptjs}~2.4, and \texttt{cookie-parser}~1.4 storing signed tokens in \texttt{HttpOnly; SameSite=Lax} session cookies with a 3-hour TTL (\texttt{maxAge = 10,800,000~ms}).
+    \item \textbf{API Hardening and Documentation:} Helmet~8.3, \texttt{express-rate-limit}~8.7, dynamic CORS origin checks, 1~MB JSON/URL-encoded payload caps, and interactive Swagger/OpenAPI documentation via \texttt{swagger-ui-express}~5.0 at \texttt{/api-docs}.
+\end{itemize}
+\textbf{Rationale:} Node.js and Express were selected because the backend primarily exposes REST APIs and coordinates business logic across hospital HR modules, rather than performing long-running CPU-intensive tasks. Express provides a lightweight middleware-based structure that allows authentication (\texttt{verifyToken}), role checks (\texttt{requireRole}), and Zod validation to be applied consistently at the route level. Using JavaScript across the frontend and backend also reduces the learning and maintenance overhead for a small development team.
+
+\paragraph*{Database and Concurrency Layer.}
+\begin{itemize}
+    \item \textbf{Relational Engine:} MySQL~8.0 (deployed cleanly on managed MySQL-compatible cloud engines over TLS~1.2+).
+    \item \textbf{Database Driver:} \texttt{mysql2/promise}~3.12 with a shared connection pool configured with \texttt{utf8mb4}, \texttt{dateStrings: true}, and 100\% parameterized placeholders (\texttt{?}).
+    \item \textbf{Transaction Discipline:} Explicit \texttt{BEGIN / COMMIT / ROLLBACK} blocks and \texttt{SELECT ... FOR UPDATE} row locking in critical operations such as payroll, attendance, shift management, and surge dispatch, where concurrent updates must be coordinated.
+\end{itemize}
+\textbf{Rationale:} MySQL was selected because the system manages structured and highly related hospital workforce data, including staff records, shifts, attendance, leave, and payroll. Its transactional capabilities support consistency when multiple users update shared records concurrently. We use parameterized \texttt{mysql2/promise} queries instead of a full ORM to retain direct control over SQL statements, row-level locking, and query behavior. The \texttt{dateStrings: true} option also keeps database date/time values as strings, allowing the application to handle timezone conversion explicitly. Table~\ref{tab:impl-sql-vs-orm} summarizes the engineering trade-offs behind this decision.
+
+\begin{table}[H]
+\centering
+\caption{Implementation Trade-Off: Parameterized \texttt{mysql2/promise} Pool vs.\ Full ORM (Prisma / Sequelize)}
+\label{tab:impl-sql-vs-orm}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Evaluation Criterion} & \textbf{Parameterized \texttt{mysql2/promise} (Selected)} & \textbf{Full ORM (Prisma / Sequelize)} \\ \hline
+Explicit Row Locking & Direct SQL support for \texttt{SELECT ... FOR UPDATE} inside multi-table ACID transactions (leave quotas, payroll runs). & Often requires raw SQL escape hatches or engine-specific locking plugins to avoid race conditions. \\ \hline
+Query Predictability & Exact SQL statements are visible in services; no hidden N+1 queries or unexpected JOIN expansions during surge lookup. & Lazy/eager relation loading can silently degrade latency on dense roster and attendance joins. \\ \hline
+Deadlock Debugging & InnoDB lock contention (\texttt{errno 1213}) maps directly to the exact SQL statement and index. & Generated SQL adds an extra translation layer when diagnosing lock ordering under concurrency. \\ \hline
+Timestamp Fidelity & Setting \texttt{dateStrings: true} returns raw \texttt{YYYY-MM-DD HH:mm:ss} strings, avoiding UTC/GMT+7 shift drift. & Automatic JS \texttt{Date} hydration frequently shifts overnight clinical duties across midnight boundaries. \\ \hline
+Serverless Footprint & Minimal bundle size and near-zero cold-start overhead on Vercel serverless functions (\texttt{api/index.js}). & Heavy generated query engines increase cold-start latency and deployment artifact size. \\ \hline
+Best Fit & Fixed relational hospital schema with tight transactional locking and explicit audit queries. & Rapidly shifting schemas where auto-generated CRUD scaffolding outweighs SQL-level lock control. \\ \hline
+\end{tabularx}
+\end{table}
+
+\paragraph*{Frontend Client Application.}
+\begin{itemize}
+    \item \textbf{UI Framework and Build Tool:} React~18.3, TypeScript~5.5, Vite~5.4, and React Router~v6 (\texttt{6.26}).
+    \item \textbf{Server and Client State:} TanStack Query~v5 (\texttt{5.51}) for server-state caching and invalidation; Zustand~4.5 for lightweight authentication session state and bilingual preference (\texttt{VI/EN}).
+    \item \textbf{Forms, Styling, and Iconography:} React Hook Form~7.52, Zod~3.23, React-Bootstrap~2.10, Axios~1.7, and \texttt{lucide-react}~0.428 SVG icons (zero emoji in clinical screens).
+\end{itemize}
+\textbf{Rationale:} Most state in a workforce portal is server state---shifts, attendance logs, leave queues, and payslips---so TanStack Query replaces manual Redux boilerplate with query keys (\texttt{['shifts']}, \texttt{['attendance']}, \texttt{['payroll']}) and automatic refetching after mutations. Zustand remains intentionally minimal for cross-cutting UI state. React was chosen to support reusable interfaces across the system's multiple HR modules, while TypeScript helps detect type-related errors during development. Vite provides a lightweight development and build workflow, which is suitable for the project's frontend development needs.
+
+\begin{table}[H]
+\centering
+\caption{Technology and Implementation Rationale Matrix}
+\label{tab:impl-tech-matrix}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Subsystem} & \textbf{Chosen Technology} & \textbf{Evaluated Alternatives \& Technical/Economic Rationale} \\ \hline
+Request Validation & Zod~3.25 (\texttt{validateRequest})~\cite{ref19} & Chosen over Joi and \texttt{express-validator} so TypeScript-first schema definitions align cleanly across client forms and Express validators with zero duplicated error-mapping boilerplate. \\ \hline
+Excel Schedule \& Payroll Exchange & Native UTF-8 BOM CSV (\texttt{rosterCsv.ts}, \texttt{payrollCsv.ts})~\cite{ref17} & Chosen over \texttt{xlsx} / \texttt{exceljs} (high memory/bundle cost): zero external runtime dependencies, zero new supply-chain CVEs, lossless Vietnamese diacritics in Excel via \texttt{\textbackslash uFEFF}, and strict formula-injection neutralization. \\ \hline
+Draft Recovery Persistence & Browser \texttt{localStorage} + Server Snapshot Token~\cite{ref18,ref21} & Chosen over persistent backend draft tables: synchronous zero-latency local saves recover unsaved Deliberate Review states after unexpected tab close while \texttt{STALE\_PREVIEW} (\texttt{409}) blocks stale commits if ward shifts changed on server. \\ \hline
+24/7 Duty Optimization & Deterministic Combinatorial CSP Solver~\cite{ref14,ref15} & Chosen over external AI/LLM APIs: guarantees \texttt{0} constraint hallucinations, sub-60~ms CPU execution inside serverless limits, and zero per-token operational expenditure (detailed in Section~\ref{sec:why-no-ai}). \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Core Clinical and Workforce Modules}
+\label{sec:impl-features}
+
+Hospital HRMS is built in two tightly integrated layers: full baseline coverage of all 28 functional requirements from Chapter~3 (\texttt{FR1--FR28}), and four core clinical-workflow subsystems that address 24/7 hospital scheduling, emergency surge response, elastic shift overrun with immutable handovers, and two-tier leave/payroll processing.
+
+\subsection{Baseline Functional Coverage (\texttt{FR1--FR28}) and Role-Based Access Control}
+
+Table~\ref{tab:impl-module-map} maps all ten in-scope modules to their Chapter~3 requirements, frontend pages, and backend services. Every protected API route sits behind \texttt{verifyToken} (\texttt{backend/src/middlewares/authMiddleware.js}), which checks the \texttt{HttpOnly} session cookie (\texttt{req.cookies.token}) first and falls back to \texttt{Authorization: Bearer} headers for automated tests. Invalid or expired cookies are cleared immediately with \texttt{httpOnly: true} and \texttt{sameSite: 'lax'}.\\
+
+This centralized authentication approach was selected to ensure that all protected endpoints apply the same token verification process, reducing duplicated security logic across modules. The \texttt{HttpOnly} cookie is used for browser-based sessions to prevent client-side JavaScript from directly accessing the authentication token, while the Bearer token
+fallback supports automated API testing.\\
+
+To keep authorization consistent across the 17 hospital roles stored in the \texttt{Roles} table, both workspaces share a centralized \texttt{ROLE\_GROUPS} contract (\texttt{backend/src/constants/roles.js} and \texttt{frontend/src/constants/roles.ts}). Rather than collapsing staff into coarse admin-versus-user buckets, \texttt{ROLE\_GROUPS} enforces strict separation of duties: \texttt{PAYROLL\_OPERATORS} allows \texttt{ACCOUNTANT} and \texttt{HR\_STAFF} to export attendance sheets and import accounting CSV reconciliation files, whereas \texttt{PAYROLL\_APPROVERS} excludes both roles so only executive leadership or HR managers can lock disbursement or edit base pay rates. Similarly, \texttt{DEPARTMENT\_LEADERS} (\texttt{DEPARTMENT\_HEAD}, \texttt{CHIEF\_NURSE}) are scoped to their own \texttt{department\_code}, and personal endpoints cross-check requested IDs against \texttt{req.user.employee\_code} to block Insecure Direct Object Reference (IDOR) tampering with HTTP~\texttt{403}.\\
+
+This permission structure was chosen to reflect the actual separation of responsibilities in hospital operations. In particular, separating payroll preparation from payroll approval helps prevent conflicting responsibilities, while department-level and employee-level ownership checks ensure that users can only access records within their authorized scope. This provides more granular access control than a simple administrator-versus-user model.
+
+
+
+\begin{table}[H]
+\centering
+\caption{Implementation Mapping Across All 10 In-Scope Modules (\texttt{FR1--FR28})}
+\label{tab:impl-module-map}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|c|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Module} & \textbf{Req.} & \textbf{Frontend Pages} & \textbf{Backend Services \& Core Capabilities} \\ \hline
+Account \& RBAC & FR1--3 & \texttt{Login}, \texttt{SystemManagement} & \texttt{authService}, \texttt{adminService}, \texttt{auditService}: HttpOnly JWT auth, account lock/reset, IAM audit logs, \texttt{ROLE\_GROUPS}. \\ \hline
+Employee \& CCHN & FR4--6 & \texttt{StaffDirectory}, \texttt{PersonalInformation} & \texttt{employeeService}, \texttt{departmentService}: dossiers, emergency contacts, 90-day medical license (CCHN) renewal tracking. \\ \hline
+HR Administration & FR7--8 & \texttt{HRManagement} & \texttt{hrService}: labor contracts, BHXH/BHYT insurance, commendations, discipline, salary increments. \\ \hline
+Shift Rostering & FR9--10 & \texttt{ShiftRostering} & \texttt{shiftService}, \texttt{rosterOptimizerService}: Google Calendar grid, batch scheduling, 24/7 auto-rotation studio. \\ \hline
+Attendance \& Overrun & FR11--12 & \texttt{AttendanceClock} & \texttt{attendanceService}, \texttt{shiftService}: shift clock-in/out, late >15m flag, elastic overrun tiers, clock concurrency lock. \\ \hline
+Leave Management & FR13--15 & \texttt{TimeOffLeaves}, \texttt{HRManagement} & \texttt{leaveService}: annual balance checks, strict two-tier approval, ACID quota deduction. \\ \hline
+Payroll (VND) & FR16--18 & \texttt{PayrollManagement} & \texttt{payrollService}: VND base/night/OT pay, \texttt{SELECT FOR UPDATE} locking, Accountant CSV export/import, print isolation. \\ \hline
+Tasks \& Handovers & FR19--22 & \texttt{DailyTasks}, \texttt{DailyBriefings}, \texttt{ShiftHandovers} & \texttt{taskService}, \texttt{handoverService}: daily tasks, hospital/ward briefings, checklists, immutable handover sign-off. \\ \hline
+Surge Dispatch & FR23--24 & {\scriptsize\texttt{SurgeDispatchModal}}, {\scriptsize\texttt{ActiveSurgeAlertBanner}} & \texttt{surgeIntelligenceService}, \texttt{surgeDispatchService}: 5 Hard Gates, \texttt{T1--T4} tiers, Domino Guard, auto-failover. \\ \hline
+KPI \& Notifications & FR25--28 & \texttt{Notifications}, \texttt{Settings}, \texttt{PersonalInformation} & \texttt{kpiService}, \texttt{notificationService}: 6-group monthly KPI calculation, manual review, unread alerts, VI/EN settings. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{24/7 Clinical Roster Optimization Engine}
+
+Manual ward scheduling routinely breaks down over rest-interval fatigue, expired practicing licenses, and uneven night-duty rotation. We paired a Google Calendar-style scheduling interface (\texttt{ShiftRostering.tsx} supporting Week, Month, and Agenda views, a 24-hour ruler centered at 07:00, and clean unscheduled grid cells) with \texttt{rosterOptimizerService.js}. Single-shift scheduling in \texttt{shiftController.js} also supports ward delegation: department heads approve directly, while delegated ward secretaries listed in \texttt{Department\_Roster\_Delegations} submit drafts in \texttt{PENDING\_APPROVAL} state for batch sign-off.\\
+
+The calendar-based interface was chosen because hospital coordinators need to manage shifts across multiple days and weeks while quickly identifying staffing gaps and scheduling conflicts. Providing Week, Month, and Agenda views allows the same roster data to be inspected at different planning levels. The delegation mechanism also supports work distribution between department heads and ward secretaries without removing the department head's final approval responsibility.\\
+
+For multi-week planning, coordinators operate the upgraded 24/7 Automatic Shift Rotation System, built around five coordinated capabilities rather than one-click blind auto-assignment:
+\begin{enumerate}
+    \item \textbf{Structured Policy Constraints (\texttt{policy\_constraints}):} Coordinators configure per-staff monthly night caps, consecutive-night limits, strict 11-hour non-night turnarounds, priority shift pinning (\texttt{pin\_staff\_shifts}), date/shift exclusions (\texttt{avoid\_staff\_dates}), role minimums (\texttt{DOCTOR}, \texttt{NURSE}, \texttt{TECHNICIAN}), and either a \texttt{3-Shift / 4-Crew} clinical model (07:00--14:00, 14:00--21:00, 21:00--07:00) or \texttt{2-Shift / 3-Crew} extended model (10h day / 14h night) over a horizon up to 90 days.
+    \item \textbf{Four-Phase Deterministic CSP Engine:} Inside \texttt{rosterOptimizerService.js}, the solver executes four deterministic phases~\cite{ref15}: (0) honor fixed policy pins, (1) fill open slots using Dynamic Minimum Remaining Values (MRV) prioritized by tightest feasible clinician domain and \textbf{Least Constraining Value (LCV)} lookahead minimizing future 24h/11h fatigue conflicts across bidirectional lookahead/lookbehind borders, (2) apply \textbf{1-Hop Ejection Chain Repair} to re-home movable duties and eliminate unfilled gaps, and (3) perform \textbf{Bounded Same-Role 2-Opt Swaps} strictly lowering night-shift standard deviation without violating CCHN or rest guards. Independent post-solve auditing (\texttt{verifyRosterInvariants}) eliminates hardcoded assumptions.
+    \item \textbf{Human-Gated Deliberate Review:} Generated assignments enter an explicit \texttt{PENDING\_REVIEW} queue inside the vertically and horizontally scrollable review table of \texttt{DeliberateRosterReviewTab.tsx} (\texttt{sticky-top} headers) paired with counterfactual rationale strings (\texttt{decision\_explanations}). Supervisors can inspect why clinicians were skipped or swapped, apply role-filtered manual clinician substitutions, and must clear all \texttt{PENDING\_REVIEW} rows and hard alerts before publication.
+    \item \textbf{Browser Crash Recovery \& Excel UTF-8 BOM CSV Round-Trip:} Uncommitted configurations, review statuses, and edits persist continuously to scoped \texttt{localStorage} (\texttt{useRosterDraftStorage.ts}, flushing on \texttt{beforeunload}/\texttt{pagehide}) so accidental tab closures offer one-click draft resumption without extra backend draft tables. Supervisors can also export sheets to Excel via UTF-8 BOM CSV (\texttt{rosterCsv.ts}), edit staff assignments offline, and upload back for instant server invariant verification (\texttt{POST /api/shifts/validate-draft}), guarded on commit by \texttt{409 STALE\_PREVIEW}~\cite{ref21}.
+    \item \textbf{Role-Adapted Workspace \& 3-Scenario Benchmark Lab:} HR operators launch the full-width workspace tab at \texttt{/hr?tab=roster\_studio} while department heads retain the fast popup modal on \texttt{/shifts} (\texttt{RosterStudioWorkspace.tsx}), with \texttt{ScenarioBenchmarkLab.tsx} comparing \texttt{S0--S3} against current ward conditions and standardized benchmarks while omitting decorative coverage/fairness cards from operational views.
+\end{enumerate}
+
+\subsubsection{Rationale for Deterministic Scheduling with Deliberate Action Instead of AI/LLM Integration}
+\label{sec:why-no-ai}
+
+Rather than embedding generative Large Language Models (LLMs) or external AI APIs into 24/7 clinical rostering, HRMS-WPT deliberately couples a combinatorial Constraint Satisfaction Problem (CSP) solver with human-gated Deliberate Action review. This architectural boundary rests strictly on engineering correctness and economic sustainability:
+\begin{enumerate}
+    \item \textbf{Deterministic Hard-Constraint Guarantee:} Hospital rostering is a binary feasibility problem over hard operational gates (valid \texttt{VERIFIED} CCHN on shift date, half-day/full leave exclusion, single-clinician mutual exclusion, and bidirectional 24-hour post-night rest). An LLM samples tokens probabilistically and can hallucinate valid-looking schedules that silently assign an exhausted or expired clinician; a combinatorial CSP solver enforces exact mathematical feasibility on every single slot.
+    \item \textbf{Predictable Sub-60~ms Compute Under Serverless Budgets:} On standard serverless CPU functions, network round-trips to hosted LLM APIs typically incur \texttt{2--8~s} latency and risk hitting cold-start/gateway timeouts on 14-day or 90-day schedules. Our in-memory \texttt{MRV + LCV + Ejection + 2-Opt} solver completes 126-slot optimization and benchmark comparisons in \texttt{19.21--55.06~ms} (Chapter~\ref{chap:system-testing}).
+    \item \textbf{Zero Marginal Inference Cost and Reproducible Verification:} Running deterministic algorithms incurs \texttt{\$0} marginal per-schedule cost versus recurring per-token LLM billing for preview iterations and CSV re-checks, requires no API key provisioning, produces exact unit-testable assertions inside automated Jest pipelines without prompt drift, and remains fully maintainable by a two-engineer team.
+    \item \textbf{Auditable Explainability Without Black-Box Heuristics:} When a primary team clinician is skipped or rebalanced, supervisors read concrete counterfactual metrics computed directly from \texttt{hrm\_db} (exact CCHN expiration date, overlapping leave window, or rolling 30-day night count) and explic
+\end{enumerate}
+\subsection{Emergency Surge Dispatch Command Center}
+
+When an emergency ward overload or sudden absence occurs, supervisors cannot rely on opaque black-box scores or manual phone trees. Our surge engine separates candidate evaluation (\texttt{surgeIntelligenceService.js}) from live dispatch execution (\texttt{surgeDispatchService.js}) and exposes both through \texttt{SurgeDispatchModal.tsx} and the global \texttt{ActiveSurgeAlertBanner.tsx}.\\
+
+Every candidate lookup follows the auditable pipeline shown in Algorithm~\ref{alg:surge-dispatch}. Level~1 departmental shortages isolate intra-department staff strictly, while Level~2 / Code Red escalations expand to inter-department pools and attach a Domino Impact Guard warning whenever pulling a clinician would push their home ward below minimum safe staffing. Candidates passing all five Hard Gates are ranked by a transparent lexicographic tier order (\texttt{T1} through \texttt{T4}); staff exceeding the 200-hour annual overtime ceiling are explicitly demoted below compliant peers in the same tier. Once launched, the selected clinician receives a live countdown banner to accept (automatically creating the emergency shift) or decline (triggering Zero-Wait Auto-Failover to the next ranked peer). To eliminate MySQL InnoDB gap-lock deadlocks (\texttt{errno 1213}) under concurrent clicks, writes serialize on \texttt{withDepartmentLock} and map lock contention cleanly to HTTP~\texttt{409 Conflict}.\\
+
+The dispatch mechanism was designed to prioritize patient safety and operational continuity over simply selecting the most available clinician. The five Hard Gates ensure that candidates satisfy essential clinical and scheduling requirements before ranking, while the tier-based ordering provides a transparent basis for comparing eligible staff. The Domino Impact Guard was introduced to prevent emergency staffing in one department from creating unsafe shortages in another. Furthermore, the Zero-Wait Auto-Failover mechanism reduces manual coordination delays when a candidate declines or fails to respond, helping maintain continuity during urgent staffing situations. Serializing concurrent write operations by department also prevents conflicting dispatch updates when multiple supervisors initiate or respond to dispatches simultaneously.
+
+
+\begin{algorithm}[H]
+\footnotesize
+\SetAlgoLined
+\KwIn{Target dept $D$, level $L \in \{\text{L1}, \text{L2}, \text{CodeRed}\}$, window $[t_s, t_e]$}
+\KwOut{Ranked pool $R$ or active dispatch session $S$}
+Acquire mutex \texttt{withDepartmentLock($D$)} for write operations\;
+Filter universe $U$: intra-dept if $L = \text{L1}$, hospital-wide otherwise\;
+\ForEach{clinician $c \in U$}{
+    Check 5 Hard Gates: shift overlap, leave, \texttt{VERIFIED} CCHN, role, rest\;
+    \If{$c$ violates any Hard Gate}{exclude $c$ with explicit reason\;}
+    Assign tier $\tau(c) \in \{\text{T1}, \text{T2}, \text{T3}, \text{T4}\}$ and check 200h annual OT cap\;
+    \If{$c.\text{annual\_ot} > 200\text{h}$}{demote $c$ below compliant peers and attach OT flag\;}
+    Attach Domino Impact Guard flag if donor dept drops below floor\;
+}
+Sort surviving staff by $(\text{tier}, \text{ot\_compliant}, \text{recent\_workload})$ into $R$\;
+Persist session $S$, notify top candidate, enable \texttt{/self-respond} failover\;
+\caption{Emergency Surge Candidate Ranking and Concurrency-Safe Dispatch}
+\label{alg:surge-dispatch}
+\end{algorithm}
+
+\subsection{Attendance, Elastic Shift Overrun, and Immutable Handovers}
+
+Clinical care rarely stops on the minute when a patient deteriorates near shift change. In \texttt{attendanceService.js} and \texttt{shiftService.js}, clock-in checks shift ownership (blocking forged \texttt{staff\_id} with \texttt{403} unless the caller belongs to HR or department leadership, and serializing parallel punches via \texttt{withStaffClockLock}) and flags arrivals more than 15 minutes past shift start as \texttt{LATE}. On clock-out, late departures are classified automatically by clinical overrun thresholds: up to 30 minutes is \texttt{AUTO\_APPROVED}; 31 to 360 minutes enters \texttt{PENDING\_APPROVAL} for supervisor verification with a mandatory clinical reason; and anything exceeding 360 minutes (6 hours) attaches an abnormal overrun warning flag. Approved overrun settlements lock \texttt{overtime\_settled\_run\_id} against silent post-payroll modification, whereas supervisor rejection zeros \texttt{overtime\_minutes} and never silently re-opens on re-clock-out.\\
+
+Shift continuity is recorded in \texttt{handoverService.js} (\texttt{ShiftHandovers.tsx} and \texttt{DailyBriefings.tsx}, where hospital and ward briefings are persisted as categorized handover records under \texttt{HOSPITAL\_BRIEFING} and \texttt{DEPT\_BRIEFING}). Three state-machine guards protect medical accountability: an author cannot sign off their own report (\texttt{logged\_by === acknowledged\_by} returns \texttt{400 Bad Request}); if an underlying shift is cancelled or rescheduled (e.g., via approved leave or \texttt{PATCH /api/shifts/:id}), uncompleted handovers are flagged \texttt{is\_stale = TRUE} (while completed logs stay immutable) and blocked from signing with \texttt{409 HANDOVER\_STALE\_OR\_SHIFT\_CANCELLED}; and once the incoming clinician acknowledges the record (\texttt{COMPLETED}), any edit or delete attempt is rejected with \texttt{409 Conflict}.\\
+
+These mechanisms were designed to accommodate the unpredictable nature of clinical work while maintaining attendance accountability. The tiered overrun policy distinguishes short delays in shift completion from extended cases that require supervisor review, avoiding unnecessary approval steps for minor overruns while ensuring that longer extensions have documented clinical reasons. Staff ownership checks and clock-operation serialization also help prevent unauthorized or conflicting attendance records. For handovers, separating report creation from acknowledgment ensures that the outgoing clinician cannot independently confirm their own handover, while locking completed records preserves the acknowledged information as an accountable reference for subsequent shifts. 
+
+
+
+\subsection{Two-Tier Leave Approval and Monthly VND Payroll}
+
+Leave and payroll defects directly impact staff trust and financial audits. \texttt{leaveService.js} enforces a strict two-stage state machine (\texttt{PENDING -> DEPT\_APPROVED -> APPROVED}) so HR cannot skip Department Head sign-off and Department Heads cannot approve requests outside their own \texttt{department\_code}. Final HR confirmation runs inside an ACID database transaction (\texttt{SELECT ... FOR UPDATE})~\cite{ref16} checking remaining leave days, incrementing \texttt{Leave\_Balances.used\_days}, evaluating shift conflicts with half-day awareness (\texttt{FIRST\_HALF} \texttt{07:00--12:30} vs.\ \texttt{SECOND\_HALF} \texttt{13:30--21:00}, ensuring daytime half-day leave never falsely cancels an overnight \texttt{21:00--07:00} duty), failing overlaps against attended/active shifts with \texttt{409}, automatically cancelling unworked \texttt{SCHEDULED} overlaps while flagging dependent KPI rows (\texttt{REVIEW\_STALE}) and uncompleted handovers, and rejecting mutations on finalized rows with \texttt{409 Conflict}.
+
+In \texttt{payrollService.js} (\texttt{PayrollManagement.tsx}), monthly VND compensation derives statutory night hours accurately in wall-clock across \texttt{22:00--06:00} boundaries via \texttt{nightHours.js} and strictly pays \texttt{0~VND} when no attendance exists (eliminating synthetic baseline fallbacks). Runs support configurable \texttt{attendance\_cutoff\_at} timestamps that defer late overnight clock-outs to the next cycle, split settlement locks across \texttt{settled\_run\_id} (base + night differential) and \texttt{overtime\_settled\_run\_id} (allowing retroactive overrun approvals to pay cleanly as deltas without doubling base hours), and atomically release settlement locks when an unfinalized run transitions to \texttt{CANCELLED}. Critical mutations run under \texttt{SELECT ... FOR UPDATE} row locks: empty runs with zero payslips cannot be approved (\texttt{400}), completed cycles cannot revert (\texttt{409}), and adding a new primary direct-deposit account atomically clears the prior \texttt{is\_primary} flag. Accounting staff (\texttt{ACCOUNTANT}) export structured UTF-8 BOM CSV work logs (\texttt{payrollCsv.ts}) and import reconciled settlement sheets before \texttt{PAYROLL\_APPROVERS} finalize disbursement; individual payslips print cleanly through isolated \texttt{@media print} rules.
+
+
+The two-tier leave approval process was selected to maintain separation of responsibilities between department-level supervision and HR administration. Department Heads can verify operational suitability within their departments, while HR performs the final administrative confirmation and balance update. Executing the final confirmation within a database transaction helps ensure that the approval and leave-balance changes remain consistent. For payroll, row-level locking and irreversible finalized states were chosen to protect financial records from conflicting concurrent updates and accidental changes after a payroll cycle has been completed. Separating payroll preparation, CSV reconciliation, and final disbursement approval also provides clearer accountability across accounting and management roles.
+
+
+\begin{table}[H]
+\centering
+\caption{Implemented Engineering Deviations and Hardening Enhancements Beyond Baseline SRS}
+\label{tab:impl-deviations}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Area} & \textbf{Implemented Upgrade} & \textbf{Operational Justification} \\ \hline
+HR \& Rostering Workspace & Moved full-width rostering workspace to \texttt{/hr?tab=roster\_studio} while keeping the popup modal on \texttt{/shifts} for department heads; removed redundant \textit{Total Disbursed Payroll} and summary score cards. & Gives HR full-screen scrollable review space for large ward rosters without cramping ward supervisors' quick modal workflow or mixing static pay rates with monthly cash totals. \\ \hline
+Rostering Review & Replaced 1-click blind auto-commit with Deliberate \texttt{PENDING\_REVIEW}, Excel BOM CSV round-trip, and browser crash recovery. & Gives supervisors item-level scrollable inspection and offline spreadsheet review with zero extra server draft tables and strict \texttt{STALE\_PREVIEW} safety. \\ \hline
+Payroll Accounting & Added \texttt{attendance\_cutoff\_at}, separate OT settlement FK, and \texttt{CANCELLED} lock release. & Eliminates double-payment or dropped overnight shift pay across monthly cutoffs and retroactive emergency overrun approvals. \\ \hline
+\end{tabularx}
+\end{table}
+
+
+
+\section{Source Code Structure}
+\label{sec:impl-structure}
+
+The repository is split into two cleanly separated workspaces at the root (\texttt{frontend/} and \texttt{backend/}), plus a thin serverless bridge (\texttt{api/index.js}) for cloud delivery.
+
+\paragraph*{Frontend (\texttt{frontend/src/}).}
+Built as a single Vite + React + TypeScript application serving role-tailored navigation rails (\texttt{Sidebar.tsx}) and route guards (\texttt{ProtectedRoute.tsx}):
+\begin{itemize}
+    \item \texttt{api/} --- Shared Axios client configured with \texttt{withCredentials: true} for HttpOnly cookies and typed resource modules per backend domain.
+    \item \texttt{components/} --- Layout shell (\texttt{MainLayout}, \texttt{Sidebar}, \texttt{TopNav}), \texttt{ProtectedRoute}, \texttt{ErrorBoundary}, \texttt{ActiveSurgeAlertBanner}, and \texttt{SurgeDispatchModal}.
+    \item \texttt{constants/} --- Centralized \texttt{ROLE\_GROUPS} and \texttt{hasAnyRole} helpers mirrored from the backend contract.
+    \item \texttt{i18n/} --- Bilingual Vietnamese/English dictionary (\texttt{translations.ts}) and \texttt{useTranslation} hook.
+    \item \texttt{pages/} --- 15 lazy-loaded operational pages (\texttt{Dashboard}, \texttt{ShiftRostering}, \texttt{AttendanceClock}, \texttt{ShiftHandovers}, \texttt{DailyBriefings}, \texttt{DailyTasks}, \texttt{TimeOffLeaves}, \texttt{PayrollManagement}, \texttt{StaffDirectory}, \texttt{PersonalInformation}, \texttt{HRManagement}, \texttt{SystemManagement}, \texttt{Notifications}, \texttt{Settings}, \texttt{Login}).
+    \item \texttt{store/} --- Lightweight Zustand store (\texttt{authStore.ts}) for active user role and session hydration.
+\end{itemize}
+
+\paragraph*{Backend (\texttt{backend/src/}).}
+Follows a cohesive MVC modular monolith so domain services stay unit-testable without HTTP coupling:
+\begin{itemize}
+    \item \texttt{constants/} --- Centralized \texttt{roles.js} defining all 13 \texttt{ROLE\_GROUPS} permission sets across the 17 hospital roles.
+    \item \texttt{middlewares/} --- \texttt{verifyToken}, \texttt{requireRole}, Zod \texttt{validateRequest} wrapper, and rate limiters.
+    \item \texttt{routes/} --- 16 domain route modules (128 handlers) mounted under both \texttt{/api/*} and \texttt{/api/v1/*} inside \texttt{routes/index.js} (alongside 4 root \texttt{/licenses} aliases).
+    \item \texttt{controllers/} --- 14 thin HTTP adapters translating service results and domain errors into standard HTTP codes.
+    \item \texttt{services/} --- 17 domain services encapsulating scheduling optimization, surge intelligence, overrun rules, handover immutability, leave transactions, payroll locking, KPI scoring, and audit logging.
+    \item \texttt{validations/} --- 11 Zod validation modules verifying request params, queries, and bodies before controller execution.
+    \item \texttt{metrics/} --- \texttt{metricsRegistry.js} collecting HTTP latency histograms and live database pool gauges for Prometheus.
+\end{itemize}
+
+Every API endpoint returns a consistent JSON envelope (\texttt{\{ success, data, message \}}) with standard HTTP semantics (\texttt{200/201}, \texttt{400}, \texttt{401}, \texttt{403}, \texttt{404}, \texttt{409}, \texttt{500}), allowing the frontend Axios interceptor and TanStack Query hooks to handle errors uniformly.
+
+\section{RESTful API Implementation}
+\label{sec:impl-api}
+
+Tables~\ref{tab:impl-api-clinical} and~\ref{tab:impl-api-hr} document the exact implemented route modules, representative paths, HTTP methods, and responsibilities verified directly against \texttt{backend/src/routes/*.js}. All business modules are mounted identically under \texttt{/api/*} and \texttt{/api/v1/*}, while \texttt{healthRoutes.js} mounts liveness and telemetry endpoints (\texttt{/health} and \texttt{/metrics}) at the server root.
+
+\begin{table}[H]
+\centering
+\caption{Core Clinical Operations REST APIs (5 Route Modules, 42 Handlers)}
+\label{tab:impl-api-clinical}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Route Module} & \textbf{Key Endpoints} & \textbf{Methods} & \textbf{Core Responsibilities} \\ \hline
+{\scriptsize\texttt{shiftRoutes.js}} (14 handlers) & {\scriptsize\path{/api/shifts}, \path{/batch}, \path{/auto-rotate}, \path{/approve-batch}, \path{/departments/:code/delegate}, \path{/:id/overrun}, \path{/overrun/pending}, \path{/fill-gap/candidates}} & GET, POST, DELETE & Single and batch scheduling, 24/7 auto-rotate preview/commit, ward delegation, overrun queue and approval. \\ \hline
+{\scriptsize\texttt{surgeDispatchRoutes.js}} (8 handlers) & {\scriptsize\path{/api/surge-dispatches/candidates/:departmentCode}, \path{/}, \path{/active}, \path{/:id/self-respond}, \path{/:id/escalate}, \path{/:id/log-call}, \path{/:id/resolve}, \path{/analytics}} & GET, POST & 5-Gate \texttt{T1--T4} candidate ranking, live dispatch lifecycle, two-way failover, escalation, SLA analytics. \\ \hline
+{\scriptsize\texttt{attendanceRoutes.js}} (4 handlers) & {\scriptsize\path{/api/attendance/clock-in}, \path{/:id/clock-out}, \path{/}, \path{/:id}} & GET, POST & Shift-linked clock-in/out, late >15m detection, overrun calculation, per-staff clock lock guard. \\ \hline
+{\scriptsize\texttt{handoverRoutes.js}} (10 handlers) & {\scriptsize\path{/api/handovers}, \path{/:id}, \path{/:id/sign}, \path{/:id/checklists}, \path{/checklists/:itemId}} & GET, POST, PUT, PATCH, DELETE & Clinical shift handovers, hospital/ward briefings, equipment checklists, receiver sign-off and \texttt{409} lock. \\ \hline
+{\scriptsize\texttt{taskRoutes.js}} (6 handlers) & {\scriptsize\path{/api/tasks}, \path{/:id}} & GET, POST, PUT, PATCH, DELETE & Ward daily task assignment, priority filters, and task status progression. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{HR, Compensation, and Platform Governance REST APIs (11 Route Modules, 86 Handlers)}
+\label{tab:impl-api-hr}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Route Module} & \textbf{Key Endpoints} & \textbf{Methods} & \textbf{Core Responsibilities} \\ \hline
+{\scriptsize\texttt{authRoutes.js}} (4) & {\scriptsize\path{/api/auth/login}, \path{/logout}, \path{/me}, \path{/register}} & GET, POST & Credential verification, HttpOnly cookie lifecycle (3h TTL), active session bootstrap. \\ \hline
+{\scriptsize\texttt{adminRoutes.js}} (9) & {\scriptsize\path{/api/admin/overview}, \path{/accounts}, \path{/accounts/:id/lock}, \path{/accounts/:id/role}, \path{/accounts/:id/reset-password}, \path{/audit-logs}, \path{/broadcast}, \path{/onboard}} & GET, POST, PATCH & IAM account lifecycle, role assignment, password reset, hospital broadcasts, immutable audit trail. \\ \hline
+{\scriptsize\texttt{employeeRoutes.js}} (21) \& {\scriptsize\texttt{departmentRoutes.js}} (5) & {\scriptsize\path{/api/employees}, \path{/:id/dossier}, \path{/:id/admin-update}, \path{/:staff_id/profile}, \path{/licenses}, \path{/api/departments/:code}} & GET, POST, PUT, PATCH, DELETE & Staff dossiers, CCHN licenses (plus 4 root \texttt{/licenses} aliases in \texttt{index.js}), emergency contacts, degrees, ward catalog. \\ \hline
+{\scriptsize\texttt{hrRoutes.js}} (7) & {\scriptsize\path{/api/hr/contracts}, \path{/insurances/:staff_id}, \path{/rewards-disciplines}, \path{/salary-increment/:staff_id}} & GET, POST, PUT, PATCH & Labor contracts, BHXH/BHYT insurance, commendations, discipline, executive salary increments. \\ \hline
+{\scriptsize\texttt{leaveRoutes.js}} (7) \& {\scriptsize\texttt{leaveBalanceRoutes.js}} (3) & {\scriptsize\path{/api/leave}, \path{/requests/:id/status}, \path{/:id/status}, \path{/api/leave-balances/:staff_id/:year}} & GET, POST, PATCH & Leave submission, strict two-tier Dept/HR approval, ACID annual balance quota management. \\ \hline
+{\scriptsize\texttt{payrollRoutes.js}} (19) & {\scriptsize\path{/api/payroll/runs}, \path{/runs/generate}, \path{/runs/:id/status}, \path{/runs/:id/export-timesheets}, \path{/runs/:id/import-slips}, \path{/rates/:staff_id}, \path{/elections}} & GET, POST, PUT, PATCH & VND payroll calculation, \texttt{SELECT FOR UPDATE} locking, pay rates, bank elections, Accountant CSV sync. \\ \hline
+{\scriptsize\texttt{kpiRoutes.js}} (4), {\scriptsize\texttt{notificationRoutes.js}} (5), {\scriptsize\texttt{healthRoutes.js}} (2) & {\scriptsize\path{/api/kpi/auto-compute}, \path{/evaluate}, \path{/my-history}, \path{/api/notifications/:id/read}, root \path{/health}, root \path{/metrics}} & GET, POST, PATCH & 6-dimension monthly KPI scoring, unread notification feeds, DB liveness probe, Prometheus metrics. \\ \hline
+\end{tabularx}
+\end{table}
+
+The RESTful API structure was chosen to organize backend operations around distinct hospital business domains, allowing each route module to expose related resources and actions without mixing responsibilities across modules. Mounting the same business routes under both \texttt{/api/*} and \texttt{/api/v1/*} provides a versioned access path while preserving compatibility with existing frontend requests. Standard HTTP methods and status codes are used to make the API behavior predictable for the frontend, particularly when handling validation errors, authorization failures, missing resources, and conflicting updates. This consistent interface also allows the Axios client and TanStack Query hooks to manage API responses and errors uniformly across the application.
+
+
+\section{User Interface Implementation}
+\label{sec:impl-ui}
+
+Figures~\ref{fig:ui-dashboard} through~\ref{fig:ui-leave} present eight live screens captured directly from the running Hospital HRMS instance (six full-page workspaces and two focused dialog windows). Because the interface supports live bilingual switching (\texttt{VI/EN} via \texttt{translations.ts}) for Vietnamese public hospitals, navigation headers and primary chrome are captured in English while clinical department names, Ministry of Health shift templates, and regulatory dialog labels remain in authentic Vietnamese as deployed on hospital wards.\\
+
+The user interface was designed around role specific hospital workflows rather than presenting all functions through a single generic workspace. Role based navigation helps users access the operations relevant to their responsibilities, while dedicated workspaces group related activities such as roster planning, emergency dispatch, attendance tracking, handover acknowledgment, leave approval, and payroll processing. This organization reduces navigation overhead and makes each workflow easier to follow. The bilingual interface further supports both Vietnamese hospital operations and English-language system navigation, allowing the application to remain aligned with the local working context while maintaining a consistent interface structure.
+
+\subsection{Hospital Command Dashboard and 24/7 Shift Rostering}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.35\textheight,keepaspectratio]{Images/LiveUI/01_dashboard.png}
+    \caption{Role-Based Hospital Command Dashboard showing department staffing overview, payroll summary, and quick operational links.}
+    \label{fig:ui-dashboard}
+\end{figure}
+
+Figure~\ref{fig:ui-dashboard} shows the HR and executive home workspace loaded from \texttt{GET /api/departments}, \texttt{GET /api/employees}, and \texttt{GET /api/payroll/runs}. Role-restricted shortcuts across the top action bar give immediate access to pending leave reviews, VND payroll standards, medical license compliance, and the Emergency Surge Dispatch trigger, while the left navigation rail adapts automatically to the signed-in role (\texttt{Sidebar.tsx}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.35\textheight,keepaspectratio]{Images/LiveUI/02_shift_calendar.png}
+    \caption{24/7 Shift Rostering interface (\texttt{/shifts}) modeled on Google Calendar Web with staff switcher, shift-type filters, and monthly coverage pills.}
+    \label{fig:ui-shifts}
+\end{figure}
+
+Figure~\ref{fig:ui-shifts} illustrates the main scheduling workspace (\texttt{/shifts}), backed by \texttt{GET /api/shifts}. Coordinators switch between Week, Month, and Agenda views, filter by clinical shift categories in the left rail, and inspect individual clinician rosters via the staff switcher without rendering cluttered rest-day placeholders on unscheduled slots.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\linewidth,height=0.37\textheight,keepaspectratio]{Images/LiveUI/03_auto_rotate_studio.png}
+    \caption{Clinical Roster Optimization Preview Studio modal displaying 3-Shift/4-Crew generated assignments, 100\% staffing coverage scorecard, and pre-commit verification.}
+    \label{fig:ui-autorotate}
+\end{figure}
+
+Clicking the schedule FAB opens the Auto-Rotate Preview Studio (Figure~\ref{fig:ui-autorotate}), powered by \texttt{POST /api/shifts/auto-rotate}. Before saving all 240 generated ICU duties (\texttt{DEP-HSTC}), supervisors verify the 100\% coverage ratio (\texttt{87/87}), fairness score (\texttt{88/100}, night StdDev \texttt{0.48}), zero hard-constraint violations, and sub-20~ms solver time, with inline dropdown overrides for manual last-minute swaps.
+
+\subsection{Emergency Surge Command, Attendance, and Shift Handovers}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth,height=0.37\textheight,keepaspectratio]{Images/LiveUI/04_surge_command.png}
+    \caption{Emergency Surge Dispatch Command Modal presenting rapid clinical playbooks (Level~1, Fill-Gap, Level~2, Code Red), department scope selection, and ranked \texttt{T2} ICU candidates.}
+    \label{fig:ui-surge}
+\end{figure}
+
+Figure~\ref{fig:ui-surge} displays the Emergency Surge Dispatch modal invoked from \texttt{GET /api/surge-dispatches/candidates/DEP-HSTC} and \texttt{POST /api/surge-dispatches}. One-click clinical playbooks prefill dispatch level and response SLA targets, while the candidate grid surfaces verified CCHN numbers, years of experience, transparent priority tier badges (\texttt{T2 - Noi bo}), 30-day call count, monthly hours, and direct phone numbers for immediate launch.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.34\textheight,keepaspectratio]{Images/LiveUI/05_attendance_overrun.png}
+    \caption{Shift-linked Attendance and Elastic Shift Overrun view (\texttt{/attendance}) tracking clock-in/out logs, late arrivals, and overtime totals.}
+    \label{fig:ui-attendance}
+\end{figure}
+
+Figure~\ref{fig:ui-attendance} presents the live attendance terminal (\texttt{/attendance}) synchronized with \texttt{POST /api/attendance/clock-in}, \texttt{POST /api/attendance/:id/clock-out}, and \texttt{GET /api/attendance}. Clinicians punch in via Biometric, RFID, or Kiosk station modes against their assigned shift while supervisors monitor real-time on-shift headcount, late flags, and cumulative overtime minutes (\texttt{1,185} minutes across \texttt{448/448} verified records).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.34\textheight,keepaspectratio]{Images/LiveUI/06_shift_handovers.png}
+    \caption{Clinical Shift Handover workspace (\texttt{/handovers}) capturing outgoing patient/equipment checklists and immutable receiver acknowledgment records.}
+    \label{fig:ui-handovers}
+\end{figure}
+
+Figure~\ref{fig:ui-handovers} shows the handover archive (\texttt{/handovers}), backed by \texttt{GET /api/handovers} and \texttt{POST /api/handovers/:id/sign}. Tabs separate physical logbooks, scanned pages, and electronic notes; completed rows display locked green badges reflecting the \texttt{409 Conflict} immutability rule enforced on signed records.
+
+\subsection{Two-Tier Leave Approval and Monthly VND Payroll}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.34\textheight,keepaspectratio]{Images/LiveUI/07_payroll_vnd.png}
+    \caption{Monthly VND Payroll Management (\texttt{/payroll}) with settlement cycles, accounting CSV export/import controls, and audit actions.}
+    \label{fig:ui-payroll}
+\end{figure}
+
+Figure~\ref{fig:ui-payroll} illustrates the payroll console (\texttt{/payroll}) connected to \texttt{GET /api/payroll/runs}, \texttt{GET /api/payroll/runs/:id/export-timesheets}, and \texttt{POST /api/payroll/runs/:id/import-slips}. Each settlement cycle displays headcount, disbursed VND totals, and status pills (\texttt{Processing} vs.\ \texttt{Completed}), giving HR and Accounting staff direct CSV export/import buttons while reserving final status approval strictly for \texttt{PAYROLL\_APPROVERS}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\linewidth,height=0.34\textheight,keepaspectratio]{Images/LiveUI/08_leave_managerment.png}
+    \caption{Hospital Human Resources and Leave Approval Portal (\texttt{/hr?tab=leaves}) showing department-wide staffing KPIs, module tabs, and two-tier leave status tracking.}
+    \label{fig:ui-leave}
+\end{figure}
+
+Figure~\ref{fig:ui-leave} displays the centralized HR Operations Portal (\texttt{/hr?tab=leaves}) backed by \texttt{GET /api/leave} and \texttt{PATCH /api/leave/requests/:id/status}. Summary metrics surface active headcount (\texttt{36}), pending leave backlog, expiring CCHN alerts, cumulative net payroll (\texttt{367,200,000~VND}), and shift logs, while status filter tabs separate \texttt{Pending}, \texttt{Pending HR Confirmation} (\texttt{DEPT\_APPROVED}), and finalized \texttt{Officially Confirmed (Quota Deducted)} records.
+
+
+
+\section{Frontend Build Optimization}
+\label{sec:impl-build}
+
+\paragraph*{Code Splitting and Production Bundling.}
+To keep initial load responsive on hospital workstations across bandwidth-constrained networks, \texttt{frontend/src/App.tsx} lazy-loads all 15 route pages using \texttt{React.lazy} and \texttt{Suspense}. Inside \texttt{frontend/vite.config.ts}, Rollup \texttt{manualChunks} isolates core framework dependencies (\texttt{vendor-react} and \texttt{vendor-query}) from route chunks for long-term browser caching and strips debug console calls in production builds.\\
+
+These optimizations were selected to reduce the amount of JavaScript that must be downloaded and processed before users can access the application. Lazy loading allows each workspace to be loaded when its route is accessed instead of including all 15 pages in the initial bundle. Separating shared framework dependencies into dedicated chunks also improves browser caching, so changes to individual application pages do not necessarily require users to download unchanged framework code again. Removing debug console calls from production builds further reduces unnecessary output and helps keep the deployed application cleaner.
+
+\paragraph*{Typography, Layout, and Cloud Readiness.}
+Cloud deployment topology, environment secrets, Prometheus-compatible metrics instrumentation, and operational cost analysis are detailed in Chapter~\ref{chap:deployment}.

@@ -1,0 +1,47 @@
+\chapter{Conclusion}
+
+\section{Remarks}
+
+This project focused on the design and development of a web-based Hospital Human Resource Management System (HRMS) to support personnel administration and daily workforce operations in healthcare environments. The system provides a centralized platform for managing employee information, organizational structures, work schedules, attendance, leave requests, payroll, and other essential workforce management activities.\\
+
+The system integrates multiple functional modules, including Account Management, Employee Management, Department Management, Shift Management, Attendance Management, Leave Management, Payroll Management, Task Management, Handover Management, KPI Management, Notifications, HR Operations, and Surge Dispatch Management. It follows a client-server architecture, with React and Vite for the frontend, Node.js and Express.js for the backend, and MySQL for persistent data storage. Supporting mechanisms such as JWT-based authentication, role-based access control, database connection pooling, and API documentation provide a structured foundation for security and maintainability.\\
+
+A notable feature is the clinical rostering module, which combines a 24/7 shift-rotation workspace with a constraint-based scheduling optimizer, supervisory review, CSV-based data exchange, and browser draft recovery. The system was evaluated through 30 backend unit test suites (301 tests), 8 real-database integration workflows, 6 frontend UI tests, and 5 live Chrome browser workflows, all of which passed. Runtime statement coverage reached 82.14\%, while function coverage reached 89.61\%. Load testing also recorded zero request errors across 1,280 local requests and 290 authenticated cloud benchmark requests.\\
+
+Overall, the project demonstrates the feasibility of integrating human resource administration and workforce coordination into a unified Hospital HRMS. The implemented system provides a practical foundation for improving personnel information management and supporting daily hospital operations.
+\newpage
+\section{Future Works}
+
+Although the Hospital HRMS has implemented its core workforce management
+functionalities, several opportunities remain for further development:
+
+\begin{enumerate}
+    
+    \item \textbf{Multi-Hospital and Multi-Facility Support:}
+    Extend the system to support multiple hospitals, campuses, and healthcare
+    facilities under a centralized workforce management platform. This would
+    require additional organization-level access controls and data separation
+    to ensure that each facility can manage its workforce independently while
+    supporting hospital-wide coordination.
+
+    \item \textbf{Integration with External Hospital Systems and Devices:}
+    Integrate Hospital HRMS with existing hospital information systems,
+    payroll services, and attendance devices such as biometric scanners or
+    RFID readers. These integrations could reduce manual data entry, improve
+    information consistency, and enable more automated attendance recording.
+
+    \item \textbf{Advanced Workforce Scheduling Optimization:}
+    Further improve the shift scheduling and emergency workforce dispatch
+    mechanisms by incorporating additional optimization criteria, more
+    complex staffing constraints, and historical workforce data. Future
+    improvements could focus on balancing workload distribution, reducing
+    scheduling conflicts, and responding more effectively to changing
+    staffing demands.
+
+    \item \textbf{Enhanced Production Readiness and Operational Monitoring:}
+    Strengthen the system for large-scale production environments through
+    more comprehensive monitoring, automated backup and recovery procedures,
+    performance optimization, and additional security controls. Further
+    evaluation under realistic workloads would also help assess system
+    reliability and scalability in actual hospital operations.
+\end{enumerate}

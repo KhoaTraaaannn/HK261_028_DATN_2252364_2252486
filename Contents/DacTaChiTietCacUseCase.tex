@@ -1,0 +1,1748 @@
+\chapter{System Analysis}
+\section{Usecase Diagrams}
+\subsection{Overview Usecase}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[
+    height=0.6\textheight,
+    width=0.85\textwidth,
+    keepaspectratio
+]{Images/OverallUseCaseFinal.png}
+
+\caption{Use Case Diagram: Overview}
+\label{fig:usecase_overview}
+\end{figure}
+
+The overview use case diagram presents a high-level representation of the main functionalities of the Hospital Human Resource Management System (HRMS) and the interactions between its actors and the system. The system includes six main actors: Admin, HR Staff, Department Head, Chief Nurse, Accountant, and Employee. Each actor interacts with the system according to their responsibilities and assigned access permissions.\\
+
+At this level, the system is represented through twelve major functional areas. Employee Profile Management and Department Management support the maintenance of employee information and organizational structures. Shift Management and Attendance Management handle workforce scheduling and attendance tracking, while Leave Attendance Management supports the administration of employee leave.\\
+
+Payroll Management provides functionalities for handling employee payroll information and related financial processes. Task Management supports the assignment and tracking of daily work, while Handover Management facilitates the recording and coordination of shift handover activities. KPI Management supports the evaluation and monitoring of employee performance.\\
+
+The diagram also includes Employee Benefits \& Relations Management, which covers employee-related administrative matters, and Surge Dispatch Management, which supports workforce coordination when staffing shortages occur. Finally, System Operating Management represents the administrative functions required to operate and manage the system.\\
+
+Overall, this diagram provides a consolidated view of the system scope, its major functional areas, and the interactions of the six actors. It serves as the foundation for the detailed use case diagrams and specifications presented in the following sections.
+\subsection{Employee Profile Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Images/Usecase_Module_1.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Employee Profile Management}
+\label{fig:usecase-employee-profile-management}
+\end{figure}
+
+\subsubsection{Use Case UC-05: Create Employee}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-05: Create Employee} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Employee \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create a new employee record in the system. \\
+\hline
+Preconditions & HR Staff has permission to create employee records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Employee Profile Management module.
+    \item HR Staff selects Create Employee.
+    \item System displays the employee information form.
+    \item HR Staff enters the required employee information.
+    \item HR Staff submits the form.
+    \item System validates the submitted information.
+    \item System creates the employee record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid or duplicate information $\rightarrow$ system displays a validation error.
+    \item Employee creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new employee record is created successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+\newpage
+\subsubsection{Use Case UC-10: Upload Employee's Document}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-10: Upload Employee's Document} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Upload Employee's Document \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to upload documents associated with their personnel profiles. \\
+\hline
+Preconditions & The employee has successfully accessed the system and is authorized to upload personal documents. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the employee documents section.
+    \item Employee selects Upload Employee's Document.
+    \item System displays the document upload form.
+    \item Employee selects a document and provides the required information.
+    \item Employee submits the document.
+    \item System validates the submitted file and information.
+    \item System stores the document and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Unsupported file format or invalid file $\rightarrow$ system displays a validation error.
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Upload fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The document is uploaded and associated with the employee's profile. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\newpage
+\subsubsection{Use Case UC-13: Approve Employee's Documents}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-13: Approve Employee's Documents} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Approve Employee's Documents \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Extends the Review Employee Documents use case by allowing HR Staff to approve a submitted document that meets the required criteria. \\
+\hline
+Preconditions & HR Staff has permission to review documents. The selected document has been submitted and is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff reviews the selected employee document.
+    \item HR Staff determines that the document meets the requirements.
+    \item HR Staff selects the approve action.
+    \item System updates the document review status to approved.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Document is no longer available for review $\rightarrow$ system displays an error message.
+    \item Approval fails $\rightarrow$ system displays an error message and retains the previous status.
+\end{enumerate} \\
+\hline
+Postconditions & The employee document is marked as approved. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+\newpage
+\subsubsection{Summary of Standard Use Cases (12 Operations)}
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Standard Use Cases -- Employee Profile Management} \\
+\hline
+\textbf{ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Summary} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Summary} \\
+\hline
+\endhead
+
+UC-01 & View Employee List & Employee, HR Staff &
+Allows users to view the list of employees available to them according to their assigned permissions. \\
+\hline
+
+UC-02 & View Employee Detail & Employee, HR Staff &
+Allows users to view the detailed information of a selected employee. \\
+\hline
+
+UC-03 & View Full Employee Dossier & Employee, HR Staff &
+Allows users to access the full employee dossier, including relevant personal, professional, and employment records. \\
+\hline
+
+UC-04 & Update Own Profile & Employee &
+Allows employees to update editable personal information in their own profiles. \\
+\hline
+
+UC-06 & Update Employee Profile & HR Staff &
+Allows HR Staff to update the information of an existing employee profile. \\
+\hline
+
+UC-07 & Add Emergency Contact & Employee &
+Allows employees to add a new emergency contact to their personal profiles. \\
+\hline
+
+UC-08 & View Emergency Contact & Employee &
+Allows employees to view the emergency contacts associated with their profiles. \\
+\hline
+
+UC-09 & Delete Emergency Contact & Employee &
+Allows employees to remove an existing emergency contact from their personal profiles. \\
+\hline
+
+UC-11 & View Employee Documents & Employee, HR Staff &
+Allows users to view employee documents according to their assigned access permissions. \\
+\hline
+
+UC-12 & Review Employee Documents & HR Staff &
+Allows HR Staff to inspect submitted employee documents and evaluate whether they meet the required criteria. \\
+\hline
+
+UC-14 & Reject Employee's Document & HR Staff &
+Extends the Review Employee Documents use case by allowing HR Staff to reject a submitted document that does not meet the required criteria. \\
+\hline
+
+UC-15 & Edit Emergency Contact & Employee &
+Allows employees to modify the information of an existing emergency contact in their personal profiles. \\
+\hline
+
+\end{longtable}
+\subsection{Department Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_module_2.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Department Management}
+\label{fig:usecase-department-management}
+\end{figure}
+
+\subsubsection{Use Case UC-18: Create Department}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-18: Create Department} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Department \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create a new department record in the system. \\
+\hline
+Preconditions & HR Staff has access to the Department Management module and permission to create department records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Department Management module.
+    \item HR Staff selects Create Department.
+    \item System displays the department information form.
+    \item HR Staff enters the department code, name, description, location, and other required information.
+    \item HR Staff submits the form.
+    \item System validates the submitted information.
+    \item System creates the department record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Department code already exists or submitted information is invalid $\rightarrow$ system displays a validation error.
+    \item Department creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new department record is created successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Department Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Department Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-16 & View Department List & Employee, HR Staff & Allows users to view the list of hospital departments available in the system. \\
+\hline
+UC-17 & View Department Detail & Employee, HR Staff & Allows users to view detailed information about a selected hospital department. \\
+\hline
+UC-19 & Update Department & HR Staff & Allows HR Staff to update the information of an existing department. \\
+\hline
+UC-20 & Delete Department & HR Staff & Allows HR Staff to remove an existing department from the department management records. \\
+\hline
+\end{longtable}
+\subsection{Shift Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_Module_3.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Shift Management}
+\label{fig:usecase-shift-management}
+\end{figure}
+
+\subsubsection{Use Case UC-23: Schedule Shift}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-23: Schedule Shift} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Schedule Shift \\
+\hline
+Actors & HR Staff, Department Head \\
+\hline
+Description & Allows authorized users to create a work shift by assigning an employee to a department and specifying the shift period. \\
+\hline
+Preconditions & The user has permission to schedule shifts. The selected employee and department exist in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Shift Management module.
+    \item User selects Schedule Shift.
+    \item System displays the shift scheduling form.
+    \item User selects the employee and department.
+    \item User specifies the shift start time and end time.
+    \item User submits the shift information.
+    \item System validates the submitted information and checks for scheduling conflicts.
+    \item System creates the shift record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Employee or department does not exist $\rightarrow$ system displays an error message.
+    \item Shift conflicts with an existing schedule $\rightarrow$ system prevents scheduling and displays an appropriate message.
+    \item Scheduling fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The new shift is successfully recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Shift Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Shift Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-21 & View Shift List & Employee, HR Staff, Department Head, Chief Nurse & Allows users to view the list of employee shifts according to their assigned access permissions. \\
+\hline
+UC-22 & View Shift Detail & Employee, HR Staff, Department Head, Chief Nurse & Allows users to view detailed information about a selected shift. \\
+\hline
+UC-24 & Batch Schedule Shifts & HR Staff, Department Head, Chief Nurse & Allows authorized users to create multiple employee shift schedules in a single operation. \\
+\hline
+UC-25 & Delete Shift & Department Head & Allows Department Heads to remove an existing shift record from the schedule. \\
+\hline
+UC-26 & Approve Shift Schedule & Department Head & Allows Department Heads to review and approve submitted department shift schedules. \\
+\hline
+UC-27 & Manage Department Roster Delegate & Chief Nurse & Allows the Chief Nurse to manage the designated roster delegate responsible for handling scheduling activities within a department. \\
+\hline
+UC-28 & Record Shift Overrun & Employee & Allows employees to record additional working time when their actual working period exceeds the scheduled shift. \\
+\hline
+UC-29 & View Pending Shift Overrun & Employee, HR Staff, Department Head & Allows users to view pending shift overrun records according to their assigned access permissions. \\
+\hline
+UC-30 & Approve Shift Overrun & Department Head & Allows Department Heads to review and approve submitted shift overrun records. \\
+\hline
+\end{longtable}
+
+\subsection{Attendance Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Images/Usecase_Module_4.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Attendance Management}
+\label{fig:usecase-attendance-management}
+\end{figure}
+
+\subsubsection{Use Case UC-31: Clock In}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-31: Clock In} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Clock In \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to record their starting time when beginning a scheduled work shift. \\
+\hline
+Preconditions & The employee has access to the attendance system. The employee is eligible to clock in for the relevant shift. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Attendance Management module.
+    \item Employee selects Clock In.
+    \item System retrieves the employee's relevant shift information.
+    \item Employee performs the clock-in action.
+    \item System validates the employee and shift information.
+    \item System records the clock-in time and attendance information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee is not assigned to the selected shift $\rightarrow$ system rejects the clock-in request.
+    \item An active attendance record already exists $\rightarrow$ system prevents duplicate clock-in.
+    \item Invalid clock-in information $\rightarrow$ system displays a validation error.
+    \item Recording fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new attendance record is created with the employee's clock-in time. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Attendance Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Attendance Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-32 & Clock Out & Employee & Allows employees to record their ending time when completing a work shift. \\
+\hline
+UC-33 & View Attendance List & HR Staff & Allows HR Staff to view attendance records for monitoring and administrative purposes. \\
+\hline
+UC-34 & View Attendance Details & HR Staff & Allows HR Staff to view detailed information about a specific employee attendance record. \\
+\hline
+\end{longtable}
+\subsection{Leave Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_Module_5.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Leave Management}
+\label{fig:usecase-leave-management}
+\end{figure}
+
+\subsubsection{Use Case UC-35: Submit Leave Request}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-35: Submit Leave Request} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Submit Leave Request \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to submit leave requests by specifying the leave period, leave type, and relevant information. \\
+\hline
+Preconditions & The employee has successfully accessed the system. The employee is eligible to submit a leave request. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Leave Management module.
+    \item Employee selects Submit Leave Request.
+    \item System displays the leave request form.
+    \item Employee enters the start date, end date, leave type, and other required information.
+    \item Employee submits the request.
+    \item System validates the submitted information.
+    \item System records the leave request.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid date range or leave type $\rightarrow$ system displays a validation error.
+    \item Leave request submission fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The leave request is recorded and available for review. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Leave Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Leave Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-36 & View Leave History & Employee & Allows employees to view their previously submitted leave requests and their corresponding statuses. \\
+\hline
+UC-37 & View Leave Balance & Employee & Allows employees to view their available leave balances and related leave information for a selected year. \\
+\hline
+UC-38 & View All Leave Requests & HR Staff & Allows HR Staff to view leave requests submitted by employees for administrative monitoring and management. \\
+\hline
+UC-39 & Approve Leave Request & Department Head & Allows Department Heads to approve an employee's leave request after reviewing the submitted information. \\
+\hline
+UC-40 & Review Leave Request & Department Head & Allows Department Heads to examine submitted leave requests and evaluate the relevant information before making an approval decision. \\
+\hline
+UC-41 & Reject Leave Request & Department Head & Allows Department Heads to reject an employee's leave request after reviewing the submitted information. \\
+\hline
+UC-42 & Set Leave Balance & HR Staff & Allows HR Staff to create or update an employee's leave balance for a specified year and leave type. \\
+\hline
+\end{longtable}
+\subsection{Payroll Management}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Usecase_Module_6.png}
+    \vspace{0.3cm}
+    \caption{Use Case Diagram: Payroll Management}
+    \label{fig:usecase-payroll-management}
+\end{figure}
+
+\subsubsection{Use Case UC-45: Create Payroll Run}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-45: Create Payroll Run} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Payroll Run \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to initiate a payroll run by specifying the start and end dates of the payroll period. \\
+\hline
+Preconditions & HR Staff has permission to create payroll runs. The specified payroll period is valid. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Payroll Management module.
+    \item HR Staff selects Create Payroll Run.
+    \item System displays the payroll run creation form.
+    \item HR Staff enters the start date and end date of the payroll period.
+    \item HR Staff submits the information.
+    \item System validates the submitted dates.
+    \item System creates a payroll run with its initial status.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required dates are missing $\rightarrow$ system requests the missing information.
+    \item Invalid date format or start date is later than end date $\rightarrow$ system displays a validation error.
+    \item Payroll run creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new payroll run is created and recorded in the system. \\
+\hline
+\end{longtable}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Payroll Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Payroll Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-43 & View Payroll Runs & HR Staff & Allows HR Staff to view the list of payroll runs created in the system and monitor their processing statuses. \\
+\hline
+UC-44 & View Payroll Run Details & HR Staff & Allows HR Staff to view detailed information about a selected payroll run. \\
+\hline
+UC-46 & Update Payroll Run Status & HR Staff & Allows authorized users to update the processing status of an existing payroll run. \\
+\hline
+UC-47 & Create Pay Slip & HR Staff & Allows HR Staff to create a pay slip record by associating an employee with an existing payroll run and providing the corresponding payroll information. \\
+\hline
+UC-48 & View Pay Slips & Employee, HR Staff & Allows employees to view their own pay slips and authorized HR Staff to access employee pay slip records for administrative purposes. \\
+\hline
+UC-49 & View Pay Rate & Employee, HR Staff & Allows employees to view their own pay rate and authorized HR Staff to retrieve employee pay rate information. \\
+\hline
+UC-50 & Manage Pay Rates & HR Staff & Allows authorized HR Staff to retrieve and update employee pay rate information, including the base hourly rate and applicable tax tier. \\
+\hline
+UC-51 & Add Payment Election & Employee & Allows employees to register their bank account information for receiving salary payments through direct deposit. \\
+\hline
+UC-52 & View Payment Elections & Employee, HR Staff & Allows employees to view their registered payment elections and authorized HR Staff to retrieve employee payment election information. \\
+\hline
+\end{longtable}
+\subsection{Task Management}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Usecase_Module_7.png}
+    \vspace{0.3cm}
+    \caption{Use Case Diagram: Task Management}
+    \label{fig:usecase-task-management}
+\end{figure}
+
+\subsubsection{Use Case UC-53: Create Task}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-53: Create Task} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Task \\
+\hline
+Actors & Department Head, Chief Nurse \\
+\hline
+Description & Allows Department Heads and Chief Nurses to create daily tasks and assign them to employees. \\
+\hline
+Preconditions & The user has permission to create tasks. The assigned employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Task Management module.
+    \item User selects Create Task.
+    \item System displays the task creation form.
+    \item User enters the task title and description.
+    \item User selects the employee responsible for the task.
+    \item User optionally associates the task with a shift and specifies a due date.
+    \item User submits the task information.
+    \item System validates the submitted information.
+    \item System creates the task and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Assigned employee does not exist $\rightarrow$ system displays an error message.
+    \item Invalid due date or task information $\rightarrow$ system rejects the submission.
+    \item Task creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new task is created and assigned to the selected employee. \\
+\hline
+\end{longtable}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Task Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Task Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-54 & View Task List & Department Head, Chief Nurse, Employee & Allows users to view daily tasks according to their assigned responsibilities and access permissions. \\
+\hline
+UC-55 & View Task Details & Department Head, Chief Nurse, Employee & Allows users to view detailed information about a selected task. \\
+\hline
+UC-56 & Update Task Information & Department Head, Chief Nurse & Allows Department Heads and Chief Nurses to modify existing task information, such as its title, description, assigned employee, and due date. \\
+\hline
+UC-57 & Update Task Status & Employee & Allows employees to update the status of tasks assigned to them during task execution. \\
+\hline
+UC-58 & Delete Task & Department Head, Chief Nurse & Allows Department Heads and Chief Nurses to delete an existing task from the system. \\
+\hline
+\end{longtable}
+\subsection{Handover Management}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Usecase_Module_8.png}
+    \vspace{0.3cm}
+    \caption{Use Case Diagram: Handover Management}
+    \label{fig:usecase-handover-management}
+\end{figure}
+
+\subsubsection{Use Case UC-59: Create Handover Report}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-59: Create Handover Report} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Handover Report \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees from the outgoing shift to create a handover report containing relevant information and notes for the incoming shift. \\
+\hline
+Preconditions & The employee has successfully accessed the system and has permission to create handover reports. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Handover Management module.
+    \item Employee selects Create Handover Report.
+    \item System displays the handover report form.
+    \item Employee selects the outgoing and incoming shifts.
+    \item Employee enters relevant handover information and critical notes.
+    \item Employee submits the handover report.
+    \item System validates the submitted information.
+    \item System saves the handover report and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Selected shift information is unavailable $\rightarrow$ system displays an error message.
+    \item Creating the handover report fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The handover report is created and recorded in the system for the incoming shift to review. \\
+\hline
+\end{longtable}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Handover Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Handover Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-60 & View Handover List & Employee & Allows employees to view available handover reports and identify reports related to their shifts. \\
+\hline
+UC-61 & View Handover Details & Employee & Allows employees to view the detailed information of a selected handover report before or during a shift transition. \\
+\hline
+UC-62 & Update Handover Report & Employee & Allows employees to modify an existing handover report, including its notes, shift information, and other recorded details. \\
+\hline
+UC-63 & Acknowledge Handover & Employee & Allows employees from the incoming shift to acknowledge and confirm receipt of the handover report from the outgoing shift. \\
+\hline
+UC-64 & Delete Handover & Employee & Allows authorized employees to delete an existing handover report from the system. \\
+\hline
+\end{longtable}
+\subsection{Employee Benefits \& Relations Management}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Usecase_Module_9.png}
+    \vspace{0.3cm}
+    \caption{Use Case Diagram: Employee Benefits \& Relations Management}
+    \label{fig:usecase-employee-benefits-relations}
+\end{figure}
+
+\subsubsection{Use Case UC-66: Upload Employment Contract}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-66: Upload Employment Contract} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Upload Employment Contract \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to upload and register an employment contract for an employee in the system. \\
+\hline
+Preconditions & HR Staff has permission to manage employment contracts. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Employee Benefits \& Relations Management module.
+    \item HR Staff selects Upload Employment Contract.
+    \item System displays the contract information form.
+    \item HR Staff selects the employee and provides the contract information.
+    \item HR Staff uploads or provides the contract document.
+    \item HR Staff submits the information.
+    \item System validates the submitted data.
+    \item System saves the employment contract information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Target employee does not exist $\rightarrow$ system displays an error message.
+    \item Contract information is invalid $\rightarrow$ system rejects the submission.
+    \item Saving the contract fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employment contract information is recorded in the system. \\
+\hline
+\end{longtable}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Employee Benefits \& Relations Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Employee Benefits \& Relations Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-65 & View Employment Contract & HR Staff, Department Head, Employee & Allows authorized users to view employment contract information. Employees can access their own contract information, while HR Staff and Department Heads can review contract records according to their permissions. \\
+\hline
+UC-67 & Update Employment Contract & HR Staff & Allows HR Staff to update the information of an existing employment contract, such as its type, effective date, expiration date, and status. \\
+\hline
+UC-68 & View Insurance Records & HR Staff, Employee & Allows HR Staff to review employee insurance records and employees to view their own insurance information. \\
+\hline
+UC-69 & Update Insurance Information & HR Staff & Allows HR Staff to update employee insurance information, including relevant insurance details and registration status. \\
+\hline
+UC-70 & Create Commendation \& Disciplinary Record & HR Staff, Department Head & Allows authorized users to create employee commendation or disciplinary records to document recognition and disciplinary actions. \\
+\hline
+UC-71 & View Commendation \& Disciplinary Records & HR Staff, Department Head, Employee & Allows authorized users to view employee commendation and disciplinary records according to their access permissions. \\
+\hline
+UC-72 & Update Salary Increment Information & Authorized Hospital Approver & Allows authorized hospital-level approvers to update an employee's salary increment information, including the relevant salary increment date and privacy settings. \\
+\hline
+\end{longtable}
+\subsection{KPI Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_Module_10.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: KPI Management}
+\label{fig:usecase-kpi-management}
+\end{figure}
+
+\subsubsection{Use Case UC-75: Evaluate Employee KPI}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-75: Evaluate Employee KPI} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Evaluate Employee KPI \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to evaluate employee performance by reviewing and providing scores for relevant KPI criteria, including work quality, communication, competence, and innovation. \\
+\hline
+Preconditions & The Department Head has permission to evaluate employee KPIs. The selected employee has an available KPI record for the relevant month. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the KPI Management module.
+    \item Department Head selects an employee from the monthly KPI list.
+    \item System retrieves and displays the employee's KPI information.
+    \item Department Head reviews the available performance data.
+    \item Department Head enters or updates the evaluation scores and relevant notes.
+    \item Department Head submits the evaluation.
+    \item System validates the submitted evaluation information.
+    \item System calculates the total KPI score and determines the corresponding grade based on the configured criteria.
+    \item System saves the evaluation results.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee KPI record does not exist $\rightarrow$ system displays an error message.
+    \item Required evaluation information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Department Head does not have permission to evaluate the selected employee $\rightarrow$ system denies the operation.
+    \item Saving the evaluation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's KPI evaluation information, total score, and corresponding grade are saved successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the KPI Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in KPI Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-73 & View Personal KPI History & Employee & Allows employees to view their personal KPI evaluation history and review their performance results across different months. \\
+\hline
+UC-74 & View Monthly KPI List & HR Staff, Department Head & Allows HR Staff and Department Heads to view monthly KPI records for monitoring and employee performance evaluation purposes. \\
+\hline
+UC-76 & Automatically Calculate Monthly KPI & System (System-initiated process) & Allows the system to automatically calculate monthly KPI metrics based on employee attendance, scheduled shifts, and handover records, applying configured scoring weights to determine total scores and grades. \\
+\hline
+\end{longtable}
+\subsection{Surge Dispatch Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_Module_11.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: Surge Dispatch Management}
+\label{fig:usecase-surge-dispatch}
+\end{figure}
+
+\subsubsection{Use Case UC-82: Create Surge Dispatch Session}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-82: Create Surge Dispatch Session} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Surge Dispatch Session \\
+\hline
+Actors & Department Head, HR Staff, Chief Nurse \\
+\hline
+Description & Allows authorized users to create a surge dispatch session to address staffing shortages in a target department. The session records the dispatch requirements and selected candidate information. \\
+\hline
+Preconditions & The user has permission to create surge dispatch sessions. The target department and dispatch requirements are available. At least one eligible staff candidate is available for the dispatch. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Surge Dispatch Management module.
+    \item User selects Create Surge Dispatch Session.
+    \item System displays the dispatch session form.
+    \item User selects the target department and provides the dispatch details, including the alert level and staffing requirements.
+    \item System retrieves the recommended eligible candidates.
+    \item User selects an eligible candidate from the recommendation list.
+    \item User submits the dispatch session information.
+    \item System validates the submitted information.
+    \item System creates the dispatch session and records the selected candidate information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required dispatch information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item No eligible candidates are available $\rightarrow$ system informs the user that no dispatch session can be created.
+    \item Creating the dispatch session fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new surge dispatch session is created with its initial status and selected candidate information recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the Surge Dispatch Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in Surge Dispatch Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-77 & View Surge Dispatch Session & Department Head, Employee, HR Staff, Chief Nurse & Allows users to view active surge dispatch sessions and their relevant information, including the target department, dispatch status, selected staff member, and response status. \\
+\hline
+UC-78 & View Recommended Staff Candidates & Department Head, HR Staff, Chief Nurse & Allows authorized users to view staff members recommended for surge dispatch based on their eligibility and suitability for the staffing requirements. \\
+\hline
+UC-79 & Record Call Result & Department Head, HR Staff, Chief Nurse & Allows authorized users to record the outcome of contacting the selected staff member, including acceptance, rejection, or unreachable status, and update the dispatch session accordingly. \\
+\hline
+UC-80 & Automatically Promote Next Candidate & System (System-initiated process) & Allows the system to automatically select the next eligible candidate from the existing recommendation list when the current candidate rejects the dispatch request or cannot be reached. \\
+\hline
+UC-81 & Find and Rank Eligible Staff & System (System-initiated process) & Allows the system to identify and rank eligible employees based on staffing requirements, professional qualifications, availability, workload, and configured suitability criteria. \\
+\hline
+UC-83 & Resolve Surge Dispatch Session & Department Head, HR Staff, Chief Nurse & Allows authorized users to resolve an active surge dispatch session when the staffing situation has been addressed or the dispatch process is no longer required. \\
+\hline
+\end{longtable}
+\subsection{System Operating Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Images/Usecase_Module_12.png}
+\vspace{0.3cm}
+\caption{Use Case Diagram: System Operating Management}
+\label{fig:usecase-system-operating-management}
+\end{figure}
+
+\subsubsection{Use Case UC-86: Lock / Unlock User Account}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-86: Lock / Unlock User Account} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Lock / Unlock User Account \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to lock or unlock an existing user account to control its access to the system. \\
+\hline
+Preconditions & Admin has permission to manage user accounts. The target account exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the user account list.
+    \item Admin selects the account to manage.
+    \item System displays the current account information and status.
+    \item Admin chooses to lock or unlock the account.
+    \item Admin confirms the requested action.
+    \item System validates the request.
+    \item System updates the account's locked status.
+    \item System records the administrative action and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Target account does not exist $\rightarrow$ system displays an error message.
+    \item Invalid account status is provided $\rightarrow$ system rejects the request.
+    \item Updating the account status fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected user account is locked or unlocked according to the administrator's request. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Summary of Other Use Cases}
+
+The following table summarizes the remaining use cases in the System Operating Management module.
+
+\begin{longtable}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{7cm}|}
+\caption{Summary of Other Use Cases in System Operating Management} \\
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{UC ID} & \textbf{Use Case} & \textbf{Actors} & \textbf{Description} \\
+\hline
+\endhead
+UC-84 & View System Overview Dashboard & Admin & Allows administrators to view an overview of the system through summary statistics and relevant workforce information. \\
+\hline
+UC-85 & View User Account List & Admin & Allows administrators to view the list of user accounts registered in the system and review their account information and statuses. \\
+\hline
+UC-87 & Reset User Password & Admin & Allows administrators to reset the password of an existing user account when necessary. \\
+\hline
+UC-88 & View Audit Logs & Admin & Allows administrators to review system audit logs to monitor administrative activities and track important account-related operations. \\
+\hline
+UC-89 & View Roles \& Permissions & Admin & Allows administrators to view the available system roles and their corresponding access permissions. \\
+\hline
+UC-90 & Broadcast Hospital Announcement & Admin & Allows administrators to distribute hospital-wide announcements to employees through the system notification mechanism. \\
+\hline
+UC-91 & Onboard New Employee & Admin & Allows administrators to register a new employee and create the corresponding user account with an assigned role and initial account information. \\
+\hline
+\end{longtable}
+
+
+\section{Activity Diagrams}
+\subsection{Activity Diagram: Employee Document Upload and Verification}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_1.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Employee Document Upload and Verification}
+\label{fig:activity_employee_document_verification}
+\end{figure}
+
+The employee document upload and verification process describes how employees submit personal documents to the system and how HR staff review and verify the submitted documents to ensure their validity:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The employee selects a document to upload.
+    \item \textbf{Step 2:} The employee enters the document name.
+    \item \textbf{Step 3:} The employee selects the document type.
+    \item \textbf{Step 4:} The employee provides the file URL.
+    \item \textbf{Step 5:} The employee submits the document.
+    \item \textbf{Step 6:} The system validates the submitted document information.
+
+    \item \textbf{Step 7:} The system checks whether the document information is valid:
+    \begin{itemize}
+        \item If the information is invalid, the system returns a validation error to the employee. The employee corrects the document information and resubmits it. The process then returns to Step 6.
+        \item If the information is valid, the system proceeds to save the document.
+    \end{itemize}
+
+    \item \textbf{Step 8:} The system saves the document information to the Documents table.
+    \item \textbf{Step 9:} The system notifies HR staff that a document has been submitted for verification.
+    \item \textbf{Step 10:} HR staff review the submitted document.
+    \item \textbf{Step 11:} HR staff verify the document information.
+
+    \item \textbf{Step 12:} HR staff determine whether the submitted document is accepted:
+    \begin{itemize}
+        \item If the document is rejected, HR staff enter the rejection reason.
+        \item If the document is accepted, the process proceeds without requiring a rejection reason.
+    \end{itemize}
+
+    \item \textbf{Step 13:} The system updates the document status according to the HR verification result.
+    \item \textbf{Step 14:} The system notifies the employee of the verification result.
+    \item \textbf{Step 15:} The employee views the document verification result.
+    \item \textbf{Step 16:} The employee document upload and verification process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Shift Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_2.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Shift Management}
+\label{fig:activity_shift_management}
+\end{figure}
+
+The shift management process describes how the Chief Nurse schedules employee shifts and how the system validates scheduling information, checks staff availability and rest intervals, and obtains verification from the Department Head and HR before approving the shift schedule:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The Chief Nurse opens the Shift Management module.
+    \item \textbf{Step 2:} The Chief Nurse selects the shift schedule to be created.
+    \item \textbf{Step 3:} The Chief Nurse selects the team members assigned to the shift.
+    \item \textbf{Step 4:} The Chief Nurse selects the shift time.
+    \item \textbf{Step 5:} The Chief Nurse submits the shift schedule.
+
+    \item \textbf{Step 6:} The system checks whether the Chief Nurse is an authorized roster delegate:
+    \begin{itemize}
+        \item If the user is not authorized, the system returns a \textbf{403 Unauthorized} error and terminates the process.
+        \item If the user is authorized, the system proceeds to validate the shift information.
+    \end{itemize}
+
+    \item \textbf{Step 7:} The system validates the submitted shift information.
+    \item \textbf{Step 8:} The system checks whether the selected staff member list exists and is valid.
+    \item \textbf{Step 9:} The system checks for overlapping shifts involving the selected staff members.
+
+    \item \textbf{Step 10:} The system determines whether an existing shift conflict is detected:
+    \begin{itemize}
+        \item If a conflict is detected, the system returns a \textbf{409 Shift Conflict} error and terminates the process.
+        \item If no conflict is detected, the system continues checking the scheduling constraints.
+    \end{itemize}
+
+    \item \textbf{Step 11:} The system checks the previous and next shifts of the selected staff members.
+    \item \textbf{Step 12:} The system calculates the resting interval between shifts.
+    \item \textbf{Step 13:} The system checks whether the resting interval is at least 24 hours.
+
+    \item \textbf{Step 14:} The system evaluates the resting interval:
+    \begin{itemize}
+        \item If the required resting interval is not satisfied, the shift schedule cannot proceed for approval.
+        \item If the resting interval is at least 24 hours, the system proceeds with shift creation.
+    \end{itemize}
+
+    \item \textbf{Step 15:} The system generates a unique shift ID.
+    \item \textbf{Step 16:} The system sets the shift status to \textbf{Pending}.
+    \item \textbf{Step 17:} The system saves the shift information to the database.
+
+    \item \textbf{Step 18:} The Department Head reviews and verifies the submitted shift schedule.
+    \item \textbf{Step 19:} HR reviews and verifies the submitted shift schedule.
+    \item \textbf{Step 20:} After the required verification is completed, the system updates the shift status to \textbf{Approved}.
+    \item \textbf{Step 21:} The shift management process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Attendance Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_3.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Attendance Management}
+\label{fig:activity_attendance_management}
+\end{figure}
+
+The attendance management process describes how employees record their working hours through clock-in and clock-out actions. The system stores attendance records and checks whether overtime has occurred. If overtime is detected, the system calculates and records the corresponding overtime working hours:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The employee selects the Clock In function.
+    \item \textbf{Step 2:} The system records the employee's clock-in time.
+    \item \textbf{Step 3:} The system saves the attendance record.
+    \item \textbf{Step 4:} The employee initiates the Clock Out action.
+    \item \textbf{Step 5:} The system checks whether overtime has occurred.
+
+    \item \textbf{Step 6:} The system determines whether the employee has worked overtime:
+    \begin{itemize}
+        \item If overtime is detected, the system calculates the overtime working hours and records the overtime information.
+        \item If no overtime is detected, the system skips the overtime calculation and recording steps.
+    \end{itemize}
+
+    \item \textbf{Step 7:} The system updates the attendance record with the clock-out time and any applicable overtime information.
+    \item \textbf{Step 8:} The attendance management process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Leave Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_4.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Leave Management}
+\label{fig:activity_leave_management}
+\end{figure}
+
+The leave management process describes how employees submit leave requests and how the system checks leave balances and shift conflicts before forwarding requests to the Department Head for review. Once a request is approved, HR records the approved leave, and the system updates the leave balance and notifies the employee:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The employee enters the leave request information, including the requested leave period and relevant details.
+    \item \textbf{Step 2:} The employee submits the leave request form.
+    \item \textbf{Step 3:} The system checks the employee's available leave day balance.
+
+    \item \textbf{Step 4:} The system determines whether the employee has sufficient leave balance:
+    \begin{itemize}
+        \item If the leave balance is insufficient, the request cannot proceed.
+        \item If the leave balance is sufficient, the system continues checking for shift conflicts.
+    \end{itemize}
+
+    \item \textbf{Step 5:} The system checks whether the requested leave period conflicts with the employee's scheduled shifts.
+    \item \textbf{Step 6:} The system saves the leave request.
+    \item \textbf{Step 7:} The Department Head reviews the submitted leave request.
+    \item \textbf{Step 8:} The Department Head evaluates whether to approve the leave request.
+
+    \item \textbf{Step 9:} If the leave request is approved, the following actions are performed:
+    \begin{itemize}
+        \item The system updates the leave request status to \textbf{Approved}.
+        \item HR records the approved leave information.
+        \item The system notifies the employee of the approval result.
+        \item The system deducts the corresponding leave days from the employee's leave balance.
+    \end{itemize}
+
+    \item \textbf{Step 10:} The leave management process ends.
+\end{enumerate}
+
+
+\subsection{Activity Diagram: Payroll Generation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_5.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Payroll Generation}
+\label{fig:activity_payroll_generation}
+\end{figure}
+
+The payroll generation process describes how HR initiates payroll processing for a selected period and how the system automatically retrieves employee information, salary rates, and attendance records to calculate salaries and generate pay slips. The system repeats this process for each active employee before returning the generated payroll details to HR:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} HR selects the payroll period to be processed.
+    \item \textbf{Step 2:} HR submits the payroll generation request.
+    \item \textbf{Step 3:} The system creates a new payroll run for the selected period.
+    \item \textbf{Step 4:} The system retrieves the list of active employees.
+
+    \item \textbf{Step 5:} The system checks whether there are more employees to process:
+    \begin{itemize}
+        \item If there are employees remaining, the system proceeds to retrieve the salary and attendance information for the next employee.
+        \item If all employees have been processed, the system returns the generated payroll details and the process ends.
+    \end{itemize}
+
+    \item \textbf{Step 6:} The system retrieves the selected employee's pay rate.
+    \item \textbf{Step 7:} The system retrieves the employee's attendance records for the selected payroll period.
+    \item \textbf{Step 8:} The system calculates the employee's salary based on the retrieved information.
+    \item \textbf{Step 9:} The system generates a pay slip containing the employee's payroll details.
+    \item \textbf{Step 10:} The system saves the generated pay slip.
+    \item \textbf{Step 11:} The system returns to Step 5 to check whether there are more employees to process.
+    \item \textbf{Step 12:} After all employees have been processed, the system returns the payroll details to HR.
+    \item \textbf{Step 13:} The payroll generation process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Task Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_6.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Task Management}
+\label{fig:activity_task_management}
+\end{figure}
+
+The task management process describes how the Chief Nurse creates and assigns tasks to employees. The system validates and stores task information, while employees view their assigned tasks and update their progress until the tasks are completed:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The Chief Nurse selects Create New Task.
+    \item \textbf{Step 2:} The Chief Nurse enters the task information.
+    \item \textbf{Step 3:} The Chief Nurse assigns the task to an employee.
+    \item \textbf{Step 4:} The Chief Nurse submits the task assignment.
+    \item \textbf{Step 5:} The system validates the submitted task information.
+
+    \item \textbf{Step 6:} The system checks whether the task information is valid:
+    \begin{itemize}
+        \item If the information is invalid, the system returns a validation error.
+        \item If the information is valid, the system proceeds to save the task.
+    \end{itemize}
+
+    \item \textbf{Step 7:} The system saves the task information.
+    \item \textbf{Step 8:} The system sets the task status to \textbf{Pending}.
+    \item \textbf{Step 9:} The employee views the list of assigned tasks.
+    \item \textbf{Step 10:} The employee updates the progress of the assigned task.
+    \item \textbf{Step 11:} The system saves the updated task progress.
+
+    \item \textbf{Step 12:} The system checks whether the task has been completed:
+    \begin{itemize}
+        \item If the task is not completed, the employee continues updating its progress, and the system saves each update.
+        \item If the task is completed, the system proceeds to update the task status.
+    \end{itemize}
+
+    \item \textbf{Step 13:} The system updates the task status to \textbf{Completed}.
+    \item \textbf{Step 14:} The system saves the updated task information.
+    \item \textbf{Step 15:} The task management process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Handover Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_7.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Handover Management}
+\label{fig:activity_handover_management}
+\end{figure}
+
+The handover management process describes how the outgoing employee creates and submits a handover report, while the system validates and stores the submitted information. The incoming employee then reviews the report details and acknowledges the handover by signing it. The system records the acknowledgment and updates the handover status to ensure that the transfer of responsibilities is properly documented:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The outgoing employee selects Create Handover Report.
+    \item \textbf{Step 2:} The outgoing employee enters the handover information, including relevant notes and checklist details.
+    \item \textbf{Step 3:} The outgoing employee submits the handover report.
+    \item \textbf{Step 4:} The system validates the required handover information.
+
+    \item \textbf{Step 5:} The system checks whether the submitted information is valid:
+    \begin{itemize}
+        \item If the information is invalid, the system returns a validation error.
+        \item If the information is valid, the system proceeds to save the handover report.
+    \end{itemize}
+
+    \item \textbf{Step 6:} The system saves the handover report.
+    \item \textbf{Step 7:} The system sets the handover status to \textbf{PENDING\_SIGNATURE}.
+    \item \textbf{Step 8:} The incoming employee views the handover report details.
+    \item \textbf{Step 9:} The incoming employee acknowledges and signs the handover report.
+    \item \textbf{Step 10:} The system updates the acknowledgment information, including the identity of the employee who acknowledged the handover.
+    \item \textbf{Step 11:} The system updates the handover status to \textbf{Completed}.
+    \item \textbf{Step 12:} The system saves the updated handover report.
+    \item \textbf{Step 13:} The handover management process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: KPI Evaluation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_8.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: KPI Evaluation}
+\label{fig:activity_kpi_evaluation}
+\end{figure}
+
+The KPI evaluation process describes how the Department Head submits employee evaluation scores or requests automatic KPI computation. The system retrieves relevant employee data, calculates KPI scores based on attendance, shift and handover records, task completion, and disciplinary information, then determines the final KPI grade and stores the monthly evaluation results:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The system applies default evaluation scores where applicable.
+    \item \textbf{Step 2:} The Department Head enters evaluation scores for employees.
+    \item \textbf{Step 3:} The Department Head submits the KPI evaluation.
+
+    \item \textbf{Step 4:} The system checks whether any evaluation scores are missing:
+    \begin{itemize}
+        \item If evaluation scores are missing, the Department Head submits an automatic computation request.
+        \item If no evaluation scores are missing, the system proceeds with saving the KPI scores.
+    \end{itemize}
+
+    \item \textbf{Step 5:} The system saves the submitted KPI scores.
+    \item \textbf{Step 6:} The system retrieves the list of active employees in the department.
+
+    \item \textbf{Step 7:} The system checks whether there are more employees to process:
+    \begin{itemize}
+        \item If more employees remain, the system retrieves the relevant records and calculates the KPI score for the next employee.
+        \item If all employees have been processed, the system returns the KPI computation results.
+    \end{itemize}
+
+    \item \textbf{Step 8:} The system retrieves the employee's attendance records.
+    \item \textbf{Step 9:} The system retrieves the employee's shift and handover records.
+    \item \textbf{Step 10:} The system calculates the employee's task completion score.
+    \item \textbf{Step 11:} The system calculates the employee's disciplinary score.
+    \item \textbf{Step 12:} The system calculates the weighted total KPI score.
+    \item \textbf{Step 13:} The system determines the employee's KPI grade.
+    \item \textbf{Step 14:} The system saves or updates the employee's monthly KPI record.
+    \item \textbf{Step 15:} The system returns to Step 7 to check for remaining employees.
+    \item \textbf{Step 16:} After all employees have been processed, the system returns the KPI computation results.
+    \item \textbf{Step 17:} The KPI evaluation process ends.
+\end{enumerate}
+
+\subsection{Activity Diagram: Surge Dispatch Management}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Images/Activity_Module_9.png}
+\vspace{0.3cm}
+
+\caption{Activity Diagram: Surge Dispatch Management}
+\label{fig:activity_surge_dispatch_management}
+\end{figure}
+
+The surge dispatch management process describes how the Chief Nurse initiates a dispatch request when additional workforce support is required. The system validates the request, identifies and ranks eligible employees based on their availability and priority scores, and manages the dispatch session. The process also handles candidate responses, promotes alternative candidates when necessary, and records the resolution of the dispatch session:
+
+\begin{enumerate}
+    \item \textbf{Step 1:} The Chief Nurse views the available surge dispatch information.
+    \item \textbf{Step 2:} The Chief Nurse enters the department and surge details.
+    \item \textbf{Step 3:} The Chief Nurse submits the dispatch request.
+    \item \textbf{Step 4:} The system validates the submitted surge dispatch information.
+    \item \textbf{Step 5:} The system checks whether an active dispatch session already exists:
+    \begin{itemize}
+        \item If an active session exists, the system returns an error message and terminates the request.
+        \item If no active session exists, the system proceeds to retrieve eligible candidates.
+    \end{itemize}
+
+    \item \textbf{Step 6:} The system retrieves the list of eligible candidates.
+    \item \textbf{Step 7:} The system checks the availability and eligibility of each candidate.
+    \item \textbf{Step 8:} The Chief Nurse selects the candidates for dispatch consideration.
+    \item \textbf{Step 9:} The system calculates the priority score for each candidate.
+    \item \textbf{Step 10:} The system ranks the eligible candidates according to their priority scores.
+
+    \item \textbf{Step 11:} The system checks whether eligible candidates are available:
+    \begin{itemize}
+        \item If no eligible candidates are available, the dispatch process cannot proceed.
+        \item If eligible candidates are available, the system selects the highest-ranked candidates.
+    \end{itemize}
+
+    \item \textbf{Step 12:} The system creates a surge dispatch session.
+    \item \textbf{Step 13:} The system sets the candidate response status to \textbf{PENDING}.
+    \item \textbf{Step 14:} The system sets the dispatch session status to \textbf{IN\_PROGRESS}.
+    \item \textbf{Step 15:} The system records the call result for the selected candidate.
+
+    \item \textbf{Step 16:} The system evaluates the candidate's call result:
+    \begin{itemize}
+        \item If the candidate accepts the dispatch request, the system updates the response status to \textbf{ACCEPTED} and records the estimated arrival time.
+        \item If the candidate does not accept the request, the system marks the current candidate as attempted.
+    \end{itemize}
+
+    \item \textbf{Step 17:} If the current candidate does not accept the request, the system checks whether another candidate is available:
+    \begin{itemize}
+        \item If another candidate is available, the system promotes the next candidate and updates the selected employee.
+        \item The system then continues the candidate dispatch process.
+    \end{itemize}
+
+    \item \textbf{Step 18:} After a candidate accepts the dispatch request, the Chief Nurse monitors the dispatch session.
+    \item \textbf{Step 19:} The Chief Nurse resolves the surge dispatch session when the staffing requirement has been addressed.
+    \item \textbf{Step 20:} The system updates the dispatch session status to \textbf{RESOLVED}.
+    \item \textbf{Step 21:} The system records the resolution time and relevant notes.
+    \item \textbf{Step 22:} The system saves the resolution information.
+    \item \textbf{Step 23:} The system returns the updated dispatch session information.
+    \item \textbf{Step 24:} The surge dispatch management process ends.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\section{Sequence Diagrams}
+\subsection{Employee Management}
+
+\subsubsection{Upload Employee Document}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_1.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Upload Employee Document}
+    \label{fig:upload_employee_document}
+\end{figure}
+
+This sequence diagram illustrates how a hospital staff member uploads a personal document to the system. The process begins when the staff member selects a document file and provides its name and document type on the Personal Information page. The frontend sends the document information to the Employee Controller, which validates the submitted data and checks whether the staff member is authorized to upload documents for the specified employee. If the validation succeeds, the Employee Service stores the document information in the database and returns the created document record. The frontend then displays the uploaded document in the employee's profile. If the request is invalid or the user does not have permission, the system returns an appropriate error response.
+
+\subsubsection{Verify Medical License}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_2.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Verify Medical License}
+    \label{fig:verify_medical_license}
+\end{figure}
+
+This sequence diagram describes how the HR Manager updates the verification status of an employee's medical license. The process begins when the HR Manager selects a license and chooses a new status, such as VERIFIED, REVOKED, or EXPIRED. The frontend sends a request to the Employee Controller, which checks whether the required license ID and status are provided. The Employee Service then validates the submitted status and updates the corresponding medical license record in the database. After the update is completed, the system returns the updated license information, allowing the frontend to display the new verification status. Invalid input or an unsupported status results in an appropriate error response.
+
+\subsection{Shift Management}
+
+\subsubsection{Schedule Clinical Shift}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_3.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Schedule Clinical Shift}
+    \label{fig:schedule_clinical_shift}
+\end{figure}
+
+This sequence diagram illustrates the process of scheduling a clinical shift by the HR Manager. The process begins when the HR Manager selects an employee, department, date, and shift time slot on the Shift Rostering page. The frontend sends the scheduling request to the Shift Controller, which delegates the operation to the Shift Service. Before creating the shift, the service checks the employee's information, medical license status, leave records, and existing shifts to identify scheduling conflicts and clinical safety constraints. These checks include employee availability, license validity, overlapping shifts, and the required rest interval. If the scheduling conditions are satisfied, the system creates the shift record and returns the result to the frontend. Otherwise, it returns an appropriate conflict or validation response.
+
+\newpage
+\subsection{Surge Dispatch Management}
+
+\subsubsection{Create Surge Dispatch}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_4.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Create Surge Dispatch}
+    \label{fig:create_surge_dispatch}
+\end{figure}
+
+This sequence diagram describes how the Chief Nurse creates a surge dispatch session to address an urgent staffing requirement. The process begins when the Chief Nurse selects a dispatch playbook or a multi-role team, specifies the department, and submits the dispatch request. The frontend sends the request to the Surge Dispatch Controller, which invokes the Surge Dispatch Service. The service first checks whether an active dispatch session already exists for the specified department. If an active session exists, the system returns a conflict response. Otherwise, it processes the dispatch request, applies the candidate filtering and ranking logic, and creates a new dispatch session. The system then returns the dispatch session information and ranked candidate queue to the frontend for display.
+
+\newpage
+\subsection{Attendance Management}
+
+\subsubsection{Clock In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_5_1.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Employee Clock In}
+    \label{fig:employee_clock_in}
+\end{figure}
+
+This sequence diagram illustrates how a clinician records the beginning of a working shift. The process starts when the clinician selects an assigned shift and clicks the Clock In action on the Attendance Clock page. The frontend sends the request to the Attendance Controller, which delegates the operation to the Attendance Service. The service verifies shift ownership and checks whether an active attendance session already exists. It also evaluates the scheduled start time to determine whether the employee is late. If the shift is valid and no active session exists, the system creates an attendance record and synchronizes the related shift and surge dispatch states. The frontend then displays the active shift timer and the corresponding attendance status. Invalid shift assignments and duplicate clock-in attempts are handled through appropriate error responses.
+
+\subsubsection{Clock Out}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_5_2.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Employee Clock Out}
+    \label{fig:employee_clock_out}
+\end{figure}
+
+This sequence diagram describes how a clinician records the end of a working shift. The process begins when the clinician clicks the Clock Out action and optionally enters handover notes on the Attendance Clock page. The frontend sends the request to the Attendance Controller, which invokes the Attendance Service. The service retrieves and locks the corresponding attendance record and verifies that the session is active and belongs to the requesting employee or an authorized proxy. If the validation succeeds, the system calculates the working duration and overtime, updates the attendance record, and synchronizes the associated shift status. The transaction is then committed, and the frontend displays the clock-out summary, including the working duration and overtime information. If no valid active attendance session exists, the system returns an appropriate error response.
+
+\newpage
+\subsection{Leave Management}
+
+\subsubsection{Department Approval of Leave Request}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_6_1.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Department Approval of Leave Request}
+    \label{fig:department_leave_approval}
+\end{figure}
+
+This sequence diagram illustrates the department-level review of an employee's leave request. The process begins when the Department Head reviews a pending leave request and selects the Approve or Reject action on the Time Off and Leaves page. The frontend sends a status update request to the Leave Controller, which delegates the operation to the Leave Service. The service retrieves the leave request and verifies its current status and department information. If the request is eligible for department-level processing, the system updates its status to DEPT\_APPROVED or REJECTED and records the corresponding audit information. The updated leave request is then returned to the frontend. If the request does not satisfy the required conditions or the user lacks the necessary permission, the system returns an appropriate error response.
+
+\subsubsection{HR Confirmation of Leave Request}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_6_2.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: HR Confirmation of Leave Request}
+    \label{fig:hr_leave_confirmation}
+\end{figure}
+
+This sequence diagram describes the HR Manager's final review of a leave request that has already received department-level approval. The process begins when the HR Manager reviews a DEPT\_APPROVED request and selects Confirm or Reject. The frontend sends the status update to the Leave Controller, which invokes the Leave Service. The service verifies the current request status and checks whether the user has the required hospital-level approval permission. If the HR Manager confirms the request, the system updates the leave request to APPROVED and adjusts the employee's leave balance within a database transaction. If the request is rejected, the system updates its status to REJECTED without deducting the leave balance. In both cases, the system records the corresponding audit information and returns the updated leave request to the frontend.
+
+\newpage
+\subsection{Shift Handover Management}
+
+\subsubsection{Sign Shift Handover}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_7.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Sign Shift Handover}
+    \label{fig:sign_shift_handover}
+\end{figure}
+
+This sequence diagram illustrates how an incoming clinician acknowledges a shift handover. The process begins when the incoming clinician reviews the handover information and selects the Sign Handover action on the Shift Handovers page. The frontend sends the signing request to the Handover Controller, which validates the submitted information. The Handover Service then retrieves the corresponding handover record and checks whether it exists, whether it has already been completed, and whether the requesting clinician is authorized to acknowledge it. If all conditions are satisfied, the system updates the handover record with the acknowledging employee and changes its status to COMPLETED. The updated handover information is returned to the frontend, which displays the completed status. Invalid requests, unauthorized users, and previously completed handovers are handled through appropriate error responses.
+
+\newpage
+\subsection{Payroll Management}
+
+\subsubsection{Generate Automatic Payroll Run}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_8_1.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Generate Automatic Payroll Run}
+    \label{fig:generate_automatic_payroll}
+\end{figure}
+
+This sequence diagram describes how the HR Manager initiates an automatic payroll run for a selected period. The process begins when the HR Manager specifies the start date and end date and selects the automatic payroll generation function. The frontend sends the request to the Payroll Controller, which checks the user's role and validates the submitted payroll period. If the request is valid, the Payroll Service creates a payroll run and retrieves the active employees and their corresponding pay rates. It then aggregates relevant attendance, shift, and overtime information to generate individual payslips. The system stores the generated payroll records and returns the payroll run summary to the frontend. The newly generated payroll run is displayed with its initial processing status.
+
+\subsubsection{Import Accounting Payroll}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_8_2.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Import Accounting Payroll}
+    \label{fig:import_accounting_payroll}
+\end{figure}
+
+This sequence diagram illustrates how an Accountant imports payroll information from an accounting file. The process begins when the Accountant uploads or pastes CSV data into the Accounting Import modal. The frontend sends the payroll data to the Payroll Controller, which delegates the operation to the Payroll Service. The service verifies that the specified payroll run exists and checks whether it is still editable. It also validates employee identifiers and detects duplicate or unknown staff records. If the payroll run is eligible and the submitted data is valid, the system imports or updates the corresponding payslips and records the operation in the audit logs. The import summary is then returned to the frontend, which displays the imported records and the updated payroll processing status. Invalid data or a locked payroll run results in an appropriate error response.
+
+\subsubsection{Export Payroll Timesheets}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_8_3.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Export Payroll Timesheets}
+    \label{fig:export_payroll_timesheets}
+\end{figure}
+
+This sequence diagram describes how the Accountant exports payroll-related timesheet information for a selected payroll run. The process begins when the Accountant selects the export function on the Payroll Management page. The frontend sends a request to the Payroll Controller, which invokes the Payroll Service to retrieve the specified payroll run. If the payroll run exists, the service aggregates relevant attendance durations, shift information, and monthly KPI records to prepare the export data. The resulting data is returned to the controller and then to the frontend. Finally, the system generates and downloads a UTF-8 CSV file containing the payroll timesheet information. If the requested payroll run cannot be found, the system returns an appropriate error response.
+
+\subsubsection{Approve and Complete Payroll}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_8_4.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Approve and Complete Payroll}
+    \label{fig:approve_complete_payroll}
+\end{figure}
+
+This sequence diagram illustrates how an authorized Hospital Director approves or completes a payroll run. The process begins when the Hospital Director selects the Approve or Complete action in the payroll inspection interface. The frontend sends the status update request to the Payroll Controller, which verifies the user's authorization and validates the requested transition. The Payroll Service retrieves and locks the payroll run, checks its current status, and verifies that the run contains payslips. If the requested transition is valid, the system updates the payroll run accordingly. For an approval operation, the run is marked as APPROVED and the corresponding audit record is created. For a completion operation, the run is marked as COMPLETED and the associated payslips are updated to PAID. The updated payroll summary is then returned to the frontend. Unauthorized operations and invalid state transitions are rejected.
+
+\newpage
+\subsection{KPI Management}
+
+\subsubsection{Evaluate Employee KPI}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_9_1.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Evaluate Employee KPI}
+    \label{fig:evaluate_employee_kpi}
+\end{figure}
+
+This sequence diagram describes how a Department Head submits an employee's monthly KPI evaluation. The process begins when the Department Head enters the evaluation scores for the six KPI criteria, together with relevant incident and cause information, on the HR and Directory page. The frontend sends the evaluation data to the KPI Controller, which verifies the user's evaluator permission and forwards the request to the KPI Service. The service validates the required employee identifier and evaluation month, retrieves any existing KPI metrics and default values, and applies the configured role weights and penalty rules. The resulting evaluation is then saved or updated in the Monthly KPIs records. Finally, the system returns the evaluated KPI information to the frontend, which displays the updated grade and evaluation notes. Missing required information or insufficient permissions results in an appropriate error response.
+
+\subsubsection{Automatically Compute Monthly KPI}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/Sequence_Diagram_9_2.png}
+    \vspace{0.5cm}
+    \caption{Sequence Diagram: Automatically Compute Monthly KPI}
+    \label{fig:auto_compute_monthly_kpi}
+\end{figure}
+
+This sequence diagram illustrates how the HR Manager initiates the automatic computation of monthly KPI results. The process begins when the HR Manager selects a reporting month and department and triggers the automatic computation function. The frontend sends the request to the KPI Controller, which verifies the user's evaluator permission and forwards the request to the KPI Service. The service validates the month format and retrieves the relevant employee, attendance, shift, shift handover, and existing monthly KPI information. Based on the retrieved operational metrics and preserved qualitative evaluation scores, the service applies the configured role weights to calculate the monthly KPI results. The calculated records are then inserted or updated in the Monthly KPIs table with the appropriate evaluation status. The system returns the computation results to the frontend, which displays the computed KPI scores and corresponding grades.
+
+
+
+\section{Class Diagram}
+
+
+\begin{landscape}
+\thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[
+        width=0.98\linewidth,
+        height=0.85\textheight,
+        keepaspectratio
+    ]{Images/ClassD.png}
+
+b    \captionof{figure}{Class Diagram: Whole System Overview}
+    \label{fig:class_diagram_overview}
+\end{center}
+
+\end{landscape}
+
+The class diagram illustrates the overall backend structure of the Hospital Human Resource Management System (HRMS). It presents the main controllers, services, database connection component, and database entities, together with their dependencies and relationships. The diagram is organized into three main layers: the Controller layer, the Service layer, and the Data layer.\\
+
+The Controller layer handles incoming requests and provides the entry points for system functionalities. Each controller is responsible for a specific functional area, including authentication, employee management, department management, shift management, attendance, leave, payroll, notifications, task management, handover, HR administration, KPI evaluation, surge dispatch, and system administration. Controllers receive requests and delegate the corresponding operations to their respective services.\\
+
+The Service layer contains the business logic of the application. Each service implements the operations associated with its functional area, such as creating and updating employee information, scheduling shifts, recording attendance, processing leave requests, generating payroll runs, managing handover records, and evaluating employee KPIs. This separation allows request handling and business logic to be maintained independently. In addition, the system includes an AuditService for recording and retrieving audit logs. It is used by the AdminService and LeaveService to support activity tracking.\\
+
+The Data layer consists of the MySQLPool component and the database entities. MySQLPool provides database operations through methods such as query(), execute(), and getConnection(). The services use this component to execute SQL queries directly against the corresponding database tables. The database entities represent the information managed by the system, including employee records, departments, accounts, roles, permissions, medical licenses, emergency contacts, documents, shifts, attendance records, leave requests, payroll information, daily tasks, handover records, employment contracts, insurance records, monthly KPIs, and surge dispatch records.\\
+
+The relationships between the database entities describe how information is associated across different functional areas. For example, a department can have multiple employees, while an employee can be associated with multiple shifts, attendance records, leave requests, documents, and other personnel records. The access control structure uses Roles, Permissions, and Role\_Permissions to represent the relationship between user roles and their assigned permissions. Similarly, payroll runs are associated with multiple pay slips, and handover records can contain multiple checklist items.\\
+
+Overall, the class diagram demonstrates the separation of request handling, business logic, and database access within the system. It also illustrates how the database entities are connected to support the different HR and hospital workforce management functionalities. This structure provides an overview of the system's backend organization and the relationships that support its operations.

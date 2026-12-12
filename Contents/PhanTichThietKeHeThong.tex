@@ -1,0 +1,281 @@
+\chapter{System Design}
+\section{Entity Relationship Diagram}
+
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[
+        width=0.98\linewidth,
+        height=0.85\textheight,
+        keepaspectratio
+    ]{Images/ERD.png}
+    \captionof{figure}{Overall Entity Relationship Diagram of the Hospital HRMS}
+    \label{fig:overall_erd}
+\end{center}
+\end{landscape}
+\clearpage
+The Entity Relationship Diagram (ERD) illustrates the overall database structure of the Hospital Human Resource Management System. It identifies the main entities and their relationships, providing an overview of how employee information, organizational data, workforce operations, and administrative processes are connected.
+
+The overall ERD consists of 30 entities and 38 relationships, representing the core data structure of the system. To maintain readability, the diagram focuses on the entities and their relationships without displaying all attributes.\\
+
+The detailed database design, including entity attributes, primary keys, foreign keys, and entity relationships, is provided in Appendix~\ref{app:detailed_database_design} for further reference.
+
+\subsection{Trap Checking}
+
+Trap checking was performed to examine the database relationships and identify potential fan traps and chasm traps in the ERD. The analysis focused on the relationship paths between employee records, operational entities, and supporting entities to ensure that associations are clearly defined.\\
+
+To reduce the risk of fan traps, employee-related information is organized into separate entities, each connected directly to the Employees entity through explicit foreign key relationships. For example, Shifts, Attendances, Leave Requests, and Monthly KPIs maintain their own references to Employees instead of relying on indirect relationships through other employee-related entities. This structure provides clear relationship paths for retrieving records from each functional area and reduces ambiguity when accessing related information. When multiple one-to-many relationships are queried together, appropriate joins and aggregation are still required to avoid duplicated results. The ERD also distinguishes relationships that reference the same entity but represent different business roles. For example, Daily Tasks uses assigned\_to and assigned\_by to identify the employee receiving a task and the employee assigning it. Similarly, Shift Handovers uses logged\_by and acknowledged\_by to distinguish the employee recording a handover from the employee acknowledging it. The incoming\_shift\_id and outgoing\_shift\_id attributes also explicitly identify the two shifts involved in a handover. These separate references help prevent ambiguity when following relationship paths between entities. To reduce the risk of chasm traps, the database defines explicit foreign key relationships between related entities rather than depending on indirect associations. For example, Handover Checklists directly references Shift Handovers, while Pay Slips directly references both Employees and Payroll Runs. The Role Permissions entity also provides an explicit associative structure between Roles and Permissions, ensuring that the many-to-many relationship is represented through a dedicated entity. These relationships provide identifiable paths for retrieving related records across the corresponding modules. The ERD also identifies optional relationships through nullable foreign key attributes, such as Attendances.shift\_id and the incoming\_shift\_id and outgoing\_shift\_id attributes in Shift Handovers. These optional references allow records to exist without an associated shift when the corresponding business process permits it. Their optionality is explicitly represented in the database design, making the relationship requirements visible rather than leaving them ambiguous.\\
+
+Overall, the database design uses explicit foreign keys, separate relationship roles, and associative entities to maintain clear connections between functional modules. These design choices help reduce ambiguous relationship paths and potential fan trap or chasm trap scenarios, supporting more consistent data retrieval across the Hospital HRMS.\\
+\newpage
+
+\section{System Architecture}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{Images/SysArch.png}
+\caption{System Architecture Diagram of the Proposed System}
+\label{fig:SystemArchitectureDiagram}
+\end{figure}
+
+\clearpage
+
+The Hospital Human Resource Management System (HRMS) follows a modular monolithic architecture implemented using Node.js, Express.js, and MySQL. The backend operates as a single application, with its functionality organized into controllers, services, and business API modules. These components share the same application environment and database connection mechanism. Figure~\ref{fig:SystemArchitectureDiagram} illustrates the system architecture, including its frontend client, backend components, database, and proposed architectural extensions.
+
+\subsection{Frontend Client}
+
+The frontend provides the web interface through which users interact with the HRMS. Depending on their roles and permissions, hospital staff can access functions related to employee management, department management, shift scheduling, attendance, leave requests, payroll, notifications, task management, handovers, KPI evaluation, and surge dispatch.
+
+The frontend communicates with the backend through HTTP requests, with data exchanged in JSON format. This separation allows the frontend and backend to be developed and maintained independently, provided that their API contracts remain consistent.
+
+\subsection{Backend Application}
+
+The backend is developed using Node.js and Express.js. It is responsible for receiving incoming requests, applying middleware, routing requests to the appropriate business modules, executing application logic, and communicating with the MySQL database.
+
+The application is initialized through two main entry points. The file \texttt{src/index.js} serves as the application entry point, while \texttt{src/app.js} configures the Express application, including middleware, API routes, documentation, and error-handling mechanisms.
+
+All backend modules operate within the same application rather than being deployed as independent services. This approach simplifies deployment and allows related business functions to share application resources and database connections.
+
+\subsection{Application Middleware and Security}
+
+The Express application uses middleware to support request processing, frontend communication, and application security. The current middleware configuration includes the following components:
+
+\begin{itemize}
+    \item \textbf{CORS Configuration:} Controls cross-origin requests and allows the frontend to communicate with the backend.
+    \item \textbf{Helmet Security Headers:} Configures HTTP security headers to improve application security.
+    \item \textbf{Cookie Parser:} Parses cookies included in incoming HTTP requests.
+    \item \textbf{JSON and URL-encoded Parsing:} Processes request bodies containing JSON or URL-encoded data.
+    \item \textbf{Request Logging:} Records incoming requests and related information for debugging and monitoring purposes.
+    \item \textbf{JWT Authentication:} Uses token verification to authenticate users before allowing access to protected endpoints.
+    \item \textbf{Role-Based Access Control (RBAC):} Uses role-based authorization middleware to restrict access according to user permissions.
+\end{itemize}
+
+These middleware components provide common request-processing and security mechanisms across the backend. Authentication and authorization are handled through JWT verification and role-based access control, allowing different categories of users to access only the functions permitted by their assigned roles.
+
+\subsection{API Routing and Documentation}
+
+The backend uses a central API router defined in \texttt{src/routes/index.js}. It organizes and directs incoming requests to the corresponding functional routes under the \texttt{/api} and \texttt{/api/v1} prefixes. The backend also provides a health-check endpoint for checking application availability.
+
+The API router connects requests to the following functional modules:
+
+\begin{itemize}
+    \item Authentication
+    \item Employee Management
+    \item Department Management
+    \item Shift and Roster Management
+    \item Attendance Management
+    \item Leave Management
+    \item Payroll Management
+    \item Notification Management
+    \item Task Management
+    \item Shift Handover Management
+    \item HR Operations
+    \item KPI Management
+    \item Surge Dispatch Management
+    \item System Administration
+    \item Health Check
+\end{itemize}
+
+Swagger and OpenAPI documentation are provided through \texttt{src/swagger.js} and are accessible at \texttt{/api-docs}. This documentation allows developers to inspect available API endpoints and understand the expected request and response structures.
+
+The routing mechanism is integrated into the Express application rather than implemented as a separate API gateway. Its responsibility is to direct requests to the appropriate functionality within the backend.
+
+\subsection{Business Modules}
+
+The backend organizes its business functionality into modules according to their responsibilities. Each module groups related API operations and processing logic, allowing the system to support different hospital workforce management activities within a single application.
+
+The main modules are described as follows:
+
+\begin{itemize}
+    \item \textbf{Authentication:} Handles user registration and login operations.
+    
+    \item \textbf{Employee Management:} Manages employee profiles and related information, including employee documents, medical licenses, academic degrees, certifications, and emergency contacts.
+    
+    \item \textbf{Department Management:} Manages department information and organizational records.
+    
+    \item \textbf{Shift and Roster Management:} Handles shift scheduling, batch scheduling, roster management, and related shift assignment operations.
+    
+    \item \textbf{Attendance Management:} Records and manages employee attendance information, including clock-in and clock-out operations.
+    
+    \item \textbf{Leave Management:} Handles leave requests, leave balances, and related approval operations.
+    
+    \item \textbf{Payroll Management:} Manages payroll runs, employee pay rates, pay slips, and payment election information.
+    
+    \item \textbf{Notification Management:} Handles system notifications, including notification retrieval and read-status management.
+    
+    \item \textbf{Task Management:} Manages daily task creation, assignment, information updates, and task progress.
+    
+    \item \textbf{Shift Handover Management:} Handles handover records and the exchange of operational information between outgoing and incoming employees.
+    
+    \item \textbf{HR Operations:} Manages employment contracts, insurance information, commendation and disciplinary records, and salary increment information.
+    
+    \item \textbf{KPI Management:} Supports monthly KPI evaluation, employee performance records, and automatic KPI computation.
+    
+    \item \textbf{Surge Dispatch Management:} Supports staffing gap management through eligible staff recommendations, candidate ranking, dispatch sessions, and call-result tracking.
+    
+    \item \textbf{System Administration:} Handles user account management, role and permission management, account locking and unlocking, password resets, audit logs, employee onboarding, and hospital-wide announcements.
+    
+    \item \textbf{Health Check:} Provides an endpoint for checking the availability of the backend application.
+\end{itemize}
+
+These modules represent logical functional groupings within the backend. They are not independently deployed services and share the same application runtime and database connection mechanism.
+
+\subsection{Controllers and Business Services}
+
+The backend separates request handling and business processing through controllers and service functions. Controllers receive HTTP requests from the API routes, extract the required information, invoke the corresponding operations, and return responses to the frontend.
+
+The controllers are organized into groups according to their responsibilities:
+
+\begin{itemize}
+    \item Authentication, Employee, and Department Controllers.
+    \item Shift, Attendance, and Leave Controllers.
+    \item Payroll, Notification, and Task Controllers.
+    \item Handover, HR, and KPI Controllers.
+    \item Surge Dispatch and Administration Controllers.
+\end{itemize}
+
+Business services provide reusable functions for handling application operations. They are organized into corresponding groups for authentication, employee and department management, shift and attendance management, leave processing, payroll, notifications, tasks, handovers, HR operations, KPI evaluation, surge dispatch, and administration.
+
+The system also includes an Audit Service, which supports the recording of relevant administrative activities. These services are part of the same backend application and are invoked through ordinary function calls rather than communication between independently deployed services.
+
+The separation between controllers and services helps organize request handling and business processing. However, not every module necessarily follows an identical internal structure. Depending on the implementation, some database operations may be performed directly within controllers, while others are handled through dedicated service functions.
+
+\subsection{Database Access and Connection Management}
+
+The backend accesses the database through a shared MySQL connection pool implemented using \texttt{mysql2/promise} in \texttt{src/db.js}. This connection pool provides a common mechanism for executing SQL queries and retrieving or updating persistent data.
+
+The service functions and other backend components use this connection mechanism when interacting with the database. The current implementation does not require a separate database access service or an independently deployed data-access component.
+
+Although a Repository or Data Access Object (DAO) layer is illustrated as a proposed architectural extension in Figure~\ref{fig:SystemArchitectureDiagram}, it is not treated as an existing, consistently implemented layer in the current system. Database access is handled through the available services and, where applicable, directly within controllers.
+
+\subsection{Database}
+
+MySQL is used as the persistent relational database for the HRMS. It stores information required by the system's employee administration, workforce management, and operational functions.
+
+The main data groups illustrated in Figure~\ref{fig:SystemArchitectureDiagram} include:
+
+\begin{itemize}
+    \item \textbf{Employee and Department Data:} Employee profiles, department information, accounts, and organizational records.
+    
+    \item \textbf{Credentials and Documents:} User credentials, employee documents, medical licenses, academic degrees, certifications, and emergency contacts.
+    
+    \item \textbf{Workforce Scheduling:} Shift schedules, roster information, and attendance records.
+    
+    \item \textbf{Leave and Payroll:} Leave requests, leave balances, employee pay rates, payroll runs, and pay slips.
+    
+    \item \textbf{HR Records:} Employment contracts, insurance information, commendation records, disciplinary records, and salary increments.
+    
+    \item \textbf{Performance and Operations:} KPI evaluations, daily tasks, handover records, and notifications.
+    
+    \item \textbf{Surge Dispatch and Audit:} Dispatch sessions, call records, and administrative audit information.
+\end{itemize}
+
+The database centralizes related workforce information and supports operations involving multiple functional areas. For example, payroll processing can use employee pay rates and attendance records, while shift handover records are associated with employees and their assigned shifts.
+
+The categories shown in the architecture diagram represent major groups of stored information rather than an exhaustive list of database tables.
+
+\subsection{Database Management}
+
+The backend includes database management components for maintaining the database structure and initializing required data. Database migration files are organized under the database and migration directories, while seed files provide initial data for the application.
+
+These components support database setup and maintenance during development and deployment. The current architecture also illustrates scheduled database backup as a proposed extension. It should therefore be considered a potential improvement rather than an existing automated backup mechanism.
+
+\subsection{Error Handling}
+
+The backend includes common error-handling mechanisms to process requests that cannot be completed successfully. These mechanisms include a 404 handler for unmatched routes and global error-handling middleware for application errors.
+
+Centralizing error handling helps maintain consistent responses across the application and reduces the need to implement the same error-handling logic independently in every business module.
+
+\subsection{Proposed Architectural Extensions}
+
+In addition to the currently implemented components, Figure~\ref{fig:SystemArchitectureDiagram} illustrates several proposed extensions intended to improve the maintainability, scalability, and operational reliability of the system.
+
+These components are not considered part of the current implementation and represent possible directions for future development:
+
+\begin{itemize}
+    \item \textbf{Request Validation:} Introduces a centralized validation mechanism for checking incoming request data before it reaches the business routes. This can improve consistency in input validation across different API modules.
+    
+    \item \textbf{Repository / DAO Layer:} Provides an additional data-access abstraction between business services and the database connection pool. This can help separate database queries from business processing and improve the maintainability and testability of the backend.
+    
+    \item \textbf{Asynchronous Processing:} Introduces a job queue and background workers to process operations that do not need to be completed during the original HTTP request. This can help support future background and batch-processing requirements.
+    
+    \item \textbf{Monitoring and Metrics:} Provides mechanisms for collecting application performance, error, and system health information. This can help administrators and developers monitor the operational condition of the system.
+    
+    \item \textbf{Scheduled Database Backup:} Introduces an automated backup mechanism to support data recovery and reduce the risk of data loss.
+    
+    \item \textbf{Data-at-rest Encryption:} Adds an additional security mechanism to protect sensitive information stored in the database.
+\end{itemize}
+
+These proposed extensions provide a possible foundation for improving the system as its requirements grow. They should be distinguished from the middleware, services, database components, and other features that are already present in the current implementation.
+
+\subsection{Architectural Alternatives}
+
+Several architectural styles were considered when selecting an architecture for the Hospital HRMS. Table~\ref{tab:architecture_comparison} summarizes their main characteristics and limitations in the context of the system.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Architectural Styles}
+\label{tab:architecture_comparison}
+\begin{tabular}{|p{3cm}|p{4.2cm}|p{7.3cm}|}
+\hline
+Architecture & Description & Limitations \\
+\hline
+Microservices
+& Organizes functionality into independently deployable services that communicate through defined interfaces.
+& Requires additional deployment, monitoring, and communication infrastructure. Distributed data management and service failures also introduce challenges in consistency and reliability. \\
+\hline
+Service-Based
+& Organizes a system into a small number of coarse-grained services that provide distinct business capabilities.
+& Requires coordination between services and introduces additional communication and deployment overhead. The degree of complexity depends on service boundaries and infrastructure. \\
+\hline
+Pipeline
+& Processes data through a sequence of stages, with each stage performing a specific processing task.
+& Less suitable as the primary architecture when the application mainly handles interactive requests and shared business operations. It may still be useful for individual batch-processing workflows. \\
+\hline
+Microkernel
+& Consists of a core system that provides essential functionality and plug-in components that extend or customize the system.
+& Requires clear plugin interfaces and mechanisms for managing extensions and dependencies. These mechanisms may be unnecessary when the system does not require plugin-based extensibility. \\
+\hline
+Modular Monolith (Selected)
+& Integrates the backend into a single deployable application while organizing functionality into logical business modules.
+& Modules share the same deployment lifecycle and may share database resources. Poorly defined module boundaries can lead to tight coupling and make individual functionality harder to change independently. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Rationale for Selecting Modular Monolithic Architecture}
+
+The modular monolithic architecture was selected because it fits the current structure and requirements of the HRMS. The system contains several related workforce management functions that can operate within one backend application, without requiring each function to be deployed and maintained as a separate service.
+
+First, a single backend simplifies development and deployment. The application can be built and deployed as one unit, avoiding the additional infrastructure and coordination required by a distributed system. Second, organizing functionality into modules makes it easier to locate and maintain code related to employees, attendance, leave, payroll, and other operations.
+
+The centralized MySQL database also suits the current design because these functions use related workforce records. Keeping data access within the same application avoids the need to coordinate multiple service databases. In addition, components can communicate through ordinary function calls where appropriate, without introducing network communication between separate backend services.
+
+This approach does not automatically guarantee loose coupling. The maintainability of the system still depends on how responsibilities and dependencies are managed between modules. The proposed Repository / DAO layer and other architectural extensions may provide opportunities to improve these boundaries in the future. However, they are not prerequisites for describing the current system as a modular monolith.
+
+If future requirements call for independent deployment or scaling, selected modules could be separated into services after their dependencies and data-access responsibilities have been reviewed.
+
+Overall, the modular monolithic architecture provides a straightforward structure for the current HRMS. It keeps deployment simple while organizing the backend around its main functional responsibilities, without introducing the additional complexity of a distributed architecture.
+

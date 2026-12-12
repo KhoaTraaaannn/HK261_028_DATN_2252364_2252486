@@ -1,0 +1,72 @@
+\chapter{Introduction}
+
+\section{Background}
+
+Running a hospital around the clock is first and foremost a workforce coordination problem. Clinical staff---physicians, nurses, and medical technicians---represent the largest share of a hospital's operating budget and directly determine how safely and quickly patients receive care. Keeping a ward staffed 24 hours a day requires far more than storing employee profiles or issuing monthly paychecks. Department heads and HR officers have to plan rotating day, afternoon, and night shifts, track real attendance against planned rosters, cover sudden emergencies when patient volume spikes, pass open clinical tasks cleanly from one shift to the next, and turn all of that activity into accurate monthly payroll.
+
+In practice, many hospitals in Vietnam still run these activities across disconnected tools. Patient records and insurance billing are handled inside a Hospital Information System (HIS), while duty schedules live in Excel spreadsheets, shift handovers are written in paper notebooks or informal chat groups, and attendance exports are reconciled manually at the end of each month~\cite{ref1}. When workforce data is split across separate files and informal channels, the cost shows up immediately in daily operations: department heads spend hours rebuilding rosters by hand, critical handoff details get missed between shifts, and HR teams spend days resolving payroll discrepancies.
+
+Generic office HR software has been on the market for decades, yet it rarely solves these ward-level problems. Standard HR platforms assume predictable nine-to-five schedules and static job roles. Hospital work does not behave that way. A surgical case can run past the end of a shift, a multi-casualty accident can overload an emergency ward minutes before shift change, and a nurse cannot simply stand in for a specialist physician. Bridging administrative HR with live 24/7 clinical operations remains an open, practical engineering problem, and that gap is the starting point of this project.
+
+\section{Business Problem and Operational Pain Points}
+
+Looking closely at how hospital departments operate day to day reveals four recurring operational pain points that directly affect service continuity, staff retention, and administrative cost:
+
+\begin{enumerate}
+    \item \textbf{Slow Emergency Coverage and Staff Burnout:} Patient demand in emergency and intensive care wards fluctuates unpredictably~\cite{ref5}. When a ward is suddenly short-staffed or overwhelmed near the end of a shift, department heads typically scramble through phone calls and messaging apps to find off-duty clinicians who can come in. Without live visibility into who is on-call, who has recently finished a night shift, and who has already carried heavy emergency duty that month, managers tend to call the same reliable group of doctors repeatedly. This slows down response time and drives burnout and turnover among experienced staff.
+
+    \item \textbf{Information Loss Across Shift Transitions:} A single clinical department running three shifts a day goes through more than a thousand shift handovers every year. When outgoing and incoming teams rely on verbal briefings, sticky notes, or unstructured chat threads, pending tasks, equipment checks, and patient-safety updates easily fall through the cracks~\cite{ref4,ref6}. At the same time, completely discarding familiar paper logbooks overnight creates heavy adoption friction on busy wards, so a practical solution needs to connect structured digital records with physical logbook references.
+
+    \item \textbf{Manual Payroll Reconciliation and Cost Leakage:} Hospital compensation is tightly coupled to shift type, night-duty differentials, overtime, emergency call-ins, and multi-level leave approvals. When rosters, clock-in logs, leave forms, and payroll sheets are maintained separately, HR and accounting staff must cross-check hundreds of records manually every billing cycle. Even small mismatches lead to delayed pay, staff disputes, and poor visibility into actual department labor costs.
+
+    \item \textbf{Subjective Performance Tracking and Skill Visibility:} Generic corporate KPIs do not reflect clinical work. Without structured operational data---actual shifts worked, punctuality, handover completion, and peer/manager evaluations---monthly performance reviews feel arbitrary. Likewise, if staff qualifications, practicing credentials, and specialty scopes are buried in static folders, managers have no fast way to verify who is ready and qualified before assigning a shift or dispatching an emergency team.
+\end{enumerate}
+
+While healthcare regulations also set baseline rules on practicing credentials, shift rest intervals, and duty allowances, the core driver of this project is operational: giving hospitals a single system where workforce administration and day-to-day shift execution stay synchronized.
+
+\section{Objectives of the Project}
+
+This project designs and builds a web-based \textbf{Hospital Human Resources Management System with Work Process Tracking (HRMS-WPT)} tailored to 24/7 clinical workforce operations. Rather than duplicating clinical electronic medical records (EMR) or building a generic office HR tool, the system targets the operational intersection between personnel management and live ward coordination.
+
+Specifically, the system is built to achieve six concrete goals:
+\begin{enumerate}
+    \item \textbf{Centralize Staff Profiles and Credential Readiness:} Maintain structured employee dossiers covering departments, clinical titles, academic degrees, practicing licenses, training certifications, contracts, and insurance records, with automated expiry tracking so managers can verify clinical readiness at a glance.
+    \item \textbf{Streamline 24/7 Shift Scheduling and Attendance:} Provide an intuitive calendar-based rostering workspace supporting administrative hours, three-shift clinical rotations, on-call assignments, and clock-in/clock-out tracking with lateness and overtime visibility.
+    \item \textbf{Support Transparent Emergency Surge Dispatch:} Implement a deterministic, explainable decision-support workflow (\textit{Tiered Surge Dispatch T1--T4}) that filters eligible personnel by active status, verified credentials, and rest recovery, ranks candidates fairly using recent emergency call counts and monthly hours, and supports multi-role crew assembly (physicians, nurses, and technicians) with call-outcome logging.
+    \item \textbf{Digitize Shift Handovers and Daily Work Continuity:} Link daily ward tasks, hospital daily briefings, and structured shift handover reports directly to shift instances, supporting hybrid adoption through physical logbook references, scanned page uploads, and verification checklists.
+    \item \textbf{Connect Attendance, Leave, and Payroll End-to-End:} Automate two-tier leave approval (Department Head and HR/Management) and feed verified attendance, night-shift counts, and overtime directly into monthly VND payroll runs, with payslip generation and accounting spreadsheet import/export.
+    \item \textbf{Enable Data-Driven Clinical KPI Evaluation:} Compute monthly staff performance across six structured evaluation dimensions grounded in actual attendance and handover compliance records, supported by role-based access control and system notifications.
+\end{enumerate}
+
+\section{Challenges and Engineering Trade-offs}
+
+Building software for hospital workforce operations involves several practical design trade-offs that go beyond standard CRUD web development:
+
+\begin{itemize}
+    \item \textbf{Balancing Strict Validation with Clinical Flexibility:} A hospital system must enforce data integrity---for example, preventing payroll calculation on unverified records or flagging staff who exceed safe monthly overtime thresholds. Yet rigid hard-blocks can backfire during a real medical emergency. For instance, if two clinicians must swap shifts urgently to cover an intensive care ward, the system should warn clearly and record an audit trail rather than locking the department out. Designing sensible defaults that distinguish between hard eligibility gates and soft operational warnings required careful domain modeling.
+    \item \textbf{Explainability Over Black-Box Automation:} When recommending candidates for emergency surge dispatch, a complex opaque scoring model is difficult for department heads to trust under time pressure. We deliberately chose a transparent lexicographic tiering approach (\texttt{T1} through \texttt{T4}) paired with an expandable rationale view so managers can immediately see \textit{why} a specific clinician was ranked first.
+    \item \textbf{Cross-Module Data Consistency:} Attendance logs, approved leave requests, emergency surge responses, KPI scores, and monthly payroll all depend on one another. Keeping these modules consistent inside a clean relational schema while enforcing fine-grained permissions across 17 specialized hospital roles mapped into 14 \texttt{ROLE\_GROUPS} across 7 privilege tiers (executive leadership, clinical quality assurance, human resources, finance/accounting, department leaders, clinical practitioners, and support staff) required clear service boundaries and transaction discipline.
+    \item \textbf{Low-Friction Adoption Alongside Existing HIS:} Hospitals rarely replace their core patient-billing software. Designing practical touchpoints---such as hybrid paper-and-digital handover logging and CSV/Excel payroll exchange with existing accounting teams---was necessary to keep the platform realistic to deploy.
+\end{itemize}
+
+\section{Scope and System Boundaries}
+
+To keep the architecture focused and maintainable, the system establishes a clear boundary between \textit{workforce operations} (in scope) and \textit{patient clinical/financial software} (out of scope).
+
+\subsection{In-Scope Modules}
+The implemented web platform covers ten integrated modules, corresponding directly to functional requirements \texttt{FR1--FR28} detailed in Chapter~3:
+\begin{enumerate}
+    \item \textbf{Account and Access Management (\texttt{FR1--FR3}):} Authentication, account status control, password resets, and role-based permissions across 17 hospital roles grouped into 14 \texttt{ROLE\_GROUPS} over 7 privilege tiers.
+    \item \textbf{Employee Directory and Credentials (\texttt{FR4--FR6}):} Staff dossiers, departments, clinical titles, practicing licenses, degrees, certifications, emergency contacts, and documents.
+    \item \textbf{HR Administration (\texttt{FR7--FR8}):} Employment contracts, social/health insurance, commendation and disciplinary logs, and salary increment history.
+    \item \textbf{24/7 Shift Rostering and Attendance (\texttt{FR9--FR12}):} Interactive calendar (week, month, agenda), recurring rotations, on-call tracking, and clock-in/clock-out logs.
+    \item \textbf{Leave Management (\texttt{FR13--FR15}):} Leave submission, annual balance tracking, and two-tier approval workflows.
+    \item \textbf{Payroll and Compensation (\texttt{FR16--FR18}):} Monthly VND payroll runs (base salary, night-shift/overtime differentials, deductions), printable payslips, and accounting import/export.
+    \item \textbf{Daily Tasks, Briefings, and Shift Handovers (\texttt{FR19--FR22}):} Shift-linked task assignments, hospital daily briefings, structured handover records, checklists, and physical logbook/photo traceability.
+    \item \textbf{Emergency Surge Dispatch (\texttt{FR23--FR24}):} Shortage activation, explainable tiered ranking (\texttt{T1--T4}), multi-role crew assembly, call-result logging, and dispatch history.
+    \item \textbf{Monthly Clinical KPI Evaluation (\texttt{FR25--FR26}):} Automated data aggregation and six-dimension monthly performance scoring.
+    \item \textbf{Hospital Notifications (\texttt{FR27--FR28}):} Targeted operational alerts and hospital-wide announcements.
+\end{enumerate}
+
+\subsection{Out-of-Scope Boundaries}
+The system is not intended to replace a full Hospital Information System (HIS) or general corporate ERP suite. Patient electronic medical records (EMR), clinical diagnosis and prescription workflows, laboratory/imaging orders, pharmacy inventory, health insurance billing (BHYT), and end-to-end external recruitment portals fall outside the boundary of this project. Keeping this separation clean allows the platform to operate as a dedicated workforce operations layer that complements a hospital's existing HIS.

@@ -1,0 +1,173 @@
+\chapter{Deployment and Operations}
+\label{chap:deployment}
+
+\section{Overview}
+\label{sec:deploy-overview}
+
+In the deployment phase, Hospital HRMS is organized around a clean separation between its edge-delivered web client, serverless application runtime, and managed cloud database to ensure reliability, transport security, and low maintenance overhead. Rather than deploying frontend and backend on fragmented domains that introduce cross-site cookie restrictions, both tiers deploy as a unified project on \textbf{Vercel}, backed by a managed MySQL-compatible cloud database (\textbf{TiDB Cloud}) over encrypted connections.\\
+
+Under this topology, the compiled React~18 single-page application (\texttt{frontend/dist}) is distributed through Vercel's global Edge CDN over managed HTTPS, while API requests (\texttt{/api/*}, \texttt{/health}, and \texttt{/api-docs}) route on the exact same origin to the serverless Express.js entry point (\texttt{api/index.js}). Relational persistence runs on managed cloud MySQL~8.0 / TiDB storage with automated TLS~1.2+ negotiation, and operational health is tracked through structured liveness probes (\texttt{/health}) and Prometheus metrics (\texttt{/metrics}).\\
+
+This deployment approach was selected to simplify application hosting and reduce infrastructure management overhead. Hosting the frontend and serverless backend under a unified Vercel project provides a consistent deployment workflow and same-origin API communication. A managed MySQL-compatible database is used as a separate persistence layer so that database operations can be maintained independently from application deployment. This architecture is suitable for the project's cloud deployment requirements while providing flexibility for future infrastructure scaling.
+
+\subsection*{Cloud Architecture Selection Rationale}
+
+Table~\ref{tab:deploy-options} compares four concrete hosting topologies evaluated on engineering latency, connection-pool ergonomics, operational staffing, and monthly expenditure. Unified Vercel + TiDB Cloud Serverless wins both economically (\texttt{\$0/month} academic evaluation, \texttt{\textasciitilde\$46--\$86/month} clinic production) and architecturally by co-locating HTTP routes under one origin and bounding idle compute costs while the deterministic scheduler executes cleanly in \texttt{< 60~ms}, comfortably inside the Vercel Hobby \texttt{10~s} function limit.
+
+\begin{table}[H]
+\centering
+\caption{Cloud Hosting Topology Alternatives and Economic Selection Matrix}
+\label{tab:deploy-options}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|c|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Hosting Option} & \textbf{Pilot Cost} & \textbf{Clinic Est.} & \textbf{Operational Staffing \& Cold-Start Profile} & \textbf{Selection Verdict} \\ \hline
+\textbf{Vercel Edge + Serverless + TiDB Serverless} & \textbf{\$0/mo} & \textbf{\$46--86/mo} & Zero infrastructure patching; Git-driven deploys; same-origin \texttt{HttpOnly} cookies; \texttt{limit=5} socket cap per function fits serverless DB quotas cleanly. & \textbf{Selected}: optimal engineering-effort to cost ratio for a 2-developer team and \texttt{<60ms} CPU workloads. \\ \hline
+AWS ECS Fargate + Amazon RDS MySQL Multi-AZ & \$35/mo & \$180--320/mo & Requires VPC/NAT, load balancer rules, IAM roles, and continuous OS/container patching overhead. & \textbf{Rejected}: disproportionate baseline VPC cost and DevOps workload for a single-hospital deployment. \\ \hline
+On-Premise Hospital VM Rack + Docker Compose & Hardware CapEx & \$150+/mo Ops & Requires local UPS, reverse proxy TLS renewal, manual MySQL backups, and 24/7 on-site sysadmin response. & \textbf{Deferred}: viable later if a tertiary hospital mandates LAN-only air-gapped hosting. \\ \hline
+Google Cloud Run + Cloud SQL for MySQL & \$15/mo & \$110--210/mo & Requires Cloud SQL Auth Proxy container wiring and separate CDN configuration for the Vite SPA. & \textbf{Rejected}: higher baseline MySQL fixed floor and extra CDN split compared to unified Vercel routing. \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\section{System Deployment Details}
+\label{sec:deploy-details}
+
+\subsection{Deployment Architecture}
+
+Figure~\ref{fig:deploy-arch} summarizes the production cloud topology, showing how clinical workstations communicate over HTTPS through Vercel Edge routing to the serverless Express.js runtime, managed relational database, and observability stack.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, align=center, minimum height=1.35cm, font=\footnotesize\sffamily, fill=blue!5, inner sep=6pt},
+    edgebox/.style={box, fill=cyan!8, minimum width=3.9cm},
+    appbox/.style={box, fill=green!7, minimum width=4.0cm},
+    dbbox/.style={box, fill=orange!10, minimum width=4.0cm},
+    monbox/.style={box, fill=purple!8, minimum width=3.9cm},
+    arr/.style={->, >=stealth, thick, draw=black!80}
+]
+    % Explicit coordinates (no positioning library required in main.tex)
+    \node[box, minimum width=3.5cm] (client) at (0, 2.9) {\textbf{Hospital Workstations}\\Clinical \& Admin\\Web Browsers};
+    \node[edgebox] (edge) at (5.8, 2.9) {\textbf{Vercel Edge / CDN}\\Static SPA (\texttt{frontend/dist})\\Rewrites (\texttt{vercel.json})\\Managed HTTPS / TLS};
+    \node[appbox] (api) at (12.0, 2.9) {\textbf{Express.js Runtime}\\Serverless \texttt{api/index.js}\\16 Route Modules\\RBAC \& Zod Validation};
+
+    % Row 2: Observability & Managed Cloud Database
+    \node[monbox] (mon) at (5.8, 0) {\textbf{Observability Stack}\\Prometheus (\texttt{10s} scrape)\\\texttt{GET /metrics}, \texttt{GET /health}\\Grafana 5-Panel Dashboard};
+    \node[dbbox] (db) at (12.0, 0) {\textbf{Managed Cloud DB}\\TiDB Cloud / MySQL 8.0\\\texttt{TLSv1.2+} Encryption\\\texttt{mysql2/promise} Pool};
+
+    % Arrows
+    \draw[arr] (client.east) -- node[above, font=\scriptsize\sffamily]{HTTPS} (edge.west);
+    \draw[arr] (edge.east) -- node[above, align=center, font=\scriptsize\sffamily]{\texttt{/api/*}\\\texttt{/health}} (api.west);
+    \draw[arr] (api.south) -- node[right, font=\scriptsize\sffamily]{SQL (\texttt{?}) / ACID TX} (db.north);
+    \draw[arr] (mon.north east) -- node[above, sloped, font=\scriptsize\sffamily]{Scrape \texttt{/metrics}} (api.south west);
+\end{tikzpicture}%
+}
+\caption{Cloud Deployment Architecture of Hospital HRMS (Vercel Edge CDN, Express.js Serverless Runtime, Managed Cloud MySQL/TiDB, and Observability Stack).}
+\label{fig:deploy-arch}
+\end{figure}
+
+\subsection{Unified Frontend and Serverless Backend Deployment on Vercel}
+
+Deploying the React frontend and Express API under one Vercel origin avoids cross-domain latency and keeps session cookies strictly first-party. Root \texttt{vercel.json} and \texttt{api/index.js} govern every release step:
+\begin{enumerate}
+    \item \textbf{Continuous Build Trigger:} Pushing verified changes to the connected GitHub branch triggers Vercel's build command (\texttt{npm run build}), compiling TypeScript and Vite production assets into \texttt{frontend/dist}.
+    \item \textbf{Same-Origin API Routing:} Requests matching \texttt{/api/(.*)}, \texttt{/health}, and \texttt{/api-docs(.*)} rewrite directly to \texttt{api/index.js}, which exports the configured Express application from \texttt{backend/src/app.js}. Serving UI and API from the same origin allows \texttt{HttpOnly; SameSite=Lax; Secure} JWT session cookies to function reliably across browsers.
+    \item \textbf{SPA Routing and Asset Cache Controls:} A negative-lookahead rewrite routes client-side paths to \texttt{/index.html} while explicitly excluding \texttt{api/}, \texttt{health}, \texttt{api-docs}, \texttt{assets/}, \texttt{icons/}, and \texttt{favicon}. Immutable hashed JavaScript and CSS chunks under \texttt{assets/} benefit from edge caching without intercepting dynamic API responses.
+    \item \textbf{Managed TLS Termination:} Vercel provisions and renews TLS certificates automatically, encrypting clinical schedules, payroll totals, and credentials in transit.
+\end{enumerate}
+
+\subsection{Managed Cloud Database and Environment Configuration}
+
+Production persistence connects to a managed MySQL-compatible cloud cluster (\textbf{TiDB Cloud}) backed by SSL/TLS encryption and automated cloud backups. Inside \texttt{backend/src/db.js}, the shared \texttt{mysql2/promise} pool adjusts cleanly to serverless cloud execution without manual code changes:
+\begin{itemize}
+    \item \textbf{Serverless Pool Sizing:} When running inside Vercel (\texttt{process.env.VERCEL}), \texttt{connectionLimit} defaults to \texttt{5} pooled sockets per serverless worker so parallel function invocations never exhaust database connection quotas.
+    \item \textbf{Automatic Transport Encryption:} Enabling \texttt{DB\_SSL=true} or targeting managed cloud endpoints (\texttt{tidbcloud.com}, \texttt{aivencloud.com}, \texttt{psdb.cloud}) negotiates \texttt{TLSv1.2+} automatically on every pooled connection.
+    \item \textbf{Encoding and Timezone Safety:} \texttt{charset: 'utf8mb4'} stores Vietnamese clinical diacritics accurately across personnel dossiers and handovers, while \texttt{dateStrings: true} preserves raw \texttt{YYYY-MM-DD HH:mm:ss} SQL timestamps so overnight duties never shift across timezones.
+\end{itemize}
+
+All database credentials, signing secrets, and CORS allowlists reside strictly in encrypted Vercel Project Environment Variables and are never committed to source control. Table~\ref{tab:deploy-env} summarizes the cloud runtime configuration variables consumed by the backend.
+
+\begin{table}[H]
+\centering
+\caption{Cloud Runtime Environment Variables and Security Controls}
+\label{tab:deploy-env}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Variable} & \textbf{Production Value} & \textbf{Operational Purpose} \\ \hline
+\texttt{DB\_HOST}, \texttt{DB\_PORT}, \texttt{DB\_NAME} & Cloud DB Endpoint / \texttt{hrm\_db} & Connects the serverless runtime to the managed TiDB Cloud / MySQL~8 cluster. \\ \hline
+\texttt{DB\_USER}, \texttt{DB\_PASSWORD} & Encrypted Env Secret & Authenticates pooled queries without exposing database credentials in Git. \\ \hline
+\texttt{DB\_SSL} & \texttt{true} (TLSv1.2+) & Enforces encrypted database transport over cloud networks. \\ \hline
+\texttt{DB\_CONNECTION\_LIMIT}, \texttt{DB\_QUEUE\_LIMIT} & \texttt{5} (Serverless), \texttt{0} & Bounds sockets per serverless instance to avoid exhausting managed DB pools. \\ \hline
+\texttt{JWT\_SECRET} & Encrypted Env Secret & HMAC signing key for 3-hour \texttt{HttpOnly} JWT session cookies. \\ \hline
+\texttt{CORS\_ORIGIN}, \texttt{NODE\_ENV} & App URL / \texttt{production} & Enforces origin allowlists and enables the \texttt{Secure} flag on auth cookies. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Database Initialization}
+
+Before the application can process operational requests, the database schema and initial records must be prepared. The project provides migration and seed scripts for this purpose:
+
+\begin{itemize}
+    \item \textbf{Schema Migration:} The \texttt{npm run db:migrate} command creates and updates the database structure required by the application.
+    \item \textbf{Initial Data Seeding:} The \texttt{npm run db:seed} command inserts initial records required for system initialization.
+\end{itemize}
+
+These scripts are executed during database setup or controlled schema updates rather than during individual serverless function invocations. This keeps database initialization separate from normal application request processing.
+\section{System Operations, Monitoring, and Cost Analysis}
+\label{sec:deploy-ops}
+
+\subsection{Health Probes, Prometheus Metrics, and Grafana Dashboards}
+
+Operational observability is built into the Express backend so platform administrators can monitor uptime, API latency, and database pool saturation in real time:
+\begin{itemize}
+    \item \textbf{Liveness Probe (\texttt{GET /health}):} Implemented in \texttt{backend/src/routes/healthRoutes.js}, this handler executes \texttt{testConnection()} against the managed database pool. It returns HTTP~\texttt{200} with \texttt{status: "UP"}, process \texttt{uptime}, and database status when healthy, or HTTP~\texttt{503} (\texttt{status: "DOWN"}) on connectivity loss so external cloud uptime checks trigger immediate alerts.
+    \item \textbf{Prometheus Exposition (\texttt{GET /metrics}):} Powered by \texttt{prom-client} in \texttt{backend/src/metrics/metricsRegistry.js}, the service exports runtime metrics prefixed with \texttt{hospital\_hrm\_} alongside four custom operational signals:
+    \begin{enumerate}
+        \item \texttt{hospital\_hrm\_http\_requests\_total} (Counter by \texttt{method}, \texttt{route}, \texttt{status\_code});
+        \item \texttt{hospital\_hrm\_http\_request\_duration\_seconds} (Histogram across 10 latency buckets from \texttt{10~ms} to \texttt{10~s});
+        \item \texttt{hospital\_hrm\_http\_active\_requests} (Gauge of concurrent in-flight HTTP requests);
+        \item \texttt{hospital\_hrm\_mysql\_pool\_connections} (Gauge tracking \texttt{active}, \texttt{free}, and \texttt{queued} pool slots).
+    \end{enumerate}
+    Dynamic numeric IDs and UUID segments are normalized to \texttt{:id} before metric labeling so high-cardinality endpoints never inflate memory usage.
+    \item \textbf{Collector and Dashboard Configuration:} Alongside Vercel's built-in deployment analytics and function logs, the repository includes ready-to-import definitions in \texttt{docs/monitoring/prometheus.yml} (\texttt{10~s} scrape interval for \texttt{hospital\_hrm\_backend}) and \texttt{docs/monitoring/grafana-dashboard.json} (a 5-panel Grafana layout refreshing every \texttt{10~s} across throughput, latency, connection pool state, memory RSS, and CPU rate).
+\end{itemize}
+
+\subsection{Operational Security Controls}
+
+Production operations apply defense-in-depth safeguards across transport, identity, payloads, and auditability:
+\begin{itemize}
+    \item \textbf{Transport and Headers:} End-to-end HTTPS is enforced by Vercel Edge; Helmet~8.3 hardens HTTP security headers (\texttt{nosniff}, frame guards); dynamic CORS rejects unauthorized origins with HTTP~\texttt{403}.
+    \item \textbf{Authentication and Payload Limits:} Passwords use salted \texttt{bcryptjs} hashes; sessions travel inside \texttt{HttpOnly; SameSite=Lax; Secure} cookies; \texttt{express-rate-limit} throttles authentication attempts; JSON and URL-encoded payloads are capped at \texttt{1~MB}.
+    \item \textbf{Auditability and Secret Isolation:} Role changes, account locks, password resets, leave approvals, and payroll state transitions record immutable entries in \texttt{Audit\_Logs}, while all credentials remain isolated in encrypted cloud environment variables.
+\end{itemize}
+
+\subsection{Scalability and Operational Cost Estimation}
+
+For an academic capstone evaluation or single-clinic pilot, the unified Vercel Hobby and TiDB Cloud Starter deployment runs at zero fixed monthly hosting cost while preserving managed HTTPS and automated Git releases. For a small-to-medium hospital (100--400 clinical staff operating 24/7), upgrading to managed production tiers adds guaranteed throughput, automated backups, and dedicated monitoring retention. Table~\ref{tab:deploy-cost} summarizes both cloud tiers.
+
+\begin{table}[H]
+\centering
+\caption{Estimated Monthly Cloud Operational Costs Across Academic Pilot and Hospital Production Tiers}
+\label{tab:deploy-cost}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Cloud Component} & \textbf{Selected / Recommended Service} & \textbf{Academic / Pilot Tier} & \textbf{Hospital Production Tier} \\ \hline
+Frontend \& API Platform & Vercel (Edge SPA + Serverless \texttt{api/index.js}) & Free (Vercel Hobby) & \$20/month (Vercel Pro) \\ \hline
+Managed Cloud Database & TiDB Cloud Serverless / Managed MySQL~8 (TLS) & Free (TiDB Starter) & \$20--50/month (Dedicated backups \& SLA) \\ \hline
+Monitoring \& Observability & Vercel Logs + Cloud Prometheus / Grafana & Free (Vercel Logs) & \$5--15/month (Managed Grafana / Collector) \\ \hline
+Domain \& TLS Certificates & Custom hospital domain + Managed Edge TLS & Free (\texttt{.vercel.app}) & \textasciitilde\$1/month (\$12/year domain; TLS free) \\ \hline
+\textbf{Total Estimated Cost} & \textbf{End-to-End Cloud Stack} & \textbf{\$0 / month} & \textbf{\textasciitilde\$46 -- \$86 / month} \\ \hline
+\end{tabularx}
+\end{table}
+\paragraph*{Residual Operational Risks and Controls.}
+Four technical boundaries remain documented for multi-facility production hardening: (1) serverless function execution ceilings (\texttt{10~s} on Vercel Hobby) are mitigated by keeping CSP auto-rotation within \texttt{< 60~ms} for 14-day horizons and capping maximum horizon length at 90 days; (2) in-process mutexes (\texttt{withDepartmentLock}, \texttt{withStaffClockLock}) apply per warm Node worker, so true horizontal mutual exclusion relies directly on MySQL InnoDB \texttt{FOR UPDATE} row locks and \texttt{Surge\_Dispatches} \texttt{UNIQUE} generated indexes; (3) client-side \texttt{localStorage} crash recovery scopes drafts to a single browser workstation and avoids extra database tables while backend \texttt{STALE\_PREVIEW} (\texttt{409}) blocks stale publication; and (4) build-time dev advisories isolated via \texttt{npm audit} are kept outside deployed production bundles.
+
+\paragraph*{Future Operational Roadmap.}
+To scale cleanly from a single hospital deployment to multi-facility clinical networks, four cloud engineering enhancements are planned next: (1) adding automated GitHub Actions CI/CD pipelines running Jest, Vitest, and \texttt{tsc --noEmit} before every release; (2) introducing a managed Redis layer for distributed rate limiting and cross-instance dispatch mutexes beyond single-worker memory; (3) shipping automated encrypted database snapshot exports to cloud object storage; and (4) integrating centralized log aggregation (e.g., Grafana Loki) alongside existing Prometheus metrics.

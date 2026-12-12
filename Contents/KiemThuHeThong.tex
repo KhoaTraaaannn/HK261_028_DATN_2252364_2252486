@@ -1,0 +1,439 @@
+\chapter{System Testing}
+\label{chap:system-testing}
+
+\section{Testing Overview}
+\label{sec:testing-overview}
+
+Software defects in a hospital workforce platform carry direct operational consequences: an unguarded role check can expose staff payroll records, a missing concurrency lock can double-assign a clinician during an emergency shortage, and a flawed overtime rule can silently distort monthly pay slips. For that reason, we organized verification around operational risk rather than treating every endpoint with uniform weight. Our test suite verifies all 28 functional requirements (\texttt{FR1--FR28}) and 6 non-functional requirements (\texttt{NFR1--NFR6}) defined in Chapter 3, while placing deeper boundary, transaction, and concurrency scrutiny on four high-risk clinical subsystems: 24/7 Clinical Roster Optimization, Emergency Surge Dispatch, Attendance with Elastic Shift Overrun and Handover Immutability, and Multi-Level Leave and VND Payroll Processing.
+
+Rather than relying on mocked unit tests alone, we organized verification into four tiers (Figure~\ref{fig:test-pyramid}):
+\begin{enumerate}
+    \item \textbf{Tier 1 -- Unit and Boundary Testing:} Thirty Jest suites (301 tests) covering domain services, controllers, role guards, scheduling constraints, and request validation rules.
+    \item \textbf{Tier 2 -- Database Integration and UI Testing:} Eight real-database workflows (\texttt{IT-01--IT-08}) executed against local MySQL 8 to verify SQL schemas, row locks, and transactions, paired with six Vitest component tests (\texttt{UI-01--UI-06}) covering surge alerts, CSV round-trips, and browser draft recovery.
+    \item \textbf{Tier 3 -- Browser End-to-End Testing:} Automated Chromium sessions across administrator and clinician accounts driven directly against the live cloud deployment (\texttt{https://hospital-hrms.vercel.app}) as well as the local stack.
+    \item \textbf{Tier 4 -- Loopback and Cloud Load Testing:} Multi-user local stress tests (1,280 requests) paired with connection-pool checks, followed by live WAN and edge-caching benchmarks (290 authenticated API requests plus security probes) against Vercel and TiDB Cloud.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+    % Layer 1 (Base): Tier 1 Unit & BVA/EP
+    \filldraw[fill=blue!12, draw=blue!65, line width=0.8pt] (-4.4,0) -- (4.4,0) -- (3.6,1.1) -- (-3.6,1.1) -- cycle;
+    \node[align=center, font=\bfseries\small, text=blue!85!black] at (0,0.68) {Tier 1: Unit, BVA/EP \& Security Guards};
+    \node[align=center, font=\scriptsize] at (0,0.28) {30 Jest Suites (301 Tests, 82.14\% Runtime Stmts)};
+
+    % Layer 2: Tier 2 Integration & UI
+    \filldraw[fill=teal!12, draw=teal!65, line width=0.8pt] (-3.6,1.15) -- (3.6,1.15) -- (2.8,2.25) -- (-2.8,2.25) -- cycle;
+    \node[align=center, font=\bfseries\small, text=teal!85!black] at (0,1.83) {Tier 2: Real-DB Integration \& UI Vitest};
+    \node[align=center, font=\scriptsize] at (0,1.43) {\texttt{IT-01--IT-08} MySQL InnoDB + 2 Vitest Files (6 UI Tests)};
+
+    % Layer 3: Tier 3 Browser E2E
+    \filldraw[fill=orange!14, draw=orange!75!black, line width=0.8pt] (-2.8,2.3) -- (2.8,2.3) -- (2.0,3.4) -- (-2.0,3.4) -- cycle;
+    \node[align=center, font=\bfseries\small, text=orange!80!black] at (0,2.98) {Tier 3: Multi-Role Chrome CDP E2E};
+    \node[align=center, font=\scriptsize] at (0,2.58) {\texttt{ST-01--ST-05} on Live Vercel + TiDB Cloud};
+
+    % Layer 4 (Apex): Tier 4 Performance & Telemetry
+    \filldraw[fill=red!12, draw=red!70!black, line width=0.8pt] (-2.0,3.45) -- (2.0,3.45) -- (1.1,4.55) -- (-1.1,4.55) -- cycle;
+    \node[align=center, font=\bfseries\small, text=red!80!black] at (0,4.10) {Tier 4: Load \& Cloud};
+    \node[align=center, font=\scriptsize] at (0,3.72) {1,280 Local + 290 Cloud Reqs};
+
+    % Side Axis Arrows
+    \draw[->, thick, gray!75] (4.8,0.2) -- (4.8,4.35) node[midway, right, align=left, font=\scriptsize\sffamily, text=black] {Execution Cost \&\\Production Fidelity};
+    \draw[->, thick, gray!75] (-4.8,4.35) -- (-4.8,0.2) node[midway, left, align=right, font=\scriptsize\sffamily, text=black] {Case Count \&\\Isolation Speed};
+\end{tikzpicture}
+\caption{Four-Tier Risk-Based Verification Pyramid Used in Hospital HRMS}
+\label{fig:test-pyramid}
+\end{figure}
+
+Before testing began (Entry Criteria), the frontend TypeScript compiler (\texttt{tsc --noEmit}) had to report zero errors and the backend health probe (\texttt{GET /health}) had to return \texttt{200 UP} against both the local MySQL instance and TiDB Cloud. Release sign-off (Exit Criteria) required a 100\% pass rate across all functional, live online E2E (\texttt{0} console errors, \texttt{0} HTTP \texttt{5xx}), and security tiers, zero unresolved critical or high defects, local load latencies under \texttt{p95 < 500 ms} with error rates below 1\%, zero active or queued MySQL connections remaining after load ramp-down, and complete cleanup of synthetic records written during real-database tests.
+
+This chapter presents a condensed technical summary of the testing process, traceability, execution results, and defect history. Complete condition matrices and step-by-step execution records are maintained in the external spreadsheets \texttt{HRMS\_UnitTest\_Report.xlsx} and \texttt{HRMS\_SystemTest\_Report.xlsx} linked in the Appendix.
+
+\section{Test Environment and Configuration}
+\label{sec:test-environment}
+
+All automated unit, real-database integration, and baseline load tests executed on a reproducible local stack isolated from production data, while end-to-end verification (\texttt{ST-01--ST-05}) and WAN load benchmarks executed directly against the live cloud deployment (\texttt{https://hospital-hrms.vercel.app}) backed by TiDB Cloud Serverless. Table~\ref{tab:test-env} summarizes both environments and verification tooling.
+
+\begin{table}[H]
+\centering
+\caption{Test Environment and Verification Tooling}
+\label{tab:test-env}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Component} & \textbf{Configuration and Role in Testing} \\ \hline
+Local Dev Runtime & Vite + React 18 (\texttt{http://localhost:5173}) and Express.js API (\texttt{http://localhost:4000}) with local MySQL 8.0 (\texttt{hrm\_db}) \\ \hline
+Live Online Cloud Stack & Vercel Edge + Serverless Node.js (\texttt{https://hospital-hrms.vercel.app}) connected to TiDB Cloud Serverless (\texttt{ap-southeast-1}, \texttt{hrm\_db} over TLS) \\ \hline
+Backend Test Runners & Jest (30 unit suites, 301 tests, runtime coverage reporting) and Supertest for HTTP route and real-DB integration tests (\texttt{IT-01--IT-08}) \\ \hline
+Frontend Test Runner & Vitest 2.1 + React Testing Library + \texttt{jsdom} (2 files, 6 interaction and crash-recovery tests) + \texttt{tsc --noEmit} \\ \hline
+E2E and Load Drivers & Headless Chromium over CDP (\texttt{scripts/system-e2e-chrome.mjs}), local ramp-up driver (\texttt{performance-test-local.mjs}), and live cloud WAN driver (\texttt{benchmark-live.mjs}) \\ \hline
+\end{tabularx}
+\end{table}
+
+Backend test files are grouped under \texttt{backend/tests/} by functional domain and cross-cutting concern so individual modules can be regression-tested independently:
+
+\begin{verbatim}
+backend/tests/
+|-- auth.test.js, rbacRoles.test.js, security.test.js, wave1Guards.test.js
+|-- employee.test.js, department.test.js
+|-- dossierAndContracts.test.js, adminAndDepartment.test.js
+|-- shift.test.js, rosterOptimizer.test.js, fillGap.test.js
+|-- rosterBenchmarkScenarios.test.js, deliberateRosterValidation.test.js
+|-- attendance.test.js, elasticShiftOverrun.test.js
+|-- leave.test.js, payroll.test.js, task.test.js, handover.test.js
+|-- surgeDispatch.test.js, surgeIntelligence.test.js
+|-- wardDelegationAndKpi.test.js, notification.test.js
+|-- audit.test.js, validation.test.js, boundaryValue.test.js
+|-- crossModuleEdgeCases.test.js, backend.supertest.test.js
+|-- health.test.js, metrics.test.js
+`-- integration/realDb.integration.test.js
+\end{verbatim}
+
+\section{Functional Testing}
+\label{sec:functional-testing}
+
+\subsection{Requirement Traceability and Unit Test Coverage}
+
+Every functional requirement from \texttt{FR1} through \texttt{FR28} maps to one or more automated Jest unit suites, reinforced by live-database integration checks and browser E2E flows. Table~\ref{tab:rtm-functional} reports the exact live execution count across all 30 backend unit suites (301 total tests) grouped by the 10 in-scope modules.
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirement Traceability and Unit Test Summary (30 Suites, 301 Tests)}
+\label{tab:rtm-functional}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|p{2.9cm}|c|X|c|c|c|}
+\hline
+\textbf{Module} & \textbf{Req. IDs} & \textbf{Mapped Automated Test Suites} & \textbf{Suites} & \textbf{Tests} & \textbf{Result} \\ \hline
+Account \& RBAC & FR1--FR3 & \texttt{auth}, \texttt{rbacRoles}, \texttt{security}, \texttt{wave1Guards} & 4 & 52 & PASS \\ \hline
+Employee \& CCHN & FR4--FR6 & \texttt{employee}, \texttt{department} & 2 & 21 & PASS \\ \hline
+HR \& Admin & FR7--FR8 & \texttt{dossierAndContracts}, \texttt{adminAndDepartment} & 2 & 17 & PASS \\ \hline
+Shift Rostering & FR9--FR10 & \texttt{shift}, \texttt{rosterOptimizer}, \texttt{fillGap}, \texttt{rosterBenchmarkScenarios}, \texttt{deliberateRosterValidation} & 5 & 41 & PASS \\ \hline
+Attendance \& Overrun & FR11--FR12 & \texttt{attendance}, \texttt{elasticShiftOverrun} & 2 & 23 & PASS \\ \hline
+Leave Management & FR13--FR15 & \texttt{leave} & 1 & 14 & PASS \\ \hline
+Payroll (VND) & FR16--FR18 & \texttt{payroll} & 1 & 27 & PASS \\ \hline
+Tasks \& Handovers & FR19--FR22 & \texttt{task}, \texttt{handover} & 2 & 28 & PASS \\ \hline
+Surge Dispatch & FR23--FR24 & \texttt{surgeDispatch}, \texttt{surgeIntelligence} & 2 & 17 & PASS \\ \hline
+KPI, Notify \& Core & FR25--FR28 & \texttt{wardDelegationAndKpi}, \texttt{notification}, \texttt{audit}, \texttt{validation}, \texttt{boundaryValue}, \texttt{crossModuleEdgeCases}, \texttt{backend.supertest}, \texttt{health}, \texttt{metrics} & 9 & 61 & PASS \\ \hline
+\textbf{Total} & \textbf{FR1--FR28} & \textbf{All 30 Jest unit test suites (100\% pass rate)} & \textbf{30} & \textbf{301} & \textbf{PASS} \\ \hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:suite-summary} consolidates all automated suites and live online probes executed across the four verification tiers, while Table~\ref{tab:risk-guarded-classes} catalogs the high-risk verification classes protecting authorization, InnoDB concurrency, scheduling invariants, and payroll accuracy.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Automated and Live Online Verification Suites Across All Tiers}
+\label{tab:suite-summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|X|c|c|c|}
+\hline
+\textbf{Test Tier / Layer} & \textbf{Tooling \& Verification Scope} & \textbf{Suites} & \textbf{Cases / Reqs} & \textbf{Result} \\ \hline
+Backend Unit \& BVA/EP & Jest + Supertest mocked pool (\texttt{auth}, \texttt{admin}, \texttt{rosterOptimizer}, \texttt{payroll}, etc.) & 30 & 301 assertions & PASS \\ \hline
+Real-DB Integration & Supertest + real local MySQL 8 (\texttt{IT-01--IT-08} SQL schemas, locks, TX) & 1 & 8 workflows & PASS \\ \hline
+Frontend UI Interaction & Vitest 2.1 + React Testing Library + \texttt{jsdom} (\texttt{UI-01--UI-06}) & 2 & 6 tests & PASS \\ \hline
+CSP Strategy Benchmark & \texttt{scripts/benchmark-scheduler.mjs} across 3 clinical scenarios (\texttt{S0--S3}) & 1 & 3 scenarios & PASS \\ \hline
+Live Online Chrome E2E & Headless Chromium CDP against \texttt{https://hospital-hrms.vercel.app} (\texttt{ST-01--ST-05}) & 1 & 5 workflows & PASS \\ \hline
+Local Loopback Load & \texttt{performance-test-local.mjs} + Prometheus \texttt{/metrics} leak check & 1 & 1,280 reqs & PASS \\ \hline
+Live Cloud WAN Load & \texttt{benchmark-live.mjs} on Vercel + TiDB Cloud (CDN, \texttt{/health}, \texttt{401/403}, WAN) & 1 & 290 API + 5 CDN & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Special Risk-Guarded Test Classes and Clinical Safety Verifications}
+\label{tab:risk-guarded-classes}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|p{3.3cm}|X|p{4.3cm}|}
+\hline
+\textbf{Risk Class} & \textbf{Verified Adversarial / Edge Behavior} & \textbf{Implementing Suite(s)} \\ \hline
+IDOR \& Multi-Role RBAC & Rejects cross-staff mutations (\texttt{403}) across 5 controllers, blocks self-lockout/self-demotion, and isolates payroll endpoints & \texttt{wave1Guards}, \texttt{rbacRoles}, \texttt{adminAndDepartment}, \texttt{ST-05} \\ \hline
+Cross-Dept DB Locks & Dual-department Surge contention resolved atomically via \texttt{VIRTUAL UNIQUE} + \texttt{FOR UPDATE} & \texttt{surgeDispatch}, \texttt{IT-05}, \texttt{IT-06} \\ \hline
+Stale Handover \& KPI Cascade & Leave approval cancels unworked duties, preserves off-window half-days, and blocks edits/signing on \texttt{STALE} handovers (\texttt{409}) & \texttt{leave}, \texttt{handover}, \texttt{crossModuleEdgeCases}, \texttt{IT-07} \\ \hline
+Cutoff Payroll \& Cancel TX & Atomic \texttt{overtime\_settled\_run\_id} split, zero-attendance 0~VND baseline, settled-shift delete lock (\texttt{409}), and \texttt{CANCELLED} release & \texttt{payroll}, \texttt{shift}, \texttt{IT-08} \\ \hline
+CSP Scheduling Invariants & Bidirectional 24h post-night rest, hard overlap ban, structured pin/avoid rules, and 3-scenario \texttt{S0--S3} suite & \texttt{rosterOptimizer}, \texttt{rosterBenchmarkScenarios} \\ \hline
+BOM CSV Sanitization & Neutralizes leading \texttt{= + - @} formula cells, preserves UTF-8 Vietnamese accents, restores browser drafts & \texttt{rosterCsvAndRecovery} (\texttt{UI-03--UI-06}) \\ \hline
+Observability \& Failover & Returns HTTP \texttt{503 DOWN} on MySQL failure, normalizes \texttt{:id} Prometheus labels, verifies \texttt{dbTx} rollback & \texttt{health}, \texttt{metrics}, \texttt{task} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Boundary Value Analysis and Equivalence Partitioning}
+
+
+Healthcare scheduling, attendance, and payroll rules contain sharp numerical thresholds where an off-by-one error flips an approval path or violates clinical safety rules. We implemented dedicated BVA and EP test cases in \texttt{boundaryValue.test.js}, \texttt{elasticShiftOverrun.test.js}, \texttt{surgeIntelligence.test.js}, and \texttt{payroll.test.js}. Table~\ref{tab:bva-ep} highlights the primary boundaries verified.
+
+\begin{table}[H]
+\centering
+\caption{Key Boundary Value Analysis (BVA) and Equivalence Partitioning (EP) Cases}
+\label{tab:bva-ep}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|c|X|X|c|}
+\hline
+\textbf{Domain} & \textbf{Method} & \textbf{Input Condition / Boundary} & \textbf{Expected and Observed Outcome} & \textbf{Status} \\ \hline
+Auto-Rotation (\texttt{FR10}) & BVA & Horizon of \texttt{90 days} vs. \texttt{91 days} & \texttt{90 days} returns \texttt{200 OK}; \texttt{91 days} rejected with \texttt{400 Bad Request} & PASS \\ \hline
+Auto-Rotation (\texttt{FR10}) & EP & Reversed range (\texttt{start > end}) or \texttt{0} staff with \texttt{VERIFIED} CCHN & Both partitions rejected with descriptive \texttt{400 Bad Request} & PASS \\ \hline
+Shift Overrun (\texttt{FR12}) & BVA & Late clock-out at \texttt{30 min} vs. \texttt{31 min} & \texttt{30 min} sets \texttt{AUTO\_APPROVED}; \texttt{31 min} sets \texttt{PENDING\_APPROVAL} & PASS \\ \hline
+Shift Overrun (\texttt{FR12}) & BVA & Late clock-out at \texttt{360 min} (6h) vs. \texttt{361 min} & \texttt{360 min} clears anomaly check; \texttt{361 min} attaches abnormal overrun alert flag & PASS \\ \hline
+Surge Dispatch (\texttt{FR23}) & EP/BVA & Five Hard Gates + Lexicographic Tiers \texttt{T1--T4}; annual overtime \texttt{<= 200h} vs. \texttt{> 200h} & Active-shift, on-leave, or expired-CCHN candidates excluded; staff exceeding \texttt{200h} demoted below compliant peers & PASS \\ \hline
+Payroll Approval (\texttt{FR16--FR18}) & BVA & Payroll run containing \texttt{0 payslips} vs. \texttt{1 payslip} & \texttt{0 payslips} blocked with \texttt{400 Bad Request}; \texttt{1 payslip} transitions to \texttt{APPROVED} & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Real-Database Integration and UI Interaction Testing}
+
+Mocked unit tests validate control flow quickly, but they cannot catch column mismatches in SQL queries or lock contention inside InnoDB. To close this gap, Tier~2A runs eight end-to-end API transactions (\texttt{IT-01--IT-08}) against a live Express server and local MySQL instance, passing 8/8 in \texttt{2.359~s} and cleaning up synthetic test rows afterward. Tier~2B runs two Vitest frontend suites covering stateful interactive controls, passing 6/6 tests in \texttt{686~ms} of test execution (\texttt{4.66~s} total runtime). Table~\ref{tab:tier2-tests} summarizes both suites.
+
+\begin{table}[H]
+\centering
+\caption{Tier 2 Real-Database Integration (\texttt{IT-01--IT-08}) and UI Interaction (\texttt{UI-01--UI-06}) Results}
+\label{tab:tier2-tests}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|c|p{2.3cm}|X|c|c|}
+\hline
+\textbf{ID} & \textbf{Scope} & \textbf{Verified Workflow and Assertions} & \textbf{Time} & \textbf{Status} \\ \hline
+IT-01 & Roster Engine & \texttt{POST /api/shifts/auto-rotate} (7-day preview on \texttt{DEP-HSTC}) verified real CCHN, leave exclusions, \texttt{coverage\_matrix}, and zero license violations & 200 ms & PASS \\ \hline
+IT-02 & Surge Dispatch & Five Hard Gates candidate scan -> live dispatch creation -> \texttt{403} IDOR block on third-party \texttt{/self-respond} -> clean \texttt{RESOLVED} closure & 108 ms & PASS \\ \hline
+IT-03 & Attendance \& Handover & Live shift -> clock-in -> cross-user clock-out blocked (\texttt{403}) -> 30-min overrun \texttt{AUTO\_APPROVED} -> self-sign blocked (\texttt{400}) -> receiver signs \texttt{COMPLETED} -> post-sign edit blocked (\texttt{409}) & 94 ms & PASS \\ \hline
+IT-04 & Leave TX & Leave request -> HR skip-step blocked (\texttt{400}) -> Dept Head \texttt{DEPT\_APPROVED} -> HR \texttt{APPROVED} (\texttt{Leave\_Balances.used\_days} increments by \texttt{+1} in ACID TX) -> post-approval mutation blocked (\texttt{409}) & 40 ms & PASS \\ \hline
+IT-05 & Concurrency & Parallel \texttt{Promise.all} duplicate surge dispatches on \texttt{DEP-CDHA} and parallel duplicate clock-ins on \texttt{EMP-TECH-001} both return exact \texttt{[201, 409]} pairs & 46 ms & PASS \\ \hline
+IT-06 & Dual-Dept Contention & Parallel cross-department surge requests (\texttt{DEP-HSTC} vs.\ \texttt{DEP-NGOAI}) targeting the same clinician return exact \texttt{[201, 409]} via SQL \texttt{UNIQUE} + \texttt{FOR UPDATE} & 52 ms & PASS \\ \hline
+IT-07 & Leave--Shift Cascade & \texttt{FIRST\_HALF} morning leave keeps 21:00 night shift \texttt{SCHEDULED}; \texttt{FULL} leave cancels morning shift, flags \texttt{Shift\_Handovers.is\_stale} + \texttt{Monthly\_KPIs REVIEW\_STALE}, and blocks stale sign (\texttt{409}) & 115 ms & PASS \\ \hline
+IT-08 & Cutoff Payroll TX & Cutoff \texttt{2027-09-30 22:00} settles pre-cutoff shift and defers post-cutoff shift; next run pays only retroactive OT delta without double-paying base hours; \texttt{CANCELLED} releases both locks & 322 ms & PASS \\ \hline
+UI-01 & \texttt{ActiveSurge AlertBanner} & Renders live SLA countdown; displays two-way response controls only when logged-in user matches \texttt{selected\_staff\_id} and invokes \texttt{surgeDispatchApi.selfRespond}; hidden for unrelated users & 497 ms* & PASS \\ \hline
+UI-02 & \texttt{SurgeDispatch Modal} & Renders clinical playbooks, Domino Impact Guard badge, multi-role Team Builder tab with ETA rollup, and SLA/Benchmark comparison view & incl. & PASS \\ \hline
+UI-03--06 & BOM CSV, Draft Recovery \& Review UI & Parses Excel BOM CSV/TSV skipping Vietnamese guidance row~2, restores interrupted drafts from scoped \texttt{localStorage}, enables vertical scrolling in review table (\texttt{overflowY: auto}), and omits coverage/fairness cards from \texttt{ScenarioBenchmarkLab} & 189 ms & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Three-Scenario Combinatorial Scheduler Benchmark (\texttt{S0--S3})}
+
+To evaluate optimization quality transparently without circular or strawman comparisons, \texttt{scripts/benchmark-scheduler.mjs} executes the solver across three standardized staffing scenarios covering sufficient balanced wards, single-specialty acute shortage with CCHN exclusion, and heavy overlapping constraint contention. We compare four approaches under identical staff pools and hard rules (\texttt{C1--C5}): manual spreadsheet/paper scheduling (\texttt{S0}), eligible cyclic round-robin honoring \texttt{C1--C5} (\texttt{S1}), single-pass greedy scoring (\texttt{S2}), and our four-phase solver \texttt{Dynamic MRV + LCV + 1-Hop Ejection + Bounded 2-Opt} (\texttt{S3}).
+
+Without automated rostering (\texttt{S0}), a ward coordinator must manually cross-check every clinician against every required seat across four disconnected records---verified CCHN expiry dates, approved leave intervals (including half-day overlaps), prior boundary shifts for 24-hour/11-hour rest, and 30-day night counts---requiring $16 \times 126 = 2{,}016$, $11 \times 126 = 1{,}386$, and $10 \times 84 = 840$ manual pair checks respectively, with no automated invariant audit to catch human oversight. Table~\ref{tab:benchmark-s0-s3} reports verbatim execution metrics across \texttt{S0--S3}.
+
+\begin{table}[H]
+\centering
+\caption{Live Benchmark Results Across 3 Standardized Scenarios (\texttt{node scripts/benchmark-scheduler.mjs})}
+\label{tab:benchmark-s0-s3}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|}
+\hline
+\textbf{Scenario (Horizon / \texttt{S3} CPU)} & \textbf{Strategy} & \textbf{Filled} & \textbf{Cov.} & \textbf{Spread} & \textbf{StdDev} & \textbf{Fair} & \textbf{Viol.} \\ \hline
+\multirow{4}{3.0cm}{\texttt{SCENARIO\_SUFFICIENT}: 6 DOC, 10 NUR / 14d (16/16 elig.; \texttt{S3}: \textbf{55.06 ms})}
+& \texttt{S0}: Manual Lookup & \multicolumn{5}{c|}{Requires 2,016 manual checks (CCHN, leave, 24h/11h, 30d)} & Manual risk \\ \cline{2-8}
+& \texttt{S1}: Eligible Cyclic & 98/126 & 77.8\% & 4 & 1.56 & 72.0 & 0 \\ \cline{2-8}
+& \texttt{S2}: Greedy 1-Pass & 126/126 & 100.0\% & 4 & 1.20 & 78.4 & 0 \\ \cline{2-8}
+& \texttt{S3}: MRV+LCV+Eject+2Opt & 126/126 & 100.0\% & 4 & \textbf{1.09} & \textbf{80.4} & 0 \\ \hline
+\multirow{4}{3.0cm}{\texttt{SCENARIO\_SHORTAGE}: 3/4 DOC + 4d leave / 14d (11/12 elig.; \texttt{S3}: \textbf{39.08 ms})}
+& \texttt{S0}: Manual Lookup & \multicolumn{5}{c|}{Requires 1,386 manual checks (+ gap triage by phone/Excel)} & Manual risk \\ \cline{2-8}
+& \texttt{S1}: Eligible Cyclic & 75/126 & 59.5\% & 2 & 0.59 & 89.4 & 0 \\ \cline{2-8}
+& \texttt{S2}: Greedy 1-Pass & 117/126 & 92.9\% & 5 & 2.00 & 63.9 & 0 \\ \cline{2-8}
+& \texttt{S3}: MRV+LCV+Eject+2Opt & 109/126 & 86.5\% & 2 & \textbf{0.64} & \textbf{88.4} & 0 \\ \hline
+\multirow{4}{3.0cm}{\texttt{SCENARIO\_CONTENTION}: 11h turn. + Surge + 3-night cap (10/10 elig.; \texttt{S3}: \textbf{19.21 ms})}
+& \texttt{S0}: Manual Lookup & \multicolumn{5}{c|}{Requires 840 manual checks (surge locks, 11h, 3-night cap)} & Manual risk \\ \cline{2-8}
+& \texttt{S1}: Eligible Cyclic & 51/84 & 60.7\% & 3 & 1.07 & 80.7 & 0 \\ \cline{2-8}
+& \texttt{S2}: Greedy 1-Pass & 77/84 & 91.7\% & 3 & 1.21 & 78.2 & 0 \\ \cline{2-8}
+& \texttt{S3}: MRV+LCV+Eject+2Opt & 79/84 & \textbf{94.0\%} & 3 & \textbf{0.67} & \textbf{88.0} & 0 \\ \hline
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:benchmark-s0-s3} highlights an instructive fairness-versus-overload trade-off across scenarios: in balanced wards (\texttt{SCENARIO\_SUFFICIENT}), \texttt{S3} hits 100\% coverage while cutting night-shift spread variance (\texttt{StdDev = 1.09} vs.\ \texttt{1.56}). Under contention (\texttt{SCENARIO\_CONTENTION}), MRV + 1-hop ejection chain repair recovers additional slots (\texttt{94.0\%} vs.\ \texttt{91.7\%}) while nearly halving night variance (\texttt{StdDev = 0.67} vs.\ \texttt{1.21}). Conversely, during acute specialty shortage (\texttt{SCENARIO\_SHORTAGE}), pure greedy (\texttt{S2}) fills 8 extra raw slots only by concentrating night shifts unevenly onto surviving physicians (\texttt{Spread = 5}, \texttt{StdDev = 2.00}, dropping \texttt{Fairness} to \texttt{63.9}), whereas \texttt{S3} refuses night overload (\texttt{Spread = 2}, \texttt{Fairness = 88.4}) and surfaces explicit \texttt{uncovered\_gaps} for deliberate escalation or surge dispatch.
+
+
+\section{Non-Functional Testing}
+\label{sec:non-functional-testing}
+
+Non-functional verification directly targets \texttt{NFR1--NFR6} from Chapter 3, combining security assertions, local and cloud WAN load benchmarking, connection-pool monitoring, dependency vulnerability auditing, and layout inspection.
+
+\subsection{Security, Data Protection, Usability, and Maintainability (\texttt{NFR2--NFR6})}
+
+\begin{itemize}
+    \item \textbf{Access Control and Security (\texttt{NFR2}):} Five security and role-matrix suites (61 assertions total) verify that expired or tampered tokens receive HTTP \texttt{401}, privilege escalation attempts by clinical staff return \texttt{403}, and all SQL queries remain parameterized via placeholders (\texttt{?}).
+    \item \textbf{Data Protection (\texttt{NFR3}):} Ownership guards across attendance, payroll, employee dossier, leave, and handover controllers reject forged \texttt{staff\_id} parameters with \texttt{403 Forbidden} (IDOR prevention). Sensitive environment credentials remain outside version control in \texttt{.env}.
+    \item \textbf{Usability (\texttt{NFR4}):} In addition to React component tests, we ran a live DOM audit at \texttt{1440x900} across all 14 primary screens and sub-tabs to detect cramped table headers, broken badges, and single-word orphan wraps. After updating \texttt{theme.css}, \texttt{PersonalInformation.tsx}, and \texttt{HRManagement.tsx}, re-scanning confirmed zero remaining single-word wrap defects.
+    \item \textbf{Reliability and Maintainability (\texttt{NFR5--NFR6}):} ACID database transactions guard leave balance deductions, payroll status transitions, and handover locks. Layered separation (\texttt{routes -> controllers -> services -> db}) keeps business logic testable at \texttt{82.14\%} runtime statement coverage (\texttt{89.61\%} functions), and \texttt{tsc --noEmit \&\& vite build} passes with zero TypeScript errors.
+\end{itemize}
+
+
+\subsection{Performance and Connection Pool Stability (\texttt{NFR1}, \texttt{NFR5})}
+
+To evaluate throughput and tail latency under hospital shift-change traffic, \texttt{scripts/performance-test-local.mjs} sent 1,280 authenticated requests across nine API profiles ramping from 10 to 50 and 100 concurrent virtual users against \texttt{http://localhost:4000} and local MySQL \texttt{hrm\_db}. Table~\ref{tab:perf-results} reports measured latency and error rates against the SLA threshold (\texttt{p95 < 500 ms}, error rate \texttt{< 1\%}).
+
+\begin{table}[H]
+\centering
+\caption{Local Load Test Results Across 9 API Profiles (1,280 Authenticated Requests)}
+\label{tab:perf-results} 
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|c|X|c|c|c|c|c|c|c|}
+\hline
+\textbf{ID} & \textbf{Target Endpoint / Workload} & \textbf{VU} & \textbf{Req} & \textbf{RPS} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Err} & \textbf{SLA} \\ \hline
+PT-01A & Auto-Rotate Preview (30 days + Benchmark) & 10 & 40 & 289.2 & 24.9 & \textbf{62.3} & 0.00\% & PASS \\ \hline
+PT-01B & Auto-Rotate Preview (90-day max horizon) & 10 & 30 & 78.2 & 123.2 & \textbf{139.1} & 0.00\% & PASS \\ \hline
+PT-02A & Surge Candidates (5 Gates + Tiers + Domino) & 10 & 50 & 545.2 & 17.5 & \textbf{23.7} & 0.00\% & PASS \\ \hline
+PT-02B & Surge Candidates (50 VU concurrent scan) & 50 & 150 & 602.7 & 80.3 & \textbf{96.0} & 0.00\% & PASS \\ \hline
+PT-03A & Shifts \& Roster Read (baseline load) & 10 & 60 & 207.5 & 43.5 & \textbf{55.7} & 0.00\% & PASS \\ \hline
+PT-03B & Shifts \& Roster Read (mid ramp-up) & 50 & 200 & 210.7 & 225.7 & \textbf{243.0} & 0.00\% & PASS \\ \hline
+PT-03C & Peak Shift-Change Attendance Read & 100 & 300 & 441.5 & 218.5 & \textbf{332.5} & 0.00\% & PASS \\ \hline
+PT-04A & Staff Directory (\texttt{/api/employees}) & 100 & 300 & 981.6 & 96.6 & \textbf{115.5} & 0.00\% & PASS \\ \hline
+PT-04B & Payroll Runs List (\texttt{/api/payroll/runs}) & 50 & 150 & 2,552.0 & 19.6 & \textbf{22.5} & 0.00\% & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+Prometheus snapshots taken before and after the 1,280-request run showed zero active or queued database connections left open (\texttt{PT-05}), confirming that the connection pool released every handle cleanly while Node.js heap memory rose from \texttt{27.5 MB} to \texttt{101.2 MB}.
+
+\subsubsection{Live Production Cloud WAN Benchmark (\texttt{https://hospital-hrms.vercel.app})}
+
+To measure real-world WAN latency outside local loopback, we ran \texttt{scripts/benchmark-live.mjs} directly against the Vercel deployment backed by TiDB Cloud Serverless. Edge CDN checks confirmed Brotli (\texttt{br}) cache hits across the main HTML shell (\texttt{170~ms}, \texttt{1.7~KB}) and four compiled Vite bundles (\texttt{58--67~ms}). Smoke checks also verified healthy TiDB Cloud connectivity, expected \texttt{401}/\texttt{403} boundaries on protected payroll endpoints, and valid responses from both scheduling audit endpoints. Finally, six concurrent WAN profiles sent 290 authenticated HTTPS requests without writing test records to the cloud database, finishing with a \textbf{0.00\%} error rate (Table~\ref{tab:live-cloud-perf}).
+
+\begin{table}[H]
+\centering
+\caption{Live Cloud Production Load Benchmark (\texttt{https://hospital-hrms.vercel.app} + TiDB Cloud)}
+\label{tab:live-cloud-perf}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|c|c|c|}
+\hline
+\textbf{Live Online Endpoint / Workload} & \textbf{VU} & \textbf{Req} & \textbf{RPS} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{Err} \\ \hline
+Staff Directory (\texttt{GET /api/employees}) & 10 & 40 & 7.5 & 865 & 1,967 & 1,985 & 0.00\% \\ \hline
+Shift Rosters (\texttt{GET /api/shifts}) & 10 & 40 & 7.7 & 765 & 1,896 & 1,901 & 0.00\% \\ \hline
+Attendance Logs (\texttt{GET /api/attendance}) & 10 & 40 & 9.7 & 748 & 938 & 1,838 & 0.00\% \\ \hline
+Payroll Runs (\texttt{GET /api/payroll/runs}) & 10 & 40 & 19.5 & 507 & 524 & 528 & 0.00\% \\ \hline
+3-Scenario CSP Benchmark (\texttt{/api/shifts/benchmark/scenarios}) & 10 & 30 & 20.9 & 440 & 541 & 569 & 0.00\% \\ \hline
+Mixed Authenticated Peak (5 Endpoints) & 20 & 100 & 29.5 & 576 & 889 & 1,537 & 0.00\% \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Dependency Security Audit and NFR Verification Matrix}
+
+Running \texttt{npm audit --json} across all \texttt{949} workspace dependencies (\texttt{226} production, \texttt{723} development) reported \texttt{30} advisories (\texttt{3} critical, \texttt{3} high, \texttt{24} moderate, \texttt{0} low). Inspection confirms that critical advisories reside in development/build tooling (\texttt{vitest}, \texttt{cross-spawn}) never bundled into production runtime artifacts, while \texttt{zod < 4.6.6} carries a high CWE-770 advisory mitigated operationally by Express's global \texttt{1~MB} JSON/URL-encoded body limit. Zero external packages or advisories were introduced by adopting native UTF-8 BOM CSV exchange and browser \texttt{localStorage} drafts. Table~\ref{tab:nfr-verdict} summarizes final verification verdicts for \texttt{NFR1--NFR6}.
+
+\begin{table}[H]
+\centering
+\caption{Non-Functional Requirements (\texttt{NFR1--NFR6}) Verification Matrix}
+\label{tab:nfr-verdict}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|c|p{2.3cm}|X|X|c|}
+\hline
+\textbf{ID} & \textbf{Attribute} & \textbf{Measured Evidence} & \textbf{Scope / Caveat} & \textbf{Verdict} \\ \hline
+NFR1 & Performance & Solver runs in \texttt{19.21--55.06~ms}; local \texttt{p95} \texttt{22.5--332.5~ms}; live cloud WAN 290/290 \texttt{200 OK} (\texttt{p50 = 440--865~ms}, \texttt{0\%} error). & Live cloud latency includes public WAN TLS handshake and TiDB Serverless round-trips. & PASS \\ \hline
+NFR2 & Security & 52 RBAC/JWT + admin IAM tests + \texttt{403} IDOR guards + live online \texttt{401/403} checks + BOM CSV neutralization. & Upstream \texttt{zod < 4.6.6} CWE-770 guarded via 1~MB body cap; dev tooling isolated. & PASS \\ \hline
+NFR3 & Data Isolation & Scoped \texttt{localStorage} keys; secrets absent from Git; per-user \texttt{/payroll} ownership checks. & Browser drafts are single-workstation local state by deliberate design. & PASS \\ \hline
+NFR4 & Usability & 6/6 Vitest UI tests, 0 TypeScript errors, 5/5 live online E2E passes, crash-recovery banner, lossless Excel BOM CSV. & Automated \texttt{jsdom} tests cover critical interactive components; rest covered by live E2E. & PASS \\ \hline
+NFR5 & Reliability & \texttt{IT-01--IT-08} verify InnoDB \texttt{FOR UPDATE}, \texttt{UNIQUE} locks, half-day leave, cutoff payroll; cloud \texttt{/health 200}. & Multi-instance memory mutexes defer safely to SQL \texttt{UNIQUE} + \texttt{FOR UPDATE}. & PASS \\ \hline
+NFR6 & Maintainability & \texttt{30} backend + \texttt{2} frontend suites (\texttt{307} local tests) + \texttt{8} real-DB IT + \texttt{5} cloud E2E pass deterministically. & Runtime statement coverage reached \texttt{82.14\%} (\texttt{89.61\%} functions; \texttt{84.14\%} Stmts / \texttt{90.50\%} Funcs in \texttt{src/services/}). & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{End-to-End (E2E) Testing}
+\label{sec:e2e-testing}
+
+Tier 3 verifies that frontend routing, React Query caching, modal interactions, JWT session transitions, and live cloud APIs work together in a real browser. The script \texttt{scripts/system-e2e-chrome.mjs} drove headless Chromium via CDP directly against the production online stack (\texttt{https://hospital-hrms.vercel.app} + TiDB Cloud), asserting zero uncaught browser console errors and zero HTTP \texttt{5xx} responses. Table~\ref{tab:e2e-results} lists the five multi-role online scenarios executed (5/5 passed).
+
+\begin{table}[H]
+\centering
+\caption{Live Online Multi-Role Browser E2E Scenarios (\texttt{https://hospital-hrms.vercel.app} via CDP)}
+\label{tab:e2e-results}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|c|p{2.3cm}|X|p{3.9cm}|c|}
+\hline
+\textbf{ID} & \textbf{Role / Scope} & \textbf{Executed Browser Flow} & \textbf{Observed Live Cloud Result} & \textbf{Status} \\ \hline
+ST-01 & \texttt{SUPER\_ADMIN} (\texttt{FR1--FR2}) & Open \texttt{/login}, submit \texttt{admin} credentials, verify session bootstrap and redirect to Dashboard & Landed on \texttt{/} (\texttt{3,505~ms}); 0 console errors; 0 HTTP \texttt{5xx} & PASS \\ \hline
+ST-02 & \texttt{SUPER\_ADMIN} (\texttt{FR9--FR10}) & Open \texttt{/shifts} -> click Create -> enter \texttt{/hr?tab=roster\_studio} -> select clinical dept (\texttt{DEP-HSTC}) -> trigger Preview -> inspect scrollable review and 3-scenario Benchmark & \texttt{ScrollReview=true}, \texttt{Preview=true}, \texttt{Benchmark=true} (\texttt{6,961~ms}) & PASS \\ \hline
+ST-03 & \texttt{SUPER\_ADMIN} (\texttt{FR23--FR24}) & Open Emergency Surge Dispatch modal on \texttt{/shifts} -> inspect 4 clinical playbooks -> switch to Team Builder and SLA/Benchmark tabs & \texttt{Playbooks=true}, \texttt{TeamBuilder=true}, \texttt{SLABenchmark=true} (\texttt{5,008~ms}) & PASS \\ \hline
+ST-04 & \texttt{SUPER\_ADMIN} (\texttt{FR11--FR22}) & Navigate sequentially through \texttt{/attendance}, \texttt{/handovers}, \texttt{/leaves}, and \texttt{/payroll} backed by TiDB Cloud & All 4 modules rendered live TiDB rows (\texttt{9,120~ms}); 0 HTTP \texttt{5xx}; 0 JS errors & PASS \\ \hline
+ST-05 & \texttt{DOCTOR} (\texttt{NFR2--NFR3}) & Log out, authenticate as \texttt{dr.c}, verify \texttt{/} clinical schedule, then call \texttt{/api/payroll/runs} in active browser session & Clinician session isolated (\texttt{6,379~ms}); \texttt{/api/payroll/runs} blocked with HTTP \texttt{403} & PASS \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\section{Test Execution Results, Defect Analysis, and Limitations}
+\label{sec:test-results-defects}
+
+\subsection{Code Coverage Summary}
+
+Running \texttt{npm run test:coverage} across all backend application runtime modules (30/30 suites, 301/301 tests passing in \texttt{12.28~s}) yielded \textbf{82.14\%} statement coverage (4,758/5,792 statements), \textbf{65.68\%} branch coverage, \textbf{89.61\%} function coverage (492/549 functions), and \textbf{83.06\%} line coverage. Across the 18 domain service modules in \texttt{backend/src/services/}, coverage reached \textbf{84.14\%} statements and \textbf{90.50\%} functions. Table~\ref{tab:coverage} reports exact module-level coverage across the primary clinical, workforce, and payroll services.
+
+\begin{table}[H]
+\centering
+\caption{Backend Runtime Code Coverage on Core Domain Services (Live Jest Run)}
+\label{tab:coverage}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
+\textbf{Backend Service Module} & \textbf{Stmts (\%)} & \textbf{Branches (\%)} & \textbf{Funcs (\%)} & \textbf{Lines (\%)} \\ \hline
+\texttt{rosterBenchmarkService.js} (3-Scenario \texttt{S0--S3} Suite) & 100.00 & 80.00 & 100.00 & 100.00 \\ \hline
+\texttt{handoverService.js} (Handovers, Stale Guards \& Checklists) & 98.34 & 66.18 & 100.00 & 98.86 \\ \hline
+\texttt{hrService.js} (Contracts, Insurance, Rewards \& Increments) & 96.42 & 78.65 & 100.00 & 96.42 \\ \hline
+\texttt{employeeService.js} (Directory, CCHN, Dossier \& Docs) & 94.38 & 69.23 & 100.00 & 94.81 \\ \hline
+\texttt{rosterOptimizerService.js} (MRV+LCV+Eject+2Opt Engine) & 90.90 & 82.41 & 98.82 & 92.16 \\ \hline
+\texttt{adminService.js} (Overview, IAM Lock, Reset \& Onboard TX) & 90.90 & 71.83 & 100.00 & 90.78 \\ \hline
+\texttt{departmentService.js} (Department CRUD \& Active Filtering) & 90.00 & 76.92 & 100.00 & 100.00 \\ \hline
+\texttt{taskService.js} (Clinical Daily Task Assignment \& Status) & 89.61 & 71.73 & 85.71 & 93.15 \\ \hline
+\texttt{attendanceService.js} (Clock-In/Out \& Overrun) & 84.31 & 76.36 & 92.30 & 85.85 \\ \hline
+\texttt{payrollService.js} (VND Cutoff, CSV Import, Bank \& Cancel TX) & 83.73 & 64.05 & 90.62 & 84.12 \\ \hline
+\texttt{shiftService.js} (Shift CRUD, Batch Schedule \& Overruns) & 82.06 & 63.68 & 87.93 & 82.99 \\ \hline
+\texttt{surgeIntelligenceService.js} (5 Hard Gates \& T1--T4) & 80.97 & 60.29 & 100.00 & 86.17 \\ \hline
+\texttt{authService.js} (JWT Authentication \& Session) & 79.10 & 68.88 & 100.00 & 78.78 \\ \hline
+\texttt{leaveService.js} (Two-Tier Approval, Balance \& Overlap) & 76.23 & 62.12 & 92.30 & 76.53 \\ \hline
+\texttt{surgeDispatchService.js} (Dispatch Lifecycle \& Locks) & 75.40 & 62.48 & 63.82 & 77.44 \\ \hline
+\texttt{kpiService.js} (Monthly 6-Group Clinical KPI) & 73.48 & 60.20 & 87.50 & 73.98 \\ \hline
+\textbf{Domain Services Aggregate (\texttt{src/services/})} & \textbf{84.14} & \textbf{67.62} & \textbf{90.50} & \textbf{85.32} \\ \hline
+\textbf{All Backend Runtime Files (\texttt{collectCoverageFrom})} & \textbf{82.14} & \textbf{65.68} & \textbf{89.61} & \textbf{83.06} \\ \hline
+\end{tabularx}
+\end{table}
+
+These coverage figures apply strictly to deployed backend runtime code---routes, controllers, services, middleware, and validation modules. Standalone database bootstrap and seed scripts are excluded from Jest coverage because their SQL behavior is verified directly through integration tests (\texttt{IT-01--IT-08}) and live TiDB migrations rather than mocks.
+
+
+\subsection{Defect Discovery and Resolution History}
+
+Testing across development iterations, live cloud deployment, and expanded unit suites exposed fourteen concrete defects spanning authentication security, authorization boundaries, transactional state machines, surge ranking logic, live MySQL concurrency, cross-module stale propagation, cutoff payroll accounting, cloud schema drift, controller status propagation, and frontend layout. Table~\ref{tab:defect-log} traces each defect to its root cause, resolution, and verification status.
+
+\begin{table}[H]
+\centering
+\caption{Full-Lifecycle Defect Discovery and Resolution Log (\texttt{DEF-01--DEF-14})}
+\label{tab:defect-log}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|c|p{2.0cm}|X|X|c|}
+\hline
+\textbf{ID} & \textbf{Phase / Area} & \textbf{Observed Defect and Root Cause} & \textbf{Resolution and Commit Trace} & \textbf{Status} \\ \hline
+DEF-01 & Security Review (Auth \& CORS) & Authentication flow exposed JWT token internals on the client and lacked strict production origin allowlisting in CORS configuration. & Hardened auth flow, hid raw JWT token exposure, and restricted CORS origin policy (\texttt{de3002f}, \texttt{85fbb96}, \texttt{142e885}). & Closed \\ \hline
+DEF-02 & Unit / RBAC (Attendance) & Attendance endpoints allowed invalid shift clock-ins and inconsistent role boundaries between clinical staff and administrators. & Added shift-window enforcement on clock-in and standardized 7-role RBAC rules (\texttt{187a18d}, \texttt{d2609c4}, \texttt{a987012}). & Closed \\ \hline
+DEF-03 & Security Audit (Multi-IDOR) & Regular staff could submit another employee's \texttt{staff\_id} across 5 controllers (attendance, payroll, employee, leave, handover). & Enforced strict ownership checks against \texttt{req.user.employee\_code}, returning \texttt{403 Forbidden} (\texttt{adcc355}). & Closed \\ \hline
+DEF-04 & Workflow TX (Leave \& Handover) & HR could skip Dept Head leave approval (\texttt{PENDING -> APPROVED}); handover authors could self-acknowledge or alter \texttt{COMPLETED} logs. & Locked strict leave state transitions with ACID balance updates; blocked self-sign (\texttt{400}) and completed handover edits (\texttt{409}) (\texttt{adcc355}). & Closed \\ \hline
+DEF-05 & Financial TX (Payroll VND) & Completed payroll runs could revert status, 0-payslip runs could be approved, and new primary bank accounts left old \texttt{is\_primary} flags active. & Added \texttt{SELECT ... FOR UPDATE} transactions, 0-payslip approval guard, one-way status lock, and primary-bank sync (\texttt{adcc355}, \texttt{e3b986d}). & Closed \\ \hline
+DEF-06 & Clinical Logic (Surge Dispatch) & Level 1 / Dept Head queries leaked inter-department staff; weighted 4-pillar scoring obscured priority order and missed active-shift/leave/200h overtime gates. & Enforced intra- vs. inter-department scope (\texttt{393bf99}) and replaced weighted score with 5 Hard Gates + Lexicographic Tiers \texttt{T1--T4} (\texttt{5c8c742}). & Closed \\ \hline
+DEF-07 & Real-DB Integration (SQL) & \texttt{GET /api/shifts/overrun/pending} threw HTTP \texttt{500} on real MySQL because \texttt{shiftService.js:1775} queried \texttt{d.department\_name} instead of \texttt{d.name}. & Corrected SQL alias to \texttt{d.name AS department\_name} and locked regression coverage in \texttt{IT-03} and \texttt{ST-04}. & Closed \\ \hline
+DEF-08 & Concurrency (\texttt{IT-05}) & Parallel surge creation and parallel clock-in caused MySQL InnoDB gap-lock deadlocks (\texttt{errno 1213}), returning HTTP \texttt{500} instead of \texttt{409}. & Added per-department and per-staff serialization locks (\texttt{withDepartmentLock}, \texttt{withStaffClockLock}) and mapped \texttt{errno 1213 -> 409}. & Closed \\ \hline
+DEF-09 & Frontend UI \& DOM Audit & Tab-switch race conditions in Leaves, duplicate dossier buttons, broken avatar rendering, and single-word table wraps at \texttt{1440x900}. & Removed race condition and duplicate controls (\texttt{496f91b}, \texttt{2dacee2}), fixed avatar URL rendering, and hardened table wrap CSS (0 remaining wraps). & Closed \\ \hline
+DEF-10 & Dual-Dept Contention (\texttt{IT-06}) & Concurrent surge calls targeting the same clinician from two departments bypassed single-department mutexes. & Added \texttt{Surge\_Dispatches} \texttt{VIRTUAL} generated \texttt{UNIQUE} slot indexes (\texttt{active\_dept\_lock}, \texttt{active\_staff\_lock}) and DAG \texttt{FOR UPDATE} TX; verified in \texttt{IT-06}. & Closed \\ \hline
+DEF-11 & Cross-Module Leave/KPI (\texttt{IT-07}) & Daytime half-day leaves risked cancelling night duties while full leave approvals could orphan unsigned handovers and KPI denominators. & Added half-day interval guard (\texttt{leaveOverlap.js}), auto-cancellation of unworked shifts, \texttt{is\_stale} handover block (\texttt{409}), and \texttt{REVIEW\_STALE} KPI flags; verified in \texttt{IT-07}. & Closed \\ \hline
+DEF-12 & Payroll Cutoff \& OT (\texttt{IT-08}) & Zero-attendance staff received synthetic 176h pay, fixed 8h night assumptions distorted short duties, and \texttt{CANCELLED} runs could leave locks sticky. & Eliminated fallback synthesis, added GMT+7 \texttt{nightHours.js}, split \texttt{settled\_run\_id} / \texttt{overtime\_settled\_run\_id}, and freed locks on \texttt{CANCELLED}; verified in \texttt{IT-08}. & Closed \\ \hline
+DEF-13 & Live Cloud E2E (\texttt{ST-04} / TiDB) & Production \texttt{GET /api/payroll/payslips/:id} threw HTTP \texttt{500} on TiDB Cloud (\texttt{Unknown column ps.kpi\_bonus}) due to older pre-existing \texttt{Pay\_Slips} table missing 6 columns; TiDB indexed ENUMs also threw \texttt{errno 8200} without explicit collation. & Added idempotent column guards for \texttt{Pay\_Slips} (\texttt{kpi\_bonus}, deductions, \texttt{import\_source}, \texttt{notes}) and explicit \texttt{utf8mb4\_unicode\_ci} ENUM collation in \texttt{migrate.js}; re-verified HTTP \texttt{200} and \texttt{5/5} online E2E pass. & Closed \\ \hline
+DEF-14 & Unit Regression (\texttt{shiftController}) & \texttt{DELETE /api/shifts/:id} returned HTTP \texttt{500} instead of \texttt{409 SHIFT\_ALREADY\_PAYROLLED} when a settled shift could not be deleted because the controller hardcoded status \texttt{500}. & Updated \texttt{shiftController.deleteShift} to forward \texttt{error.statusCode || 500} and \texttt{error.code}, returning clean \texttt{409}; locked in \texttt{shift.test.js}. & Closed \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Limitations and Threats to Validity}
+
+Three practical boundary conditions apply to these test results and should be weighed during clinical rollout:
+\begin{enumerate}
+    \item \textbf{Mocked Unit Tests vs.\ Live Database:} The 30 backend unit suites mock the database pool to keep feedback fast, while real InnoDB row locks, unique generated indexes, and foreign-key cascades are tested separately on live MySQL storage in \texttt{IT-01--IT-08} (\texttt{2.359~s}). On the final build, all unit suites (82.14\% runtime statement coverage), Vitest UI tests, real-database integration flows, live Chrome E2E (\texttt{ST-01--ST-05}), and 290-request cloud benchmarks passed, whereas the 1,280-request local loopback stress test (\texttt{PT-01A--PT-05}) served as the pre-cloud local baseline.
+    \item \textbf{Cloud Network Latency and Roster Scale:} The live cloud benchmark (\texttt{p50 = 440--865~ms}, \texttt{p95 = 524--1,967~ms}, \texttt{0.00\%} error) captures real WAN TLS round-trips and serverless database behavior, in contrast to localhost loopback (\texttt{p95 = 22.5--332.5~ms}). However, the seeded cloud database represents pilot-scale rosters; hospital-wide workloads above 500 clinicians remain to be profiled on dedicated database instances.
+    \item \textbf{UI Component Tests vs.\ Browser Walkthroughs:} Automated \texttt{jsdom} suites focus on high-risk stateful flows such as surge alerts, CSV round-trips, draft recovery, and scrollable review queues. Standard CRUD forms rely on TypeScript compilation, the five Chrome CDP E2E scenarios, and visual DOM checks at \texttt{1440x900}.
+\end{enumerate}
+
+Within these stated boundaries, the four-tier suite confirms that all 28 functional requirements and 6 non-functional requirements operate predictably and deterministically against live local and cloud relational persistence, with every discovered defect resolved and verified under automated regression.
+

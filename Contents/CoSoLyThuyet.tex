@@ -1,0 +1,204 @@
+\chapter{Market Research}
+
+\section{The Hospital Workforce Software Gap}
+
+\subsection{Market Context and Potential Integration Gap}
+Vietnam's healthcare sector has been undergoing digital transformation, although the adoption of digital technologies across healthcare administration and clinical operations remains uneven~\cite{ref1}. Hospital information systems and electronic medical records support important patient-related workflows, while workforce administration and coordination involve a broader range of operational requirements. In some hospital settings, these activities may also involve a combination of digital tools and paper-based records. Meanwhile, emergency department overcrowding and interruptions in clinical workflows can increase treatment delays and healthcare workers' mental workload~\cite{ref3,ref5}.\\
+
+Across global and domestic markets, existing software solutions address different aspects of enterprise workforce management and hospital operations. Based on the public product information reviewed for this study, it remains unclear whether these platforms provide a single integrated solution covering all the hospital-specific workforce requirements targeted by this project (Table~\ref{tab:white_space}):
+
+\begin{itemize}
+    \item \textbf{Horizontal Enterprise ERP and HRM Platforms:} Products such as SAP SuccessFactors, Paylocity, and Odoo provide capabilities for employee administration, attendance, payroll, and workforce planning. However, their general workforce management capabilities may require additional configuration or integration to address hospital-specific requirements, such as clinical credential validation, ward-level staffing coordination, emergency staff allocation, and structured clinical handovers.
+
+    \item \textbf{Hospital Information Systems (HIS / EMR):} Local platforms such as FPT.eHospital 2.0+ and VNPT-HIS support patient-related workflows and hospital administration, including medical records and healthcare service management. Some solutions also provide employee administration and related HR functions. Nevertheless, the publicly available documentation reviewed for this study does not establish the extent to which these platforms integrate workforce optimization activities, such as fatigue-aware rostering, credential-based emergency allocation, and shift-linked work process tracking.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Potential Integration Gap Between Enterprise HRM Platforms and Hospital Information Systems}
+\label{tab:white_space}
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Segment} & \textbf{Representative Systems} & \textbf{Primary Managed Entity} & \textbf{Potential Integration Gap in Hospital Operations} \\
+\midrule
+Enterprise ERP / HRM & SAP SuccessFactors, Paylocity, Odoo HR & Employee records, contracts, attendance, payroll, and workforce planning & General workforce management capabilities may require hospital-specific configuration or integration for clinical credential validation, ward-level staffing coordination, emergency staff allocation, and clinical handover continuity. \\
+\addlinespace
+Hospital Information System (HIS / EMR) & FPT.eHospital 2.0+, VNPT-HIS & Patient records, medical encounters, healthcare services, and hospital administration & The extent of integration between patient-related workflows and specialized workforce operations, including fatigue-aware rostering, emergency staff allocation, and shift-linked operational tracking, is not fully established by the reviewed public documentation. \\
+\addlinespace
+\textbf{Workforce Operations Layer (This Project)} & \textbf{Hospital HRMS-WPT} & \textbf{Employee readiness and workforce activities linked to hospital operations} & \textbf{Project scope:} combines HR administration, 24/7 rostering, tiered surge dispatch, hybrid handover tracking, and VND payroll in a focused workforce management platform. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why Hospital Workforce Management Requires Additional Operational Considerations}
+
+A common question is whether workforce scheduling tools designed for 24/7 industrial operations or corporate office environments can also be applied in hospitals. Although these environments share basic workforce management activities, such as shift scheduling, task assignment, and employee attendance, their operational requirements may differ in several important dimensions (Table~\ref{tab:hospital_vs_factory}). In clinical environments, workflow interruptions, coordination challenges, and emergency overcrowding can increase healthcare workers' mental workload and create risks to communication and continuity of care~\cite{ref2,ref3,ref4,ref5}. Consequently, hospital workforce management systems may require additional domain-specific rules for staff assignment, credential validation, fatigue management, and clinical handovers.
+
+\begin{table}[H]
+\centering
+\caption{Operational Comparison: 24/7 Industrial Factory, Corporate Office, and 24/7 Clinical Hospital}
+\label{tab:hospital_vs_factory}
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimension} & \textbf{24/7 Industrial Factory} & \textbf{Corporate / IT Office} & \textbf{24/7 Clinical Hospital} \\
+\midrule
+Shift Termination & Generally shift-based, with handovers or task continuation when operational conditions require. & Often task- or deadline-oriented, with unfinished work transferred or continued across working days. & Shift-based, with patient care responsibilities transferred through clinical handovers to maintain continuity of care. \\
+\addlinespace
+Demand Volatility & Production demand is generally planned but may vary due to orders, equipment conditions, or operational disruptions. & Workload commonly follows project schedules, deadlines, and changing business priorities. & Patient demand and emergency cases may create short-notice changes in ward workload and staffing requirements~\cite{ref5}. \\
+\addlinespace
+Handover Complexity & May involve production status, equipment conditions, safety issues, and pending maintenance tasks. & Commonly involves project updates, task status, and issue tracking. & Requires communication of relevant patient status, ongoing care, pending tasks, and clinical responsibilities~\cite{ref2,ref4,ref6}. \\
+\addlinespace
+Staff Substitutability & Depends on operator qualifications, equipment-specific training, and required competencies. & Depends on job responsibilities, team knowledge, and individual expertise. & Staff assignments must account for professional roles, clinical competencies, and specialty requirements. \\
+\addlinespace
+Credential Readiness & Relevant training, licenses, and safety qualifications may be required for specific operations. & Professional certifications may be relevant depending on job responsibilities and organizational policies. & Professional licenses and applicable clinical qualifications must be considered when determining eligibility for assigned duties. \\
+\addlinespace
+Fatigue \& Rest Management & May involve rotating shifts, overtime, and rest requirements for safety-sensitive operations. & Workload may vary with deadlines, projects, and occasional work outside regular hours. & Night duty, overtime, consecutive shifts, and rest intervals are relevant considerations in clinical workforce scheduling~\cite{ref3}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+\subsection{Target Segment and Low-Friction Adoption Strategy}
+
+The project's intended target segment consists of public and private general hospitals, particularly medium- to large-sized institutions with approximately 100--1,000 or more staff members. The platform is designed for hospitals that already use an HIS for patient-related administration and may require additional support for ward-level workforce coordination. This staff-size range represents the project's intended adoption segment rather than a statistically established classification of the Vietnamese hospital market.\\
+
+Within the hospital, the platform serves three main user groups: \textbf{HR \& Leadership} (employee contracts, leave management, VND payroll, and operational KPIs), \textbf{Department Heads \& Chief Nurses} (24/7 rostering and emergency surge dispatch), and \textbf{Clinicians} (self-service schedules, attendance recording, and shift handovers). To reduce adoption friction, Hospital HRMS-WPT is designed to operate alongside existing HIS software rather than replace it. The system also supports spreadsheet-based data import and export for administrative and accounting workflows. Digital handover records can be maintained alongside physical ward logbooks, allowing hospitals to retain familiar documentation practices while adopting more structured workforce coordination.
+
+\section{Case Study: SAP SuccessFactors and SAP's Healthcare Pivot}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{Images/SAPlogo.jpg}
+\vspace{0.1cm}
+\caption{SAP logo}
+\label{fig:saplogo}
+\end{figure}
+
+SAP SuccessFactors is a global enterprise Human Capital Management (HCM) suite that provides capabilities for core HR, payroll, and workforce management~\cite{ref8}. SAP also has a long history in healthcare administration through \textit{SAP Patient Management (IS-H)}, which was offered as part of SAP ERP. However, SAP announced the end of mainstream maintenance for IS-H on December 31, 2027, with extended maintenance available until 2030, and stated that it would not develop a direct successor within SAP S/4HANA~\cite{ref7}. Instead, SAP has outlined a partner-oriented approach in which specialized healthcare solutions can complement its enterprise platforms and integrate with them through standardized interfaces~\cite{ref7}. This transition illustrates how healthcare organizations may combine general-purpose enterprise systems with specialized solutions to address domain-specific operational requirements.
+
+\section{Case Study: Paylocity}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{Images/paylocitylogo.png}
+\vspace{0.1cm}
+\caption{Paylocity logo}
+\label{fig:paylocitylogo}
+\end{figure}
+Paylocity is a cloud-based Human Capital Management (HCM) and payroll platform serving approximately 41,650 clients across the United States as of June 2025~\cite{ref9}. Its platform integrates core HR, time and labor management, benefits administration, and payroll within a unified employee data environment~\cite{ref9}. This integrated data-management approach provides a useful reference for the design of our Attendance--Leave--Payroll pipeline, where employee records and attendance data are connected to payroll processing. However, Paylocity primarily addresses general business workforce management, while Hospital HRMS-WPT focuses on additional clinical operational requirements, including multi-role hospital rostering, credential-aware emergency staff allocation, fatigue-related scheduling constraints, and structured shift handover tracking. These requirements represent a specialized hospital workflow scope that is not established by the general capabilities described in Paylocity's public documentation.
+
+\section{Case Study: FPT.eHospital 2.0+}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{Images/FPTlogo.png}
+\vspace{0.1cm}
+\caption{FPT.eHospital 2.0 logo}
+\label{fig:ehospitallogo}
+\end{figure}
+In Vietnam, FPT.eHospital 2.0+ is a hospital information system designed to support a range of hospital administrative and clinical operations. Its documented scope includes workflows such as outpatient reception, electronic medical records, pharmacy management, and health insurance (BHYT) billing. While these capabilities support core hospital operations, the publicly available product information reviewed for this study does not establish whether the platform provides the specific workforce optimization features targeted by Hospital HRMS-WPT, such as credential-aware emergency staff allocation, fatigue-related scheduling constraints, hybrid shift handover tracking, and shift-linked operational KPIs. These requirements therefore represent areas for further evaluation when considering the integration of workforce management capabilities with an existing HIS.
+\section{Case Study: Odoo HR}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{Images/odoologo.png}
+\vspace{0.1cm}
+\caption{Odoo logo}
+\label{fig:odoologo}
+\end{figure}
+
+Odoo is an open-source ERP suite offering integrated HR, attendance, planning, and project management applications~\cite{ref11,ref12}. Its Planning module supports employee scheduling, role-based assignments, recurring shifts, and automated planning, while considering factors such as employee availability, time off, working hours, and scheduling conflicts~\cite{ref11}. However, adapting these general-purpose capabilities to 24/7 hospital operations requires additional clinical-specific logic, particularly for validating active professional credentials and specialty eligibility, enforcing post-night-shift rest requirements, ensuring fair emergency call-in allocation, and tracking verified handovers and shift overruns. Although Odoo supports linking shifts to projects, these clinical workflows may require further customization and integration beyond its documented standard functionality. Such extensions can increase implementation complexity and may introduce additional upgrade and maintenance overhead.
+
+\newpage
+\section{Specialized Healthcare Scheduling Platforms (QGenda and UKG)}
+
+In international healthcare markets, specialized workforce management platforms such as \textbf{QGenda} and \textbf{UKG (formerly Kronos)} provide dedicated solutions for healthcare workforce operations, including physician and nurse scheduling, on-call management, and workforce coordination~\cite{ref13,ref25}. These platforms offer advanced capabilities such as rule-based scheduling, credential management, workload monitoring, and time and attendance integration. However, their publicly documented product capabilities do not establish out-of-the-box compatibility with all Vietnamese-specific operational requirements, particularly VND-based payroll structures, local night-duty allowances, and workflows that connect digital shift records with physical ward logbooks. Consequently, deploying these platforms in Vietnamese hospital environments may require additional configuration, localization, or integration to accommodate local regulations and existing operational practices.
+
+\section{Comparative Summary and Research Gap}
+Table~\ref{tab:competitor_matrix} compares the reviewed platforms against the proposed Hospital HRMS-WPT across seven operational criteria. The comparison is based on capabilities documented in the public product information reviewed for this study.
+
+\begin{table}[H]
+\centering
+\caption{Operational Capability Matrix Across Reviewed Platforms}
+\label{tab:competitor_matrix}
+\renewcommand{\arraystretch}{1.2}
+\scriptsize
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash}p{2.8cm}
+*{5}{>{\centering\arraybackslash}X}
+>{\centering\arraybackslash}p{1.8cm}}
+\toprule
+\textbf{Operational Capability}
+& \textbf{SAP SF}
+& \textbf{Paylocity}
+& \textbf{FPT eHosp.}
+& \textbf{Odoo HR}
+& \textbf{QGenda / UKG}
+& \textbf{Proposed HRMS-WPT} \\
+\midrule
+
+Core HR \& VND Payroll
+& Partial
+& Partial
+& Documented
+& Configurable
+& Not established
+& \textbf{Documented} \\
+
+24/7 Clinical Calendar
+& Documented
+& Partial
+& Not established
+& Configurable
+& Documented
+& \textbf{Documented} \\
+
+Active Credential Gate
+& Not established
+& Partial
+& Not established
+& Configurable
+& Documented
+& \textbf{Documented} \\
+
+Rest \& 200h Cap Visibility
+& Partial
+& Partial
+& Not established
+& Configurable
+& Partial
+& \textbf{Documented} \\
+
+Explainable Surge (T1--T4)
+& Not established
+& Not established
+& Not established
+& Not established
+& Not established
+& \textbf{Documented} \\
+
+Hybrid Handover \& Logbook
+& Not established
+& Not established
+& Not established
+& Not established
+& Not established
+& \textbf{Documented} \\
+
+6-Dimension Clinical KPI
+& Partial
+& Partial
+& Partial
+& Partial
+& Partial
+& \textbf{Documented} \\
+
+\bottomrule
+\end{tabularx}
+
+\vspace{2mm}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Note:} ``Documented'' indicates that the reviewed public documentation explicitly describes the relevant capability. ``Partial'' indicates that related functionality exists, but the complete criterion has not been established. ``Configurable'' indicates that the platform provides general configuration mechanisms that may be adapted to the requirement. ``Not established'' means that sufficient supporting evidence was not identified in the reviewed documentation; it does not imply that the product cannot support the capability through customization or integration. For criteria involving Vietnamese regulations, documented general functionality does not necessarily establish compliance with specific local requirements.
+\end{minipage}
+\end{table}

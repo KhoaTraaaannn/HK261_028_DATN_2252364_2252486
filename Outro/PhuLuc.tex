@@ -1,0 +1,5254 @@
+\appendix
+\chapter{Appendices}
+
+\section{Glossary}
+
+
+\begin{longtable}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+
+Attendance Record &
+A record of an employee's clock-in and clock-out activities associated with an assigned work shift. It is used to track attendance, lateness, and overtime. \\
+\hline
+
+Automatic Shift Scheduling &
+The process of generating employee shift assignments automatically based on staffing requirements, employee eligibility, and scheduling constraints. \\
+\hline
+
+Clinical Roster &
+A structured schedule of clinical staff assignments across departments and shifts, used to ensure workforce availability and operational coverage. \\
+\hline
+
+Constraint &
+A rule or condition that must be considered during shift scheduling, such as employee eligibility, shift conflicts, staffing requirements, or availability. \\
+\hline
+
+Coverage &
+The extent to which scheduled employees satisfy the staffing requirements of a department or shift. \\
+\hline
+
+Department Delegation &
+The assignment of scheduling or roster-management responsibilities to an authorized representative within a hospital department. \\
+\hline
+
+Emergency Workforce Dispatch &
+The process of identifying, prioritizing, and assigning available employees to address unexpected staffing shortages or urgent workforce demands. \\
+\hline
+
+Fairness Score &
+A scheduling evaluation measure used to assess how evenly work assignments, particularly night shifts, are distributed among eligible employees. \\
+\hline
+
+Hard Constraint &
+A mandatory scheduling condition that must not be violated when generating or validating shift assignments. \\
+\hline
+
+Handover Report &
+A record created by an outgoing employee to communicate relevant work information, clinical notes, and equipment status to the incoming employee during a shift transition. \\
+\hline
+
+Leave Approval Workflow &
+The process of reviewing and approving employee leave requests through the required department-level and HR confirmation stages. \\
+\hline
+
+Monthly Payroll Run &
+A payroll processing cycle that calculates employee compensation for a specified period based on attendance records, applicable pay rates, and eligible overtime. \\
+\hline
+
+Overtime &
+The additional working time performed by an employee beyond the assigned shift duration, subject to the system's recording and approval rules. \\
+\hline
+
+Roster Preview &
+A proposed set of automatically generated shift assignments displayed for review and validation before being committed to the system. \\
+\hline
+
+Roster Commit &
+The operation of confirming and saving an approved roster preview as official shift assignments in the system. \\
+\hline
+
+Shift Overrun &
+A situation in which an employee continues working beyond the scheduled end time of an assigned shift. \\
+\hline
+
+Shift Scheduling Constraint &
+A specific operational or employee-related rule applied during roster generation to prevent invalid assignments and maintain staffing requirements. \\
+\hline
+
+Staffing Shortage &
+A situation in which the available eligible employees are insufficient to satisfy the workforce requirements of a department or shift. \\
+\hline
+
+Stale Handover &
+A handover record that is no longer valid for acknowledgment because its underlying shift has been cancelled or rescheduled. \\
+\hline
+
+Stale KPI Review &
+A KPI evaluation record marked for re-review when an underlying shift or attendance-related condition changes and may affect the evaluation. \\
+\hline
+
+\end{longtable}
+\section{Team Workload}
+
+\begin{table}[H]
+\centering
+\caption{Team Workload}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|p{3.5cm}|c|>{\centering\arraybackslash}p{3cm}|p{6cm}|}
+\hline
+\textbf{No.} & \textbf{Full Name} & \textbf{ID} & \textbf{Completion Of Assigned Tasks (\%)} & \textbf{Tasks} \\
+\hline
+
+1 & Tran Nguyen Anh Khoa & 2252364 & 100\% &
+Use Case Diagram; Activity Diagram; System Architecture Diagram; Class Diagram; Database Schema; Sequence Diagram; Acknowledgement; Declaration of Authenticity; Abstract; Introduction; Market Overview; Market Research: SAP; Market Research: Paylocity; System Requirements; System Analysis; System Design; Conclusion;  \\
+\hline
+
+2 & Phan Quang Minh & 2252486 & 100\% &
+ Sequence Diagram; Market Research: FPT eHospital; Market Research: Odoo; Tech stack decision; Mockup; Implementation; Testing; Deployment and Operations; \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\section{Project Resources}
+
+\large The repository is publicly accessible at: 
+
+\url{https://github.com/Wang-Mik/Hospital-HRMS}
+
+\Large \textbf{Figma Link}\\
+
+\large The design is publicly accessible at:
+
+\url{https://www.figma.com/design/jZ4LW1tvX2MrJq1xwKFSY9/Hospital-HRMs?node-id=5-213&t=8wTMZ3aO57QBqcBi-1}
+
+\vspace{0.5cm}
+
+\section{Testing Reports (Unit Test \& System Test)}
+
+\large The complete Unit Test matrix (\texttt{HRMS\_UnitTest\_Report.xlsx}) and System Test execution report with full defect log (\texttt{HRMS\_SystemTest\_Report.xlsx}) are publicly accessible at:
+
+\begin{itemize}
+    \item \textbf{Unit Test Report:} \url{https://docs.google.com/spreadsheets/d/17Gt5nCHT4JD_E9mZvDoiewBdg9Jx_E6m/edit?usp=sharing}
+    \item \textbf{System Test Report:} \url{https://docs.google.com/spreadsheets/d/1qeNHbwM3vHLb6wFpS9oK7hTnG_NsknPS/edit?usp=sharing}
+    \item \textbf{Shared Drive Folder:} \url{https://drive.google.com/drive/folders/1lxiPfu956FczEM0-doA9sNw6fb7GqefR?usp=sharing}
+\end{itemize}
+
+\section{Use Case Specification}
+
+\subsection{Employee Profile Management}
+
+\subsubsection{Use Case UC-01: View Employee List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-01: View Employee List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Employee List \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to view the list of employees available to them according to their assigned permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system and has permission to view employee information. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Employee Profile Management module.
+    \item User selects View Employee List.
+    \item System retrieves the employee records available to the user.
+    \item System displays the employee list.
+    \item User browses the displayed employee information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No employee records are available $\rightarrow$ system displays an empty list.
+    \item User does not have permission $\rightarrow$ system denies access.
+    \item Retrieving employee records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee list is displayed successfully. No employee information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-02: View Employee Detail}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-02: View Employee Detail} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Employee Detail \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to view the detailed information of a selected employee. \\
+\hline
+Preconditions & The user has permission to view employee information. The selected employee record exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the employee list.
+    \item User selects an employee.
+    \item System retrieves the selected employee's information.
+    \item System displays the employee details.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee record not found $\rightarrow$ system displays an error message.
+    \item User does not have permission to view the selected record $\rightarrow$ system denies access.
+    \item Retrieving employee information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected employee's details are displayed. No employee information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-03: View Full Employee Dossier}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-03: View Full Employee Dossier} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Full Employee Dossier \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to access the full employee dossier, including relevant personal, professional, and employment records. \\
+\hline
+Preconditions & The user has permission to access the employee dossier. The selected employee record exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User selects an employee record.
+    \item User selects View Full Employee Dossier.
+    \item System retrieves the employee's available profile information and related records.
+    \item System organizes and displays the employee dossier.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee record not found $\rightarrow$ system displays an error message.
+    \item Some dossier information is unavailable $\rightarrow$ system displays the available information.
+    \item User does not have permission $\rightarrow$ system denies access.
+\end{enumerate} \\
+\hline
+Postconditions & The employee dossier is displayed according to the user's access permissions. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-04: Update Own Profile}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-04: Update Own Profile} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Own Profile \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to update editable personal information in their own profiles. \\
+\hline
+Preconditions & The employee has successfully accessed the system. The employee profile exists. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses their personal profile.
+    \item System displays the current profile information.
+    \item Employee modifies the editable information.
+    \item Employee submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Invalid or incomplete information $\rightarrow$ system displays validation errors.
+    \item Update fails $\rightarrow$ system displays an error message and retains the existing information.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's editable profile information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-05: Create Employee}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-05: Create Employee} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Employee \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create a new employee record in the system. \\
+\hline
+Preconditions & HR Staff has permission to create employee records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Employee Profile Management module.
+    \item HR Staff selects Create Employee.
+    \item System displays the employee information form.
+    \item HR Staff enters the required employee information.
+    \item HR Staff submits the form.
+    \item System validates the submitted information.
+    \item System creates the employee record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid or duplicate information $\rightarrow$ system displays a validation error.
+    \item Employee creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new employee record is created successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-06: Update Employee Profile}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-06: Update Employee Profile} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Employee Profile \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to update the information of an existing employee profile. \\
+\hline
+Preconditions & HR Staff has permission to update employee records. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the employee list.
+    \item HR Staff selects an employee record.
+    \item System displays the current employee information.
+    \item HR Staff modifies the necessary information.
+    \item HR Staff submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Invalid information $\rightarrow$ system displays validation errors.
+    \item Employee record not found $\rightarrow$ system displays an error message.
+    \item Update fails $\rightarrow$ system retains the existing employee information.
+\end{enumerate} \\
+\hline
+Postconditions & The employee profile is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-07: Add Emergency Contact}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-07: Add Emergency Contact} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Add Emergency Contact \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to add a new emergency contact to their personal profiles. \\
+\hline
+Preconditions & The employee has successfully accessed their profile. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the emergency contact section.
+    \item Employee selects Add Emergency Contact.
+    \item System displays the emergency contact form.
+    \item Employee enters the contact information.
+    \item Employee submits the information.
+    \item System validates and saves the new emergency contact.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Saving the contact fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new emergency contact is added to the employee's profile. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-08: View Emergency Contact}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-08: View Emergency Contact} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Emergency Contact \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view the emergency contacts associated with their profiles. \\
+\hline
+Preconditions & The employee has successfully accessed their profile. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the emergency contact section.
+    \item System retrieves the employee's emergency contact records.
+    \item System displays the available emergency contacts.
+    \item Employee reviews the displayed contact information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No emergency contacts exist $\rightarrow$ system displays an empty list.
+    \item Retrieving contact information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's emergency contact information is displayed. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-09: Delete Emergency Contact}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-09: Delete Emergency Contact} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Delete Emergency Contact \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to remove an existing emergency contact from their personal profiles. \\
+\hline
+Preconditions & The employee has successfully accessed their profile. The selected emergency contact exists. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the emergency contact list.
+    \item Employee selects the emergency contact to delete.
+    \item System requests confirmation of the deletion.
+    \item Employee confirms the action.
+    \item System removes the selected emergency contact.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee cancels the deletion $\rightarrow$ system keeps the contact unchanged.
+    \item Contact not found $\rightarrow$ system displays an error message.
+    \item Deletion fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected emergency contact is removed from the employee's profile. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-10: Upload Employee's Document}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-10: Upload Employee's Document} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Upload Employee's Document \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to upload documents associated with their personnel profiles. \\
+\hline
+Preconditions & The employee has successfully accessed the system and is authorized to upload personal documents. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the employee documents section.
+    \item Employee selects Upload Employee's Document.
+    \item System displays the document upload form.
+    \item Employee selects a document and provides the required information.
+    \item Employee submits the document.
+    \item System validates the submitted file and information.
+    \item System stores the document and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Unsupported file format or invalid file $\rightarrow$ system displays a validation error.
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Upload fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The document is uploaded and associated with the employee's profile. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-11: View Employee Documents}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-11: View Employee Documents} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Employee Documents \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to view employee documents according to their assigned access permissions. \\
+\hline
+Preconditions & The user has permission to access the relevant employee documents. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the employee documents section.
+    \item User selects the relevant employee record.
+    \item System retrieves the available documents associated with the employee.
+    \item System displays the document list.
+    \item User selects a document to view.
+    \item System displays the selected document.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No documents are available $\rightarrow$ system displays an empty list.
+    \item Document not found or unavailable $\rightarrow$ system displays an error message.
+    \item User does not have permission $\rightarrow$ system denies access.
+\end{enumerate} \\
+\hline
+Postconditions & The available employee documents are displayed. No document information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-12: Review Employee Documents}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-12: Review Employee Documents} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Review Employee Documents \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to inspect submitted employee documents and evaluate whether they meet the required criteria. \\
+\hline
+Preconditions & HR Staff has permission to review employee documents. A submitted document is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the employee document review section.
+    \item System displays the submitted documents available for review.
+    \item HR Staff selects a document.
+    \item System displays the selected document and its relevant information.
+    \item HR Staff examines the document.
+    \item HR Staff determines the appropriate review result.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No documents are available for review $\rightarrow$ system displays an empty list.
+    \item Document cannot be accessed $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected employee document has been reviewed. HR Staff can proceed with approval or rejection through the corresponding extended use case. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-13: Approve Employee's Documents}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-13: Approve Employee's Documents} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Approve Employee's Documents \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Extends the Review Employee Documents use case by allowing HR Staff to approve a submitted document that meets the required criteria. \\
+\hline
+Preconditions & HR Staff has permission to review documents. The selected document has been submitted and is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff reviews the selected employee document.
+    \item HR Staff determines that the document meets the requirements.
+    \item HR Staff selects the approve action.
+    \item System updates the document review status to approved.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Document is no longer available for review $\rightarrow$ system displays an error message.
+    \item Approval fails $\rightarrow$ system displays an error message and retains the previous status.
+\end{enumerate} \\
+\hline
+Postconditions & The employee document is marked as approved. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-14: Reject Employee's Document}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-14: Reject Employee's Document} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Reject Employee's Document \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Extends the Review Employee Documents use case by allowing HR Staff to reject a submitted document that does not meet the required criteria. \\
+\hline
+Preconditions & HR Staff has permission to review documents. The selected document has been submitted and is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff reviews the selected employee document.
+    \item HR Staff determines that the document does not meet the requirements.
+    \item HR Staff selects the reject action.
+    \item HR Staff provides a rejection reason if required.
+    \item System updates the document review status to rejected.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required rejection information is missing $\rightarrow$ system requests the missing information.
+    \item Document is no longer available for review $\rightarrow$ system displays an error message.
+    \item Rejection fails $\rightarrow$ system displays an error message and retains the previous status.
+\end{enumerate} \\
+\hline
+Postconditions & The employee document is marked as rejected. The rejection information is recorded where applicable. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-15: Edit Emergency Contact}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-15: Edit Emergency Contact} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Edit Emergency Contact \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to modify the information of an existing emergency contact in their personal profiles. \\
+\hline
+Preconditions & The employee has successfully accessed their profile. The selected emergency contact exists. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the emergency contact list.
+    \item Employee selects the emergency contact to edit.
+    \item System displays the current contact information.
+    \item Employee modifies the necessary information.
+    \item Employee submits the changes.
+    \item System validates and saves the updated information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Invalid or incomplete information $\rightarrow$ system displays validation errors.
+    \item Contact not found $\rightarrow$ system displays an error message.
+    \item Update fails $\rightarrow$ system retains the existing contact information.
+\end{enumerate} \\
+\hline
+Postconditions & The emergency contact information is updated successfully. \\
+\hline
+\end{longtable}
+
+
+
+
+
+
+
+
+\subsection{Department Management}
+\label{app:detailed_database_design}
+
+\subsubsection{Use Case UC-16: View Department List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-16: View Department List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Department List \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to view the list of hospital departments available in the system. \\
+\hline
+Preconditions & The user has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Department Management module.
+    \item User selects View Department List.
+    \item System retrieves the available department records.
+    \item System displays the department list with relevant information.
+    \item User browses the displayed departments.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No departments are available $\rightarrow$ system displays an empty list.
+    \item Retrieving department records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The department list is displayed successfully. No department information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-17: View Department Detail}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-17: View Department Detail} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Department Detail \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows users to view detailed information about a selected hospital department. \\
+\hline
+Preconditions & The user has successfully accessed the system. The selected department exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the department list.
+    \item User selects a department.
+    \item System retrieves the selected department's information.
+    \item System displays the department details, including its name, code, description, and other available information.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Department record not found $\rightarrow$ system displays an error message.
+    \item Retrieving department information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected department's details are displayed. No department information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-18: Create Department}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-18: Create Department} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Department \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create a new department record in the system. \\
+\hline
+Preconditions & HR Staff has access to the Department Management module and permission to create department records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Department Management module.
+    \item HR Staff selects Create Department.
+    \item System displays the department information form.
+    \item HR Staff enters the department code, name, description, location, and other required information.
+    \item HR Staff submits the form.
+    \item System validates the submitted information.
+    \item System creates the department record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Department code already exists or submitted information is invalid $\rightarrow$ system displays a validation error.
+    \item Department creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new department record is created successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-19: Update Department}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-19: Update Department} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Department \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to update the information of an existing department. \\
+\hline
+Preconditions & HR Staff has permission to update department records. The selected department exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the department list.
+    \item HR Staff selects the department to update.
+    \item System retrieves and displays the current department information.
+    \item HR Staff modifies the necessary information.
+    \item HR Staff submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Department record not found $\rightarrow$ system displays an error message.
+    \item Invalid or incomplete information $\rightarrow$ system displays validation errors.
+    \item Update fails $\rightarrow$ system displays an error message and retains the existing information.
+\end{enumerate} \\
+\hline
+Postconditions & The department information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-20: Delete Department}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-20: Delete Department} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Delete Department \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to remove an existing department from the department management records. \\
+\hline
+Preconditions & HR Staff has permission to delete department records. The selected department exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the department list.
+    \item HR Staff selects the department to delete.
+    \item System displays the selected department's information.
+    \item HR Staff selects Delete Department.
+    \item System requests confirmation of the deletion.
+    \item HR Staff confirms the action.
+    \item System processes the deletion and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item HR Staff cancels the deletion $\rightarrow$ system keeps the department unchanged.
+    \item Department record not found $\rightarrow$ system displays an error message.
+    \item Department cannot be deleted due to existing dependencies $\rightarrow$ system displays an appropriate message.
+    \item Deletion fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected department is removed from the department records. \\
+\hline
+\end{longtable}
+
+\subsection{Shift Management}
+
+
+\subsubsection{Use Case UC-21: View Shift List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-21: View Shift List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Shift List \\
+\hline
+Actors & Employee, HR Staff, Department Head, Chief Nurse \\
+\hline
+Description & Allows users to view the list of employee shifts according to their assigned access permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Shift Management module.
+    \item User selects View Shift List.
+    \item System retrieves the available shift records.
+    \item System displays the shift list with relevant information, such as employee, department, and shift schedule.
+    \item User reviews the displayed shift information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No shift records are available $\rightarrow$ system displays an empty list.
+    \item Retrieving shift records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The available shift list is displayed successfully. No shift information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-22: View Shift Detail}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-22: View Shift Detail} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Shift Detail \\
+\hline
+Actors & Employee, HR Staff, Department Head, Chief Nurse \\
+\hline
+Description & Allows users to view detailed information about a selected shift. \\
+\hline
+Preconditions & The user has successfully accessed the system. The selected shift exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the shift list.
+    \item User selects a shift.
+    \item System retrieves the selected shift information.
+    \item System displays the shift details, including the assigned employee, department, start time, and end time.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Shift record not found $\rightarrow$ system displays an error message.
+    \item Retrieving shift information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected shift details are displayed successfully. No shift information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-23: Schedule Shift}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-23: Schedule Shift} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Schedule Shift \\
+\hline
+Actors & HR Staff, Department Head \\
+\hline
+Description & Allows authorized users to create a work shift by assigning an employee to a department and specifying the shift period. \\
+\hline
+Preconditions & The user has permission to schedule shifts. The selected employee and department exist in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Shift Management module.
+    \item User selects Schedule Shift.
+    \item System displays the shift scheduling form.
+    \item User selects the employee and department.
+    \item User specifies the shift start time and end time.
+    \item User submits the shift information.
+    \item System validates the submitted information and checks for scheduling conflicts.
+    \item System creates the shift record and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Employee or department does not exist $\rightarrow$ system displays an error message.
+    \item Shift conflicts with an existing schedule $\rightarrow$ system prevents scheduling and displays an appropriate message.
+    \item Scheduling fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The new shift is successfully recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-24: Batch Schedule Shifts}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-24: Batch Schedule Shifts} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Batch Schedule Shifts \\
+\hline
+Actors & HR Staff, Department Head, Chief Nurse \\
+\hline
+Description & Allows authorized users to create multiple employee shift schedules in a single operation. \\
+\hline
+Preconditions & The user has permission to perform batch shift scheduling. The required employee and department information is available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Shift Management module.
+    \item User selects Batch Schedule Shifts.
+    \item System displays the batch scheduling interface.
+    \item User provides the required scheduling information for multiple shifts.
+    \item User submits the batch schedule.
+    \item System validates the submitted shift records.
+    \item System processes the valid shift schedules.
+    \item System displays the processing results.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required scheduling information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Some shifts contain scheduling conflicts $\rightarrow$ system reports the affected records.
+    \item Batch processing fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The valid shift schedules are recorded, and the batch processing results are displayed. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-25: Delete Shift}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-25: Delete Shift} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Delete Shift \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to remove an existing shift record from the schedule. \\
+\hline
+Preconditions & The Department Head has permission to delete shifts. The selected shift exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the shift list.
+    \item Department Head selects the shift to delete.
+    \item System displays the selected shift information.
+    \item Department Head selects Delete Shift.
+    \item System processes the deletion request.
+    \item System removes the selected shift and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Shift record not found $\rightarrow$ system displays an error message.
+    \item Shift cannot be deleted due to its current state or related constraints $\rightarrow$ system displays an appropriate message.
+    \item Deletion fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected shift is removed from the schedule. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-26: Approve Shift Schedule}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-26: Approve Shift Schedule} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Approve Shift Schedule \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to review and approve submitted department shift schedules. \\
+\hline
+Preconditions & The Department Head has permission to approve shift schedules. A shift schedule awaiting approval is available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the shift approval section.
+    \item System displays the shift schedules awaiting approval.
+    \item Department Head selects a schedule to review.
+    \item System displays the relevant shift information.
+    \item Department Head examines the schedule.
+    \item Department Head approves the schedule.
+    \item System updates the approval status and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No schedules are awaiting approval $\rightarrow$ system displays an empty list.
+    \item Selected schedule is no longer available for approval $\rightarrow$ system displays an error message.
+    \item Approval fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected shift schedule is marked as approved. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-27: Manage Department Roster Delegate}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-27: Manage Department Roster Delegate} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Manage Department Roster Delegate \\
+\hline
+Actors & Chief Nurse \\
+\hline
+Description & Allows the Chief Nurse to manage the designated roster delegate responsible for handling scheduling activities within a department. \\
+\hline
+Preconditions & The Chief Nurse has permission to manage department roster delegates. The target department exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Chief Nurse accesses the department roster management section.
+    \item Chief Nurse selects a department.
+    \item System retrieves and displays the current roster delegate information.
+    \item Chief Nurse selects or updates the designated delegate.
+    \item Chief Nurse submits the changes.
+    \item System validates the submitted information.
+    \item System saves the delegate assignment and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Department not found $\rightarrow$ system displays an error message.
+    \item Selected employee is not eligible for the delegate assignment $\rightarrow$ system displays a validation message.
+    \item Updating the delegate fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The department roster delegate information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-28: Record Shift Overrun}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-28: Record Shift Overrun} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Record Shift Overrun \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to record additional working time when their actual working period exceeds the scheduled shift. \\
+\hline
+Preconditions & The employee has successfully accessed the system. An existing shift is available for recording an overrun. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the relevant shift record.
+    \item Employee selects the option to record a shift overrun.
+    \item System displays the shift overrun form.
+    \item Employee enters the additional working time and the required explanation.
+    \item Employee submits the overrun information.
+    \item System validates the submitted information.
+    \item System records the shift overrun for review.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Selected shift is not eligible for overrun recording $\rightarrow$ system displays an appropriate message.
+    \item Recording fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The shift overrun record is submitted and available for review. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-29: View Pending Shift Overrun}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-29: View Pending Shift Overrun} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Pending Shift Overrun \\
+\hline
+Actors & Employee, HR Staff, Department Head \\
+\hline
+Description & Allows users to view pending shift overrun records according to their assigned access permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Shift Management module.
+    \item User selects View Pending Shift Overrun.
+    \item System retrieves the relevant pending shift overrun records.
+    \item System displays the pending overrun information.
+    \item User reviews the displayed records.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No pending shift overrun records are available $\rightarrow$ system displays an empty list.
+    \item Retrieving overrun records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The pending shift overrun records are displayed. No overrun information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-30: Approve Shift Overrun}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-30: Approve Shift Overrun} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Approve Shift Overrun \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to review and approve submitted shift overrun records. \\
+\hline
+Preconditions & The Department Head has permission to approve shift overruns. A pending shift overrun record is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the pending shift overrun section.
+    \item System displays the available pending overrun records.
+    \item Department Head selects a shift overrun record.
+    \item System displays the relevant employee and overrun information.
+    \item Department Head reviews the submitted information.
+    \item Department Head approves the shift overrun.
+    \item System updates the overrun status and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No pending overrun record is available $\rightarrow$ system displays an empty list.
+    \item Selected record is no longer pending $\rightarrow$ system displays an error message.
+    \item Approval fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected shift overrun record is marked as approved. \\
+\hline
+\end{longtable}
+
+\subsection{Attendance Management}
+
+
+\subsubsection{Use Case UC-31: Clock In}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-31: Clock In} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Clock In \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to record their starting time when beginning a scheduled work shift. \\
+\hline
+Preconditions & The employee has access to the attendance system. The employee is eligible to clock in for the relevant shift. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Attendance Management module.
+    \item Employee selects Clock In.
+    \item System retrieves the employee's relevant shift information.
+    \item Employee performs the clock-in action.
+    \item System validates the employee and shift information.
+    \item System records the clock-in time and attendance information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee is not assigned to the selected shift $\rightarrow$ system rejects the clock-in request.
+    \item An active attendance record already exists $\rightarrow$ system prevents duplicate clock-in.
+    \item Invalid clock-in information $\rightarrow$ system displays a validation error.
+    \item Recording fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new attendance record is created with the employee's clock-in time. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+\newpage
+\subsubsection{Use Case UC-32: Clock Out}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-32: Clock Out} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Clock Out \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to record their ending time when completing a work shift. \\
+\hline
+Preconditions & The employee has an existing attendance record with a recorded clock-in time that has not yet been closed. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Attendance Management module.
+    \item Employee selects the active attendance record.
+    \item Employee selects Clock Out.
+    \item System retrieves the corresponding attendance record.
+    \item Employee submits the clock-out action and any relevant handover notes.
+    \item System validates the attendance record.
+    \item System records the clock-out time and updates the attendance record.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Attendance record does not exist $\rightarrow$ system displays an error message.
+    \item Attendance record has already been closed $\rightarrow$ system rejects the clock-out request.
+    \item Recording fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The attendance record is updated with the employee's clock-out time and relevant information. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\newpage
+\subsubsection{Use Case UC-33: View Attendance List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-33: View Attendance List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Attendance List \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to view attendance records for monitoring and administrative purposes. \\
+\hline
+Preconditions & HR Staff has successfully accessed the system and has permission to view attendance records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Attendance Management module.
+    \item HR Staff selects View Attendance List.
+    \item System retrieves the available attendance records.
+    \item System displays the attendance list with relevant information, such as employee, shift, attendance status, and recorded times.
+    \item HR Staff reviews the displayed records.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No attendance records are available $\rightarrow$ system displays an empty list.
+    \item HR Staff applies search or filtering criteria $\rightarrow$ system displays the matching records.
+    \item Retrieving attendance records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The attendance list is displayed successfully. No attendance information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+\newpage
+\subsubsection{Use Case UC-34: View Attendance Details}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-34: View Attendance Details} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Attendance Details \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to view detailed information about a specific employee attendance record. \\
+\hline
+Preconditions & HR Staff has permission to view attendance details. The selected attendance record exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the attendance list.
+    \item HR Staff selects an attendance record.
+    \item System retrieves the selected attendance information.
+    \item System displays the attendance details, including the employee, associated shift, clock-in time, clock-out time, and attendance status.
+    \item HR Staff reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Attendance record not found $\rightarrow$ system displays an error message.
+    \item Retrieving attendance information fails $\rightarrow$ system displays an error message.
+    \item HR Staff does not have permission to access the record $\rightarrow$ system denies access.
+\end{enumerate} \\
+\hline
+Postconditions & The selected attendance details are displayed successfully. No attendance information is modified. \\
+\hline
+\end{longtable}
+
+
+\subsection{Leave Management}
+
+
+\subsubsection{Use Case UC-35: Submit Leave Request}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-35: Submit Leave Request} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Submit Leave Request \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to submit leave requests by specifying the leave period, leave type, and relevant information. \\
+\hline
+Preconditions & The employee has successfully accessed the system. The employee is eligible to submit a leave request. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Leave Management module.
+    \item Employee selects Submit Leave Request.
+    \item System displays the leave request form.
+    \item Employee enters the start date, end date, leave type, and other required information.
+    \item Employee submits the request.
+    \item System validates the submitted information.
+    \item System records the leave request.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid date range or leave type $\rightarrow$ system displays a validation error.
+    \item Leave request submission fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The leave request is recorded and available for review. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-36: View Leave History}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-36: View Leave History} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Leave History \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view their previously submitted leave requests and their corresponding statuses. \\
+\hline
+Preconditions & The employee has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Leave Management module.
+    \item Employee selects View Leave History.
+    \item System retrieves the employee's leave request records.
+    \item System displays the leave history, including leave periods, leave types, and request statuses.
+    \item Employee reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No leave history is available $\rightarrow$ system displays an empty list.
+    \item Retrieving leave records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's leave history is displayed successfully. No leave information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-37: View Leave Balance}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-37: View Leave Balance} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Leave Balance \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view their available leave balances and related leave information for a selected year. \\
+\hline
+Preconditions & The employee has successfully accessed the system. Leave balance information is available in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Leave Management module.
+    \item Employee selects View Leave Balance.
+    \item Employee selects the relevant year if required.
+    \item System retrieves the employee's leave balance information.
+    \item System displays the available leave balances and related information.
+    \item Employee reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No leave balance information is available $\rightarrow$ system displays an appropriate message.
+    \item Invalid year is provided $\rightarrow$ system displays a validation error.
+    \item Retrieving leave balance information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's leave balance information is displayed successfully. No leave balance is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-38: View All Leave Requests}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-38: View All Leave Requests} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View All Leave Requests \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to view leave requests submitted by employees for administrative monitoring and management. \\
+\hline
+Preconditions & HR Staff has successfully accessed the system and has permission to view leave requests. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Leave Management module.
+    \item HR Staff selects View All Leave Requests.
+    \item System retrieves the available leave requests.
+    \item System displays the request list with relevant information, including employee, leave period, leave type, and request status.
+    \item HR Staff reviews the displayed requests.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No leave requests are available $\rightarrow$ system displays an empty list.
+    \item HR Staff applies filtering criteria $\rightarrow$ system displays matching requests.
+    \item Retrieving leave requests fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The leave request list is displayed successfully. No request information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-39: Approve Leave Request}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-39: Approve Leave Request} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Approve Leave Request \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to approve an employee's leave request after reviewing the submitted information. \\
+\hline
+Preconditions & The Department Head has permission to approve leave requests. The selected leave request is available and awaiting approval. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the leave request list.
+    \item Department Head selects a pending leave request.
+    \item System displays the request details.
+    \item Department Head reviews the submitted information.
+    \item Department Head selects Approve Leave Request.
+    \item System validates the request and the approval action.
+    \item System updates the request status to approved.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Leave request is no longer pending $\rightarrow$ system displays an error message.
+    \item Approval fails validation $\rightarrow$ system prevents the status update and displays an appropriate message.
+    \item Updating the request fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The leave request is marked as approved, and the updated status is recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-40: Review Leave Request}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-40: Review Leave Request} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Review Leave Request \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to examine submitted leave requests and evaluate the relevant information before making an approval decision. \\
+\hline
+Preconditions & The Department Head has permission to review leave requests. A submitted leave request is available for review. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the leave request list.
+    \item Department Head selects a leave request.
+    \item System retrieves and displays the request details.
+    \item Department Head reviews the employee information, leave period, leave type, and reason.
+    \item Department Head evaluates the request.
+    \item Department Head proceeds with an approval or rejection decision.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Leave request is not found $\rightarrow$ system displays an error message.
+    \item Leave request is no longer available for review $\rightarrow$ system displays an appropriate message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected leave request has been reviewed. The Department Head can proceed with an approval or rejection decision. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-41: Reject Leave Request}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-41: Reject Leave Request} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Reject Leave Request \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to reject an employee's leave request after reviewing the submitted information. \\
+\hline
+Preconditions & The Department Head has permission to reject leave requests. The selected leave request is available and awaiting approval. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head reviews the selected leave request.
+    \item Department Head selects Reject Leave Request.
+    \item Department Head provides a rejection reason if required.
+    \item System validates the rejection action.
+    \item System updates the request status to rejected.
+    \item System records the updated request information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Leave request is no longer pending $\rightarrow$ system displays an error message.
+    \item Required rejection information is missing $\rightarrow$ system requests the missing information.
+    \item Rejection fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The leave request is marked as rejected. The rejection information is recorded where applicable. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-42: Set Leave Balance}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-42: Set Leave Balance} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Set Leave Balance \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create or update an employee's leave balance for a specified year and leave type. \\
+\hline
+Preconditions & HR Staff has permission to manage leave balances. The selected employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Leave Management module.
+    \item HR Staff selects Set Leave Balance.
+    \item System displays the leave balance form.
+    \item HR Staff selects the employee and specifies the accrual year and leave type.
+    \item HR Staff enters the total leave days and used leave days.
+    \item HR Staff submits the information.
+    \item System validates the submitted values.
+    \item System saves the leave balance information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid leave type or balance values $\rightarrow$ system displays a validation error.
+    \item Employee record is not found $\rightarrow$ system displays an error message.
+    \item Saving the leave balance fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's leave balance is saved successfully for the specified year and leave type. \\
+\hline
+\end{longtable}
+
+\subsection{Payroll Management}
+
+
+\subsubsection{Use Case UC-43: View Payroll Runs}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-43: View Payroll Runs} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Payroll Runs \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to view the list of payroll runs created in the system and monitor their processing statuses. \\
+\hline
+Preconditions & HR Staff has successfully accessed the system and has permission to view payroll runs. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Payroll Management module.
+    \item HR Staff selects View Payroll Runs.
+    \item System retrieves the available payroll runs.
+    \item System displays the payroll run list, including the payroll period and current status.
+    \item HR Staff reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No payroll runs are available $\rightarrow$ system displays an empty list.
+    \item Retrieving payroll runs fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The payroll run list is displayed successfully. No payroll information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-44: View Payroll Run Details}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-44: View Payroll Run Details} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Payroll Run Details \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to view detailed information about a selected payroll run. \\
+\hline
+Preconditions & HR Staff has permission to access payroll run details. The selected payroll run exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the payroll run list.
+    \item HR Staff selects a payroll run.
+    \item System retrieves the selected payroll run information.
+    \item System displays the payroll period, status, and related pay slip information.
+    \item HR Staff reviews the displayed details.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Payroll run does not exist $\rightarrow$ system displays an error message.
+    \item Retrieving payroll run details fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected payroll run details are displayed successfully. No payroll information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-45: Create Payroll Run}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-45: Create Payroll Run} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Payroll Run \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to initiate a payroll run by specifying the start and end dates of the payroll period. \\
+\hline
+Preconditions & HR Staff has permission to create payroll runs. The specified payroll period is valid. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Payroll Management module.
+    \item HR Staff selects Create Payroll Run.
+    \item System displays the payroll run creation form.
+    \item HR Staff enters the start date and end date of the payroll period.
+    \item HR Staff submits the information.
+    \item System validates the submitted dates.
+    \item System creates a payroll run with its initial status.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required dates are missing $\rightarrow$ system requests the missing information.
+    \item Invalid date format or start date is later than end date $\rightarrow$ system displays a validation error.
+    \item Payroll run creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new payroll run is created and recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-46: Update Payroll Run Status}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-46: Update Payroll Run Status} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Payroll Run Status \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows authorized users to update the processing status of an existing payroll run. \\
+\hline
+Preconditions & The user has permission to update payroll run statuses. The selected payroll run exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the payroll run list.
+    \item User selects a payroll run.
+    \item System displays the current payroll run information and status.
+    \item User selects the new status.
+    \item User submits the status update.
+    \item System validates the requested status.
+    \item System updates the payroll run status.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Payroll run does not exist $\rightarrow$ system displays an error message.
+    \item Invalid status is provided $\rightarrow$ system rejects the update.
+    \item User is not authorized to update the status $\rightarrow$ system denies the operation.
+    \item Updating the status fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The payroll run status is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-47: Create Pay Slip}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-47: Create Pay Slip} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Pay Slip \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to create a pay slip record by associating an employee with an existing payroll run and providing the corresponding payroll information. \\
+\hline
+Preconditions & HR Staff has permission to create pay slips. The selected payroll run and employee exist in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Payroll Management module.
+    \item HR Staff selects Create Pay Slip.
+    \item System displays the pay slip creation form.
+    \item HR Staff selects the payroll run and employee.
+    \item HR Staff enters or provides the required pay slip information.
+    \item HR Staff submits the information.
+    \item System validates the submitted data.
+    \item System creates the pay slip record.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Payroll run or employee information is missing $\rightarrow$ system requests the missing information.
+    \item Selected payroll run or employee does not exist $\rightarrow$ system displays an error message.
+    \item Submitted pay slip information is invalid $\rightarrow$ system displays validation errors.
+    \item Pay slip creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A pay slip record is created and associated with the selected employee and payroll run. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-48: View Pay Slips}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-48: View Pay Slips} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Pay Slips \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows employees to view their own pay slips and authorized HR Staff to access employee pay slip records for administrative purposes. \\
+\hline
+Preconditions & The user has successfully accessed the system. The user is authorized to access the requested pay slip records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Payroll Management module.
+    \item User selects View Pay Slips.
+    \item System identifies the employee or retrieves the employee records according to the user's permissions.
+    \item System retrieves the available pay slips.
+    \item System displays the pay slip information, including the payroll period and payment details.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No pay slips are available $\rightarrow$ system displays an empty list.
+    \item User attempts to access another employee's pay slips without permission $\rightarrow$ system denies access.
+    \item Retrieving pay slips fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized pay slip records are displayed successfully. No payroll information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-49: View Pay Rate}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-49: View Pay Rate} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Pay Rate \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows employees to view their own pay rate and authorized HR Staff to retrieve employee pay rate information. \\
+\hline
+Preconditions & The user has successfully accessed the system. The requested employee pay rate information is available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Payroll Management module.
+    \item User selects View Pay Rate.
+    \item System identifies the employee whose pay rate is being requested.
+    \item System retrieves the corresponding pay rate information.
+    \item System displays the available pay rate details.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Pay rate information is unavailable $\rightarrow$ system displays an appropriate message.
+    \item User attempts to access another employee's information without permission $\rightarrow$ system denies access.
+    \item Retrieving pay rate information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized pay rate information is displayed successfully. No pay rate information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-50: Manage Pay Rates}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-50: Manage Pay Rates} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Manage Pay Rates \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows authorized HR Staff to retrieve and update employee pay rate information, including the base hourly rate and applicable tax tier. \\
+\hline
+Preconditions & The user has permission to manage pay rates. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Payroll Management module.
+    \item HR Staff selects Manage Pay Rates.
+    \item System retrieves and displays the available employee pay rate information.
+    \item HR Staff selects an employee.
+    \item System displays the employee's current pay rate.
+    \item HR Staff updates the base hourly rate or applicable tax tier.
+    \item HR Staff submits the changes.
+    \item System validates and saves the updated information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee record is not found $\rightarrow$ system displays an error message.
+    \item Invalid pay rate information $\rightarrow$ system displays validation errors.
+    \item User does not have permission to update pay rates $\rightarrow$ system denies the operation.
+    \item Updating pay rate information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's pay rate information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-51: Add Payment Election}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-51: Add Payment Election} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Add Payment Election \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to register their bank account information for receiving salary payments through direct deposit. \\
+\hline
+Preconditions & The employee has successfully accessed the system. The employee has the required bank account information. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Payroll Management module.
+    \item Employee selects Add Payment Election.
+    \item System displays the payment election form.
+    \item Employee enters the bank name, account number, and routing number.
+    \item Employee specifies whether the account should be the primary payment account.
+    \item Employee submits the information.
+    \item System validates the submitted information.
+    \item System saves the payment election.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required bank information is missing $\rightarrow$ system requests the missing information.
+    \item Invalid bank account information $\rightarrow$ system displays a validation error.
+    \item Saving the payment election fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's payment election is recorded successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-52: View Payment Elections}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-52: View Payment Elections} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Payment Elections \\
+\hline
+Actors & Employee, HR Staff \\
+\hline
+Description & Allows employees to view their registered payment elections and authorized HR Staff to retrieve employee payment election information. \\
+\hline
+Preconditions & The user has successfully accessed the system and is authorized to view the requested payment election information. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Payroll Management module.
+    \item User selects View Payment Elections.
+    \item System identifies the employee whose payment election information is requested.
+    \item System retrieves the corresponding payment election records.
+    \item System displays the available bank account information and primary account designation.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No payment election records are available $\rightarrow$ system displays an empty list.
+    \item User attempts to access another employee's payment information without permission $\rightarrow$ system denies access.
+    \item Retrieving payment election information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized payment election information is displayed successfully. No payment election information is modified. \\
+\hline
+\end{longtable}
+
+\subsection{Task Management}
+
+
+\subsubsection{Use Case UC-53: Create Task}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-53: Create Task} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Task \\
+\hline
+Actors & Department Head, Chief Nurse \\
+\hline
+Description & Allows Department Heads and Chief Nurses to create daily tasks and assign them to employees. \\
+\hline
+Preconditions & The user has permission to create tasks. The assigned employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Task Management module.
+    \item User selects Create Task.
+    \item System displays the task creation form.
+    \item User enters the task title and description.
+    \item User selects the employee responsible for the task.
+    \item User optionally associates the task with a shift and specifies a due date.
+    \item User submits the task information.
+    \item System validates the submitted information.
+    \item System creates the task and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Assigned employee does not exist $\rightarrow$ system displays an error message.
+    \item Invalid due date or task information $\rightarrow$ system rejects the submission.
+    \item Task creation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new task is created and assigned to the selected employee. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-54: View Task List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-54: View Task List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Task List \\
+\hline
+Actors & Department Head, Chief Nurse, Employee \\
+\hline
+Description & Allows users to view daily tasks according to their assigned responsibilities and access permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system and has permission to view task records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Task Management module.
+    \item User selects View Task List.
+    \item System retrieves the available tasks according to the user's access permissions.
+    \item System displays the task list, including task titles, assigned employees, due dates, and statuses.
+    \item User reviews the displayed tasks.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No tasks are available $\rightarrow$ system displays an empty list.
+    \item User applies filtering criteria $\rightarrow$ system displays matching tasks.
+    \item Retrieving task records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The task list is displayed successfully. No task information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-55: View Task Details}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-55: View Task Details} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Task Details \\
+\hline
+Actors & Department Head, Chief Nurse, Employee \\
+\hline
+Description & Allows users to view detailed information about a selected task. \\
+\hline
+Preconditions & The user has permission to access the selected task. The task exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the task list.
+    \item User selects a task.
+    \item System retrieves the selected task information.
+    \item System displays the task details, including its title, description, assigned employee, due date, status, and related shift if available.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Task does not exist $\rightarrow$ system displays an error message.
+    \item User is not authorized to access the selected task $\rightarrow$ system denies access.
+    \item Retrieving task details fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected task details are displayed successfully. No task information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-56: Update Task Information}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-56: Update Task Information} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Task Information \\
+\hline
+Actors & Department Head, Chief Nurse \\
+\hline
+Description & Allows Department Heads and Chief Nurses to modify existing task information, such as its title, description, assigned employee, and due date. \\
+\hline
+Preconditions & The user has permission to update tasks. The selected task exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the task list.
+    \item User selects the task to update.
+    \item System displays the current task information.
+    \item User modifies the required information.
+    \item User submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Task does not exist $\rightarrow$ system displays an error message.
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Assigned employee does not exist $\rightarrow$ system rejects the update.
+    \item Updating the task fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected task information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-57: Update Task Status}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-57: Update Task Status} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Task Status \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to update the status of tasks assigned to them during task execution. \\
+\hline
+Preconditions & The employee has successfully accessed the system. The selected task is assigned to the employee. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Task Management module.
+    \item Employee selects an assigned task.
+    \item System displays the current task information and status.
+    \item Employee selects the new task status.
+    \item Employee submits the status update.
+    \item System validates the selected status.
+    \item System updates the task status.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Task does not exist $\rightarrow$ system displays an error message.
+    \item Task is not assigned to the employee $\rightarrow$ system denies the update.
+    \item Invalid status is provided $\rightarrow$ system displays a validation error.
+    \item Updating the task status fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The task status is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-58: Delete Task}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-58: Delete Task} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Delete Task \\
+\hline
+Actors & Department Head, Chief Nurse \\
+\hline
+Description & Allows Department Heads and Chief Nurses to delete an existing task from the system. \\
+\hline
+Preconditions & The user has permission to delete tasks. The selected task exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the task list.
+    \item User selects the task to delete.
+    \item System displays the selected task information.
+    \item User selects Delete Task.
+    \item System processes the deletion request.
+    \item System deletes the selected task.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Task does not exist $\rightarrow$ system displays an error message.
+    \item User is not authorized to delete the task $\rightarrow$ system denies the operation.
+    \item Deletion fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected task is removed from the system. \\
+\hline
+\end{longtable}
+
+\subsection{Handover Management}
+
+
+\subsubsection{Use Case UC-59: Create Handover Report}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-59: Create Handover Report} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Handover Report \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees from the outgoing shift to create a handover report containing relevant information and notes for the incoming shift. \\
+\hline
+Preconditions & The employee has successfully accessed the system and has permission to create handover reports. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Handover Management module.
+    \item Employee selects Create Handover Report.
+    \item System displays the handover report form.
+    \item Employee selects the outgoing and incoming shifts.
+    \item Employee enters relevant handover information and critical notes.
+    \item Employee submits the handover report.
+    \item System validates the submitted information.
+    \item System saves the handover report and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Selected shift information is unavailable $\rightarrow$ system displays an error message.
+    \item Creating the handover report fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The handover report is created and recorded in the system for the incoming shift to review. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-60: View Handover List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-60: View Handover List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Handover List \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view available handover reports and identify reports related to their shifts. \\
+\hline
+Preconditions & The employee has successfully accessed the system and has permission to view handover reports. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Handover Management module.
+    \item Employee selects View Handover List.
+    \item System retrieves the available handover reports.
+    \item System displays the reports with relevant information, including shift details, creation date, and status.
+    \item Employee reviews the displayed list.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No handover reports are available $\rightarrow$ system displays an empty list.
+    \item Retrieving handover reports fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The handover report list is displayed successfully. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-61: View Handover Details}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-61: View Handover Details} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Handover Details \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view the detailed information of a selected handover report before or during a shift transition. \\
+\hline
+Preconditions & The employee has permission to access the selected handover report. The report exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the handover report list.
+    \item Employee selects a handover report.
+    \item System retrieves the selected report and its related information.
+    \item System displays the outgoing and incoming shifts, critical notes, and other recorded details.
+    \item Employee reviews the handover information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Handover report does not exist $\rightarrow$ system displays an error message.
+    \item Employee is not authorized to access the report $\rightarrow$ system denies access.
+    \item Retrieving report details fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected handover report details are displayed successfully. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-62: Update Handover Report}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-62: Update Handover Report} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Handover Report \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to modify an existing handover report, including its notes, shift information, and other recorded details. \\
+\hline
+Preconditions & The employee has permission to update the selected handover report. The report exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the handover report list.
+    \item Employee selects the report to update.
+    \item System displays the current handover information.
+    \item Employee modifies the necessary information.
+    \item Employee submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Handover report does not exist $\rightarrow$ system displays an error message.
+    \item Updated information is invalid $\rightarrow$ system displays validation errors.
+    \item Updating the report fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The handover report is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-63: Acknowledge Handover}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-63: Acknowledge Handover} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Acknowledge Handover \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees from the incoming shift to acknowledge and confirm receipt of the handover report from the outgoing shift. \\
+\hline
+Preconditions & A handover report exists and is available for acknowledgment. The employee belongs to the incoming shift. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the Handover Management module.
+    \item Employee selects the handover report requiring acknowledgment.
+    \item System displays the handover report details.
+    \item Employee reviews the information provided by the outgoing shift.
+    \item Employee confirms the handover.
+    \item System records the acknowledging employee.
+    \item System updates the handover status to completed.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Handover report does not exist $\rightarrow$ system displays an error message.
+    \item Employee is not authorized to acknowledge the report $\rightarrow$ system denies the operation.
+    \item Acknowledgment fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The handover report is acknowledged, and its status is updated to completed. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-64: Delete Handover}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-64: Delete Handover} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Delete Handover \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows authorized employees to delete an existing handover report from the system. \\
+\hline
+Preconditions & The employee has permission to delete the selected handover report. The report exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the handover report list.
+    \item Employee selects the report to delete.
+    \item System displays the selected report information.
+    \item Employee selects Delete Handover.
+    \item System processes the deletion request.
+    \item System deletes the selected handover report.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Handover report does not exist $\rightarrow$ system displays an error message.
+    \item Employee is not authorized to delete the report $\rightarrow$ system denies the operation.
+    \item Deletion fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected handover report is deleted from the system. \\
+\hline
+\end{longtable}
+
+\subsection{Employee Benefits \& Relations Management}
+
+
+\subsubsection{Use Case UC-65: View Employment Contract}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-65: View Employment Contract} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Employment Contract \\
+\hline
+Actors & HR Staff, Department Head, Employee \\
+\hline
+Description & Allows authorized users to view employment contract information. Employees can access their own contract information, while HR Staff and Department Heads can review contract records according to their permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system and is authorized to view the requested contract information. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Employee Benefits \& Relations Management module.
+    \item User selects View Employment Contract.
+    \item System retrieves the relevant employment contract records according to the user's permissions.
+    \item System displays the contract information, including contract type, effective date, expiration date, and status.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No contract records are available $\rightarrow$ system displays an empty result message.
+    \item User is not authorized to access the requested contract $\rightarrow$ system denies access.
+    \item Retrieving contract information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized employment contract information is displayed successfully. No contract information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-66: Upload Employment Contract}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-66: Upload Employment Contract} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Upload Employment Contract \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to upload and register an employment contract for an employee in the system. \\
+\hline
+Preconditions & HR Staff has permission to manage employment contracts. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the Employee Benefits \& Relations Management module.
+    \item HR Staff selects Upload Employment Contract.
+    \item System displays the contract information form.
+    \item HR Staff selects the employee and provides the contract information.
+    \item HR Staff uploads or provides the contract document.
+    \item HR Staff submits the information.
+    \item System validates the submitted data.
+    \item System saves the employment contract information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Target employee does not exist $\rightarrow$ system displays an error message.
+    \item Contract information is invalid $\rightarrow$ system rejects the submission.
+    \item Saving the contract fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employment contract information is recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-67: Update Employment Contract}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-67: Update Employment Contract} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Employment Contract \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to update the information of an existing employment contract, such as its type, effective date, expiration date, and status. \\
+\hline
+Preconditions & HR Staff has permission to manage employment contracts. The selected employee and contract record exist in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the employment contract list.
+    \item HR Staff selects the contract to update.
+    \item System displays the current contract information.
+    \item HR Staff modifies the necessary information.
+    \item HR Staff submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Contract record does not exist $\rightarrow$ system displays an error message.
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Updating the contract fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employment contract information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-68: View Insurance Records}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-68: View Insurance Records} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Insurance Records \\
+\hline
+Actors & HR Staff, Employee \\
+\hline
+Description & Allows HR Staff to review employee insurance records and employees to view their own insurance information. \\
+\hline
+Preconditions & The user has successfully accessed the system and is authorized to view the requested insurance records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Employee Benefits \& Relations Management module.
+    \item User selects View Insurance Records.
+    \item System retrieves the relevant insurance information according to the user's permissions.
+    \item System displays the available insurance records and their details.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No insurance records are available $\rightarrow$ system displays an empty result message.
+    \item User is not authorized to access the requested records $\rightarrow$ system denies access.
+    \item Retrieving insurance information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized insurance records are displayed successfully. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-69: Update Insurance Information}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-69: Update Insurance Information} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Insurance Information \\
+\hline
+Actors & HR Staff \\
+\hline
+Description & Allows HR Staff to update employee insurance information, including relevant insurance details and registration status. \\
+\hline
+Preconditions & HR Staff has permission to manage insurance records. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item HR Staff accesses the insurance records.
+    \item HR Staff selects the employee whose information needs to be updated.
+    \item System displays the current insurance information.
+    \item HR Staff modifies the necessary details.
+    \item HR Staff submits the changes.
+    \item System validates the updated information.
+    \item System saves the changes.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee record does not exist $\rightarrow$ system displays an error message.
+    \item Required information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Updating insurance information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's insurance information is updated successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-70: Create Commendation \& Disciplinary Record}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-70: Create Commendation \& Disciplinary Record} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Commendation \& Disciplinary Record \\
+\hline
+Actors & HR Staff, Department Head \\
+\hline
+Description & Allows authorized users to create employee commendation or disciplinary records to document recognition and disciplinary actions. \\
+\hline
+Preconditions & The user has permission to create commendation and disciplinary records. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Employee Benefits \& Relations Management module.
+    \item User selects Create Commendation \& Disciplinary Record.
+    \item System displays the record creation form.
+    \item User selects the employee and record type.
+    \item User enters the relevant decision details and description.
+    \item User submits the information.
+    \item System validates the submitted data.
+    \item System saves the record.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Target employee does not exist $\rightarrow$ system displays an error message.
+    \item Invalid record type or information $\rightarrow$ system rejects the submission.
+    \item Creating the record fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new commendation or disciplinary record is created and associated with the selected employee. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-71: View Commendation \& Disciplinary Records}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-71: View Commendation \& Disciplinary Records} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Commendation \& Disciplinary Records \\
+\hline
+Actors & HR Staff, Department Head, Employee \\
+\hline
+Description & Allows authorized users to view employee commendation and disciplinary records according to their access permissions. \\
+\hline
+Preconditions & The user has successfully accessed the system and is authorized to view the requested records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Employee Benefits \& Relations Management module.
+    \item User selects View Commendation \& Disciplinary Records.
+    \item System retrieves the relevant records.
+    \item System displays the records, including employee information, record type, and decision details.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No records are available $\rightarrow$ system displays an empty result message.
+    \item User is not authorized to access the requested records $\rightarrow$ system denies access.
+    \item Retrieving records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The authorized commendation and disciplinary records are displayed successfully. No information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-72: Update Salary Increment Information}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-72: Update Salary Increment Information} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Update Salary Increment Information \\
+\hline
+Actors & Authorized Hospital Approver \\
+\hline
+Description & Allows authorized hospital-level approvers to update an employee's salary increment information, including the relevant salary increment date and privacy settings. \\
+\hline
+Preconditions & The user has hospital-level approval permission. The target employee exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Authorized user accesses the Employee Benefits \& Relations Management module.
+    \item User selects Update Salary Increment Information.
+    \item System retrieves and displays the employee's current salary increment information.
+    \item User updates the relevant salary increment date or privacy settings.
+    \item User submits the changes.
+    \item System validates the submitted information.
+    \item System saves the updated information.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee record does not exist $\rightarrow$ system displays an error message.
+    \item Invalid information is provided $\rightarrow$ system displays validation errors.
+    \item User does not have the required approval permission $\rightarrow$ system denies the operation.
+    \item Updating salary increment information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's salary increment information is updated successfully. \\
+\hline
+\end{longtable}
+
+\subsection{KPI Management}
+
+
+\subsubsection{Use Case UC-73: View Personal KPI History}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-73: View Personal KPI History} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Personal KPI History \\
+\hline
+Actors & Employee \\
+\hline
+Description & Allows employees to view their personal KPI evaluation history and review their performance results across different months. \\
+\hline
+Preconditions & The employee has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Employee accesses the KPI Management module.
+    \item Employee selects View Personal KPI History.
+    \item System retrieves the employee's monthly KPI records.
+    \item System displays the KPI history, including evaluation months, total scores, and corresponding grades.
+    \item Employee reviews the displayed results.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No KPI records are available $\rightarrow$ system displays an empty result message.
+    \item Retrieving KPI history fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's personal KPI history is displayed successfully. No KPI information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-74: View Monthly KPI List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-74: View Monthly KPI List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Monthly KPI List \\
+\hline
+Actors & HR Staff, Department Head \\
+\hline
+Description & Allows HR Staff and Department Heads to view monthly KPI records for monitoring and employee performance evaluation purposes. \\
+\hline
+Preconditions & The user has successfully accessed the system and has permission to view monthly KPI records. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the KPI Management module.
+    \item User selects View Monthly KPI List.
+    \item User specifies the relevant month or applies available filtering criteria.
+    \item System retrieves the matching KPI records.
+    \item System displays the monthly KPI list, including employee information, total scores, grades, and evaluation statuses.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No KPI records are available for the selected month $\rightarrow$ system displays an empty result message.
+    \item Invalid filtering criteria are provided $\rightarrow$ system displays a validation message.
+    \item Retrieving KPI records fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The monthly KPI list is displayed successfully. No KPI information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-75: Evaluate Employee KPI}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-75: Evaluate Employee KPI} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Evaluate Employee KPI \\
+\hline
+Actors & Department Head \\
+\hline
+Description & Allows Department Heads to evaluate employee performance by reviewing and providing scores for relevant KPI criteria, including work quality, communication, competence, and innovation. \\
+\hline
+Preconditions & The Department Head has permission to evaluate employee KPIs. The selected employee has an available KPI record for the relevant month. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Department Head accesses the KPI Management module.
+    \item Department Head selects an employee from the monthly KPI list.
+    \item System retrieves and displays the employee's KPI information.
+    \item Department Head reviews the available performance data.
+    \item Department Head enters or updates the evaluation scores and relevant notes.
+    \item Department Head submits the evaluation.
+    \item System validates the submitted evaluation information.
+    \item System calculates the total KPI score and determines the corresponding grade based on the configured criteria.
+    \item System saves the evaluation results.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Employee KPI record does not exist $\rightarrow$ system displays an error message.
+    \item Required evaluation information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Department Head does not have permission to evaluate the selected employee $\rightarrow$ system denies the operation.
+    \item Saving the evaluation fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The employee's KPI evaluation information, total score, and corresponding grade are saved successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-76: Automatically Calculate Monthly KPI}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-76: Automatically Calculate Monthly KPI} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Automatically Calculate Monthly KPI \\
+\hline
+Actors & None (System-initiated process) \\
+\hline
+Description & Allows the system to automatically calculate monthly KPI metrics based on employee attendance, scheduled shifts, and handover records. The system applies the configured scoring weights to determine the total KPI score and corresponding grade. \\
+\hline
+Preconditions & Employee attendance, shift scheduling, and handover data for the relevant month are available in the system. KPI scoring criteria and role-based weights have been configured. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item System initiates the monthly KPI calculation process for the selected month.
+    \item System retrieves the active employee records.
+    \item System collects the relevant attendance, shift, and handover information for each employee.
+    \item System calculates the corresponding KPI metrics.
+    \item System applies the configured scoring weights according to each employee's role.
+    \item System calculates the total KPI score and determines the corresponding grade.
+    \item System saves or updates the monthly KPI records.
+    \item System completes the calculation process.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required employee or operational data is unavailable $\rightarrow$ system processes the available information according to the configured calculation rules.
+    \item Invalid KPI month or calculation parameters $\rightarrow$ system rejects the calculation request.
+    \item Calculation or database operation fails $\rightarrow$ system reports an error.
+\end{enumerate} \\
+\hline
+Postconditions & Monthly KPI records are calculated and stored for the applicable employees. \\
+\hline
+\end{longtable}
+
+\subsection{Surge Dispatch Management}
+
+
+
+\subsubsection{Use Case UC-77: View Surge Dispatch Session}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-77: View Surge Dispatch Session} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Surge Dispatch Session \\
+\hline
+Actors & Department Head, Employee, HR Staff, Chief Nurse \\
+\hline
+Description & Allows users to view active surge dispatch sessions and their relevant information, including the target department, dispatch status, selected staff member, and response status. \\
+\hline
+Preconditions & The user has successfully accessed the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Surge Dispatch Management module.
+    \item User selects View Surge Dispatch Session.
+    \item System retrieves the available active dispatch sessions.
+    \item System displays the session information and current status.
+    \item User reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No active dispatch sessions are available $\rightarrow$ system displays an empty result message.
+    \item Retrieving dispatch sessions fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The available surge dispatch session information is displayed. No session information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-78: View Recommended Staff Candidates}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-78: View Recommended Staff Candidates} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Recommended Staff Candidates \\
+\hline
+Actors & Department Head, HR Staff, Chief Nurse \\
+\hline
+Description & Allows authorized users to view the list of staff members recommended for surge dispatch based on their eligibility and suitability for the staffing requirement. \\
+\hline
+Preconditions & The user has permission to access surge dispatch candidate recommendations. The target department and staffing requirements are available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Surge Dispatch Management module.
+    \item User selects View Recommended Staff Candidates.
+    \item User specifies the target department and relevant staffing requirements.
+    \item System retrieves and ranks eligible staff candidates.
+    \item System displays the recommended candidates with their suitability scores and relevant information.
+    \item User reviews the candidate list.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No eligible candidates are found $\rightarrow$ system displays an appropriate message.
+    \item Invalid department or staffing requirements are provided $\rightarrow$ system displays a validation message.
+    \item Retrieving candidate information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The recommended staff candidate list is displayed for review. No dispatch session is created automatically. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-79: Record Call Result}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-79: Record Call Result} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Record Call Result \\
+\hline
+Actors & Department Head, HR Staff, Chief Nurse \\
+\hline
+Description & Allows authorized users to record the outcome of contacting the selected staff member in an active surge dispatch session. \\
+\hline
+Preconditions & The user has permission to manage surge dispatch sessions. An active dispatch session exists and has a selected staff member. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses an active surge dispatch session.
+    \item User selects Record Call Result.
+    \item System displays the selected staff member's information.
+    \item User records the call outcome, such as acceptance, rejection, or unreachable status.
+    \item User provides additional notes if necessary.
+    \item User submits the call result.
+    \item System validates and records the result.
+    \item System updates the dispatch session according to the recorded outcome.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Dispatch session does not exist or is no longer active $\rightarrow$ system displays an error message.
+    \item Invalid call result is provided $\rightarrow$ system displays a validation message.
+    \item Call result submission fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The call result is recorded and the dispatch session is updated accordingly. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-80: Automatically Promote Next Candidate}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-80: Automatically Promote Next Candidate} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Automatically Promote Next Candidate \\
+\hline
+Actors & None (System-initiated process) \\
+\hline
+Description & Allows the system to automatically select the next eligible candidate from the existing recommendation list when the currently selected candidate rejects the dispatch request or cannot be reached. \\
+\hline
+Preconditions & An active surge dispatch session exists. The current candidate has been marked as rejected or unreachable. Additional candidates are available in the session's candidate list. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item System receives a recorded rejection or unreachable call result.
+    \item System identifies candidates who have not yet been contacted.
+    \item System selects the next candidate according to the existing recommendation order.
+    \item System updates the selected staff member in the dispatch session.
+    \item System resets the response status for the newly selected candidate.
+    \item System updates the dispatch session information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No additional candidates are available $\rightarrow$ system records the final call outcome and indicates that no further candidate is available.
+    \item Updating the dispatch session fails $\rightarrow$ system reports an error.
+\end{enumerate} \\
+\hline
+Postconditions & The next candidate is selected and the dispatch session is updated, or the session records that the candidate list has been exhausted. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-81: Find and Rank Eligible Staff}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-81: Find and Rank Eligible Staff} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Find and Rank Eligible Staff \\
+\hline
+Actors & None (System-initiated process) \\
+\hline
+Description & Allows the system to identify and rank eligible employees for surge dispatch based on staffing requirements, professional qualifications, availability, workload, and other configured suitability criteria. \\
+\hline
+Preconditions & The target department and staffing requirements are provided. Relevant employee, shift, attendance, and professional license information is available in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item System receives the candidate search criteria.
+    \item System retrieves active employees who match the relevant staffing requirements.
+    \item System checks employee eligibility based on professional qualifications and availability constraints.
+    \item System evaluates relevant workload and suitability information.
+    \item System calculates suitability scores for eligible candidates.
+    \item System sorts candidates according to their ranking scores.
+    \item System returns the ranked candidate list.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No employees satisfy the eligibility conditions $\rightarrow$ system returns an empty candidate list.
+    \item Required employee information is unavailable $\rightarrow$ system processes the available information according to the configured rules.
+    \item Candidate evaluation fails $\rightarrow$ system reports an error.
+\end{enumerate} \\
+\hline
+Postconditions & A ranked list of eligible staff candidates is generated and made available to the requesting process. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-82: Create Surge Dispatch Session}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-82: Create Surge Dispatch Session} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Create Surge Dispatch Session \\
+\hline
+Actors & Department Head, HR Staff, Chief Nurse \\
+\hline
+Description & Allows authorized users to create a surge dispatch session to address staffing shortages in a target department. The session records the dispatch requirements and relevant candidate information when available. \\
+\hline
+Preconditions & The user has permission to create surge dispatch sessions. The target department and dispatch requirements are available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the Surge Dispatch Management module.
+    \item User selects Create Surge Dispatch Session.
+    \item System displays the dispatch session form.
+    \item User selects the target department and provides the dispatch details, including the alert level and staffing requirements.
+    \item User selects an eligible candidate if a recommendation is available.
+    \item User submits the dispatch session information.
+    \item System validates the submitted information.
+    \item System creates the dispatch session and records the relevant candidate information, if available.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required dispatch information is missing or invalid $\rightarrow$ system displays validation errors.
+    \item No recommended candidate is available $\rightarrow$ the system can still create a dispatch session without a selected candidate.
+    \item Creating the dispatch session fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & A new surge dispatch session is created and its initial status is recorded in the system. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-83: Resolve Surge Dispatch Session}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-83: Resolve Surge Dispatch Session} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Resolve Surge Dispatch Session \\
+\hline
+Actors & Department Head, HR Staff, Chief Nurse \\
+\hline
+Description & Allows authorized users to resolve an active surge dispatch session when the staffing situation has been addressed or the dispatch process is no longer required. \\
+\hline
+Preconditions & The user has permission to manage surge dispatch sessions. The selected dispatch session exists and is active. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item User accesses the active surge dispatch session.
+    \item User selects Resolve Surge Dispatch Session.
+    \item System displays the session details.
+    \item User reviews the dispatch information and provides resolution notes.
+    \item User confirms the resolution.
+    \item System updates the session status to resolved.
+    \item System records the resolution time, responsible user, and resolution notes.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Dispatch session does not exist $\rightarrow$ system displays an error message.
+    \item Dispatch session has already been resolved $\rightarrow$ system prevents the operation.
+    \item Required resolution information is invalid $\rightarrow$ system displays a validation message.
+    \item Resolving the session fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The surge dispatch session is marked as resolved, and its resolution information is recorded. \\
+\hline
+\end{longtable}
+
+\subsection{System Operating Management}
+
+
+\subsubsection{Use Case UC-84: View System Overview Dashboard}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-84: View System Overview Dashboard} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View System Overview Dashboard \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to view an overview of the system through summary statistics and relevant workforce information. \\
+\hline
+Preconditions & The administrator has successfully accessed the system and has permission to view the system overview. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects View System Overview Dashboard.
+    \item System retrieves the available overview statistics.
+    \item System displays the dashboard with relevant summary information.
+    \item Admin reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Overview data is unavailable $\rightarrow$ system displays an appropriate message.
+    \item Retrieving dashboard information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The system overview dashboard is displayed successfully. No system data is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-85: View User Account List}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-85: View User Account List} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View User Account List \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to view the list of user accounts registered in the system and review their account information and statuses. \\
+\hline
+Preconditions & Admin has successfully accessed the system and has permission to manage user accounts. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects View User Account List.
+    \item System retrieves all available user accounts.
+    \item System displays the account list, including relevant user information, assigned roles, and account statuses.
+    \item Admin reviews the displayed accounts.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No user accounts are available $\rightarrow$ system displays an empty list.
+    \item Retrieving account information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The user account list is displayed successfully. No account information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-86: Lock / Unlock User Account}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-86: Lock / Unlock User Account} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Lock / Unlock User Account \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to lock or unlock an existing user account to control its access to the system. \\
+\hline
+Preconditions & Admin has permission to manage user accounts. The target account exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the user account list.
+    \item Admin selects the account to manage.
+    \item System displays the current account information and status.
+    \item Admin chooses to lock or unlock the account.
+    \item Admin confirms the requested action.
+    \item System validates the request.
+    \item System updates the account's locked status.
+    \item System records the administrative action and displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Target account does not exist $\rightarrow$ system displays an error message.
+    \item Invalid account status is provided $\rightarrow$ system rejects the request.
+    \item Updating the account status fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected user account is locked or unlocked according to the administrator's request. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-87: Reset User Password}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-87: Reset User Password} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Reset User Password \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to reset the password of an existing user account when necessary. \\
+\hline
+Preconditions & Admin has permission to manage user accounts. The target account exists in the system. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the user account list.
+    \item Admin selects the account requiring a password reset.
+    \item Admin selects Reset User Password.
+    \item System displays the password reset form.
+    \item Admin enters the new password.
+    \item Admin submits the reset request.
+    \item System validates the new password.
+    \item System updates the account password securely.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Target account does not exist $\rightarrow$ system displays an error message.
+    \item New password is missing or invalid $\rightarrow$ system displays validation errors.
+    \item Password reset fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The selected user's password is reset successfully. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-88: View Audit Logs}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-88: View Audit Logs} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Audit Logs \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to review system audit logs to monitor administrative activities and track important account-related operations. \\
+\hline
+Preconditions & Admin has permission to access system audit logs. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects View Audit Logs.
+    \item Admin optionally specifies filtering criteria, such as date range or action type.
+    \item System retrieves the matching audit records.
+    \item System displays the audit logs, including the responsible user, action, timestamp, and relevant details.
+    \item Admin reviews the displayed records.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No audit records match the selected criteria $\rightarrow$ system displays an empty result message.
+    \item Invalid filtering criteria are provided $\rightarrow$ system displays a validation message.
+    \item Retrieving audit logs fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The requested audit logs are displayed successfully. No audit records are modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-89: View Roles \& Permissions}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-89: View Roles \& Permissions} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & View Roles \& Permissions \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to view the available system roles and their corresponding access permissions. \\
+\hline
+Preconditions & Admin has permission to access role and permission information. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects View Roles \& Permissions.
+    \item System retrieves the available system roles and their permission information.
+    \item System displays the role list and corresponding access permissions.
+    \item Admin reviews the displayed information.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item No roles are available $\rightarrow$ system displays an empty result message.
+    \item Retrieving role information fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The available roles and permissions are displayed successfully. No role or permission information is modified. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-90: Broadcast Hospital Announcement}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-90: Broadcast Hospital Announcement} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Broadcast Hospital Announcement \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to distribute hospital-wide announcements to employees through the system notification mechanism. \\
+\hline
+Preconditions & Admin has permission to broadcast announcements. The announcement content is available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects Broadcast Hospital Announcement.
+    \item System displays the announcement form.
+    \item Admin enters the announcement title and message.
+    \item Admin submits the announcement.
+    \item System validates the submitted information.
+    \item System creates and distributes the announcement notifications to the intended recipients.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required announcement information is missing $\rightarrow$ system displays validation errors.
+    \item Announcement content is invalid $\rightarrow$ system rejects the submission.
+    \item Distributing the announcement fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The hospital announcement is recorded and distributed through the system notification mechanism. \\
+\hline
+\end{longtable}
+
+\vspace{0.5cm}
+
+\subsubsection{Use Case UC-91: Onboard New Employee}
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\caption{Use Case UC-91: Onboard New Employee} \\
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Description} \\
+\hline
+\endhead
+Use Case & Onboard New Employee \\
+\hline
+Actors & Admin \\
+\hline
+Description & Allows administrators to register a new employee and create the corresponding user account with an assigned role and initial account information. \\
+\hline
+Preconditions & Admin has permission to onboard new employees. The required employee and account information is available. \\
+\hline
+Normal Flow &
+\begin{enumerate}
+    \item Admin accesses the System Operating Management module.
+    \item Admin selects Onboard New Employee.
+    \item System displays the employee onboarding form.
+    \item Admin enters the employee's personal and employment information.
+    \item Admin assigns the employee's department, position, and system role.
+    \item Admin submits the information.
+    \item System validates the submitted employee and account information.
+    \item System creates the employee record and corresponding user account.
+    \item System displays a confirmation message.
+\end{enumerate} \\
+\hline
+Alternative Flow &
+\begin{enumerate}
+    \item Required information is missing $\rightarrow$ system displays validation errors.
+    \item Employee or account information already exists $\rightarrow$ system displays an appropriate error message.
+    \item Invalid department, position, or role is provided $\rightarrow$ system rejects the submission.
+    \item Creating the employee record or account fails $\rightarrow$ system displays an error message.
+\end{enumerate} \\
+\hline
+Postconditions & The new employee record and corresponding user account are created successfully. \\
+\hline
+\end{longtable}
+\section{Detailed Database Design}
+
+\subsection{Database Entities}
+
+The Hospital HRMS database consists of 29 entities (tables), organized into nine logical groups according to their responsibilities in employee administration and hospital workforce operations. Each entity stores a specific category of information, while primary keys and foreign keys establish the connections required to maintain data consistency across the system.
+
+\subsubsection{Employee and Organization Entities}
+
+This group contains the core entities responsible for storing employee profiles and the hospital's organizational structure. The Employees entity stores personal, contact, and employment-related information, while Departments maintains information about the hospital's organizational units.
+
+\newpage
+\subsubsubsection{Employees}
+
+The Employees entity stores personal information, contact details, and employment-related information for each hospital staff member. It also records the employee's department, role, specialty, employment date, and current status.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Employees Entity}
+    \label{tab:employees_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\ \hline
+        employee\_code & VARCHAR, NOT NULL \\ \hline
+        first\_name & VARCHAR, NOT NULL \\ \hline
+        last\_name & VARCHAR, NOT NULL \\ \hline
+        email & VARCHAR, NOT NULL \\ \hline
+        phone & VARCHAR, NULL \\ \hline
+        avatar\_url & MEDIUMTEXT, NULL \\ \hline
+        dob & DATE, NULL \\ \hline
+        gender & ENUM, NOT NULL \\ \hline
+        marital\_status & ENUM, NOT NULL \\ \hline
+        national\_id & VARCHAR, NULL \\ \hline
+        nationality & VARCHAR, NOT NULL \\ \hline
+        personal\_email & VARCHAR, NULL \\ \hline
+        personal\_phone & VARCHAR, NULL \\ \hline
+        home\_phone & VARCHAR, NULL \\ \hline
+        home\_address & VARCHAR, NULL \\ \hline
+        district & VARCHAR, NULL \\ \hline
+        city\_province & VARCHAR, NULL \\ \hline
+        postal\_code & VARCHAR, NULL \\ \hline
+        work\_location & VARCHAR, NOT NULL \\ \hline
+        office\_location & VARCHAR, NOT NULL \\ \hline
+        department\_code & VARCHAR, FK, NULL \\ \hline
+        role & ENUM, NOT NULL \\ \hline
+        specialty & VARCHAR, NULL \\ \hline
+        hire\_date & DATE, NULL \\ \hline
+        status & ENUM, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Departments}
+
+The Departments entity stores information about the hospital's organizational units. It includes department identification, name, description, location, and operational status.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Departments Entity}
+    \label{tab:departments_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\ \hline
+        department\_code & VARCHAR, NOT NULL \\ \hline
+        name & VARCHAR, NOT NULL \\ \hline
+        description & TEXT, NULL \\ \hline
+        location & VARCHAR, NULL \\ \hline
+        status & ENUM, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Employment and Qualification Entities}
+
+This group maintains employee employment records, academic qualifications, medical licenses, specialized certifications, and commendation or disciplinary records. These entities provide structured storage for information related to employees' professional backgrounds and employment history.
+
+\subsubsubsection{Employment Contracts}
+
+The Employment Contracts entity stores employees' contractual information, including contract types, employment periods, job titles, base salaries, and contract statuses. It also maintains related contract files and additional notes.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Employment Contracts Entity}
+    \label{tab:employment_contracts_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        contract\_number & VARCHAR, NOT NULL \\ \hline
+        contract\_type & ENUM, NOT NULL \\ \hline
+        start\_date & DATE, NOT NULL \\ \hline
+        end\_date & DATE, NULL \\ \hline
+        job\_title & VARCHAR, NOT NULL \\ \hline
+        base\_salary & DECIMAL, NOT NULL \\ \hline
+        status & ENUM, NOT NULL \\ \hline
+        file\_url & VARCHAR, NULL \\ \hline
+        notes & TEXT, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Academic Degrees}
+
+The Academic Degrees entity records employees' educational qualifications, including degree levels, degree names, educational institutions, graduation years, and related academic documents.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Academic Degrees Entity}
+    \label{tab:academic_degrees_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        degree\_level & ENUM, NOT NULL \\ \hline
+        degree\_name & VARCHAR, NOT NULL \\ \hline
+        institution\_name & VARCHAR, NOT NULL \\ \hline
+        graduation\_year & INT, NOT NULL \\ \hline
+        classification & VARCHAR, NULL \\ \hline
+        degree\_number & VARCHAR, NULL \\ \hline
+        document\_url & VARCHAR, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Medical Licenses}
+
+The Medical Licenses entity stores information about employees' professional medical licenses, including license types, license numbers, issuing authorities, validity periods, and verification statuses. Supporting documents and notes can also be recorded.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Medical Licenses Entity}
+    \label{tab:medical_licenses_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\ \hline
+        employee\_id & INT, FK, UNSIGNED, NOT NULL \\ \hline
+        license\_type & VARCHAR, NOT NULL \\ \hline
+        license\_number & VARCHAR, NOT NULL \\ \hline
+        issuing\_authority & VARCHAR, NULL \\ \hline
+        issue\_date & DATE, NOT NULL \\ \hline
+        expiration\_date & DATE, NOT NULL \\ \hline
+        verification\_status & ENUM, NOT NULL \\ \hline
+        document\_url & VARCHAR, NULL \\ \hline
+        notes & TEXT, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Specialized Certifications}
+
+The Specialized Certifications entity maintains records of employees' professional certifications, including certificate names, issuing organizations, issue and expiration dates, certificate codes, and continuing medical education hours.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Specialized Certifications Entity}
+    \label{tab:specialized_certifications_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        certificate\_name & VARCHAR, NOT NULL \\ \hline
+        issuing\_organization & VARCHAR, NOT NULL \\ \hline
+        issue\_date & DATE, NOT NULL \\ \hline
+        expiration\_date & DATE, NULL \\ \hline
+        certificate\_code & VARCHAR, NULL \\ \hline
+        cme\_hours & INT, NOT NULL \\ \hline
+        document\_url & VARCHAR, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Commendations Disciplines}
+
+The Commendations Disciplines entity records employees' commendation and disciplinary decisions. It stores decision details, issuing authorities, titles, reasons, financial rewards or fines, and the effective periods of these records.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Commendations Disciplines Entity}
+    \label{tab:commendations_disciplines_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        record\_type & ENUM, NOT NULL \\ \hline
+        decision\_number & VARCHAR, NOT NULL \\ \hline
+        decision\_date & DATE, NOT NULL \\ \hline
+        signatory\_authority & VARCHAR, NOT NULL \\ \hline
+        title & VARCHAR, NOT NULL \\ \hline
+        reason & TEXT, NOT NULL \\ \hline
+        reward\_or\_fine\_amount & DECIMAL, NOT NULL \\ \hline
+        effective\_date & DATE, NOT NULL \\ \hline
+        expiration\_date & DATE, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Employee Documents and Contact Entities}
+
+This group manages supporting employee documents, emergency contact information, and social insurance records. The entities maintain additional information associated with employee profiles.
+
+\subsubsubsection{Documents}
+
+The Documents entity stores supporting documents associated with employee profiles. It maintains document names, types, file locations, and upload timestamps for document management.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Documents Entity}
+    \label{tab:documents_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        document\_name & VARCHAR, NOT NULL \\ \hline
+        document\_type & ENUM, NOT NULL \\ \hline
+        file\_url & VARCHAR, NOT NULL \\ \hline
+        uploaded\_at & TIMESTAMP, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Emergency Contacts}
+
+The Emergency Contacts entity stores contact information for individuals designated by employees as emergency contacts. It includes contact names, relationships, phone numbers, and contact priorities.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Emergency Contacts Entity}
+    \label{tab:emergency_contacts_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        contact\_name & VARCHAR, NOT NULL \\ \hline
+        relationship & VARCHAR, NOT NULL \\ \hline
+        phone\_number & VARCHAR, NOT NULL \\ \hline
+        priority & VARCHAR, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Social Insurances}
+
+The Social Insurances entity maintains employees' social and health insurance information. It records insurance identification numbers, the primary registered hospital, applicable insurance types, insurance salary, and record status.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Social Insurances Entity}
+    \label{tab:social_insurances_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        bhxh\_book\_number & VARCHAR, NOT NULL \\ \hline
+        bhyt\_card\_number & VARCHAR, NOT NULL \\ \hline
+        primary\_hospital\_name & VARCHAR, NOT NULL \\ \hline
+        has\_bhxh & TINYINT, NOT NULL \\ \hline
+        has\_bhyt & TINYINT, NOT NULL \\ \hline
+        has\_bhtn & TINYINT, NOT NULL \\ \hline
+        has\_occupational\_accident & TINYINT, NOT NULL \\ \hline
+        insurance\_salary & DECIMAL, NOT NULL \\ \hline
+        status & ENUM, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Scheduling and Attendance Entities}
+
+This group manages employee work schedules and attendance records. The Shifts entity stores shift assignments, working periods, and approval information, while Attendances records actual working-time information and attendance-related details.
+
+\newpage
+\subsubsubsection{Shifts}
+
+The Shifts entity stores employee shift assignments and scheduling information, including assigned departments, working periods, shift types, and approval statuses. It also maintains on-call arrangements and records details related to shift overruns, such as additional working time, reasons, and approval information.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Shifts Entity}
+    \label{tab:shifts_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        department\_code & VARCHAR, FK, NOT NULL \\ \hline
+        start\_time & DATETIME, NOT NULL \\ \hline
+        end\_time & DATETIME, NOT NULL \\ \hline
+        shift\_type & ENUM, NOT NULL \\ \hline
+        status & ENUM, NOT NULL \\ \hline
+        requires\_handover & TINYINT, NOT NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\ \hline
+        on\_call\_tier & ENUM, NOT NULL \\ \hline
+        team\_code & ENUM, NOT NULL \\ \hline
+        is\_24h\_on\_call & TINYINT, NOT NULL \\ \hline
+        approval\_status & ENUM, NOT NULL \\ \hline
+        submitted\_by & VARCHAR, NULL \\ \hline
+        approved\_by & VARCHAR, NULL \\ \hline
+        approved\_at & DATETIME, NULL \\ \hline
+        scheduled\_end\_time & DATETIME, NULL \\ \hline
+        is\_overrun & TINYINT, NOT NULL \\ \hline
+        overrun\_minutes & INT, NOT NULL \\ \hline
+        overrun\_reason & VARCHAR, NULL \\ \hline
+        clinical\_case\_ref & VARCHAR, NULL \\ \hline
+        overrun\_notes & TEXT, NULL \\ \hline
+        overrun\_approval\_status & ENUM, NOT NULL \\ \hline
+        overrun\_approved\_by & VARCHAR, NULL \\ \hline
+        overrun\_approved\_at & DATETIME, NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Attendances}
+
+The Attendances entity records employees' actual working-time information, including clock-in and clock-out times, clock-in methods, attendance statuses, and overtime minutes. It also stores handover notes and additional information related to shift overruns and their approval.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Attendances Entity}
+    \label{tab:attendances_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\ \hline
+        shift\_id & VARCHAR, FK, NULL \\ \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\ \hline
+        clock\_in\_time & DATETIME, NOT NULL \\ \hline
+        clock\_out\_time & DATETIME, NULL \\ \hline
+        clock\_in\_method & ENUM, NOT NULL \\ \hline
+        attendance\_status & ENUM, NOT NULL \\ \hline
+        overtime\_minutes & INT, NOT NULL \\ \hline
+        handover\_notes & TEXT, NULL \\ \hline
+        created\_at & TIMESTAMP, NOT NULL \\ \hline
+        updated\_at & TIMESTAMP, NOT NULL \\ \hline
+        overrun\_reason & VARCHAR, NULL \\ \hline
+        clinical\_case\_ref & VARCHAR, NULL \\ \hline
+        overrun\_approval\_status & ENUM, NOT NULL \\ \hline
+        overrun\_approved\_by & VARCHAR, NULL \\ \hline
+        overrun\_approved\_at & DATETIME, NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Task and Workforce Dispatch Entities}
+
+This group supports daily task assignments, department-level staff delegation, and emergency workforce dispatch activities. The entities record task ownership, delegation responsibilities, and dispatch requests initiated for hospital departments.
+
+\subsubsubsection{Daily Tasks}
+
+The Daily Tasks entity stores information about tasks assigned to hospital employees. It records task descriptions, assigned employees, the employees responsible for assigning tasks, associated shifts, task statuses, and due dates.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Daily Tasks Entity}
+    \label{tab:daily_tasks_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        title & VARCHAR, NOT NULL \\
+        \hline
+        description & TEXT, NULL \\
+        \hline
+        assigned\_to & VARCHAR, FK, NOT NULL \\
+        \hline
+        assigned\_by & VARCHAR, FK, NULL \\
+        \hline
+        shift\_id & VARCHAR, FK, NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        due\_date & DATETIME, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Department Roster Delegations}
+
+The Department Roster Delegations entity records staff delegation assignments within hospital departments. It stores the department, the delegated employee, the employee who assigns the delegation, additional notes, and the delegation's active status.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Department Roster Delegations Entity}
+    \label{tab:department_roster_delegations_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        department\_code & VARCHAR, FK, NOT NULL \\
+        \hline
+        delegated\_staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        assigned\_by & VARCHAR, FK, NOT NULL \\
+        \hline
+        notes & VARCHAR, NULL \\
+        \hline
+        is\_active & TINYINT, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Surge Dispatches}
+
+The Surge Dispatches entity manages emergency workforce dispatch requests initiated for hospital departments. It stores alert levels, dispatch reasons, clinical notes, initiating employees, dispatch statuses, and selected staff information. It also records candidate suitability scores, staff responses, acknowledgement and arrival information, and dispatch resolution details.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Surge Dispatches Entity}
+    \label{tab:surge_dispatches_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        department\_code & VARCHAR, FK, NOT NULL \\
+        \hline
+        alert\_level & ENUM, NOT NULL \\
+        \hline
+        reason & VARCHAR, NOT NULL \\
+        \hline
+        clinical\_notes & TEXT, NULL \\
+        \hline
+        initiated\_by & VARCHAR, FK, NOT NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        selected\_staff\_id & VARCHAR, NULL \\
+        \hline
+        phone\_contact & VARCHAR, NULL \\
+        \hline
+        suitability\_score & DECIMAL, NOT NULL \\
+        \hline
+        response\_status & ENUM, NOT NULL \\
+        \hline
+        rejection\_reason & VARCHAR, NULL \\
+        \hline
+        coordinator\_notes & VARCHAR, NULL \\
+        \hline
+        acknowledged\_at & DATETIME, NULL \\
+        \hline
+        estimated\_arrival\_minutes & INT, NULL \\
+        \hline
+        actual\_clock\_in\_time & DATETIME, NULL \\
+        \hline
+        candidates\_snapshot & JSON, NULL \\
+        \hline
+        resolved\_at & DATETIME, NULL \\
+        \hline
+        resolved\_by & VARCHAR, NULL \\
+        \hline
+        resolution\_notes & TEXT, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Shift Handover Entities}
+
+This group manages the transfer of operational information between outgoing and incoming shifts. Shift Handovers stores handover records and related documentation, while Handover Checklists maintains individual verification items associated with each handover.
+
+\newpage
+\subsubsubsection{Shift Handovers}
+
+The Shift Handovers entity stores records of information transferred between outgoing and incoming shifts. It includes references to the related shifts and employees, critical handover notes, acknowledgement status, documentation details, physical storage references, summary metrics, and department information.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Shift Handovers Entity}
+    \label{tab:shift_handovers_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        outgoing\_shift\_id & VARCHAR, FK, NULL \\
+        \hline
+        incoming\_shift\_id & VARCHAR, FK, NULL \\
+        \hline
+        critical\_notes & TEXT, NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        logged\_by & VARCHAR, FK, NOT NULL \\
+        \hline
+        acknowledged\_by & VARCHAR, FK, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        handover\_category & ENUM, NOT NULL \\
+        \hline
+        doc\_type & ENUM, NOT NULL \\
+        \hline
+        file\_url & MEDIUMTEXT, NULL \\
+        \hline
+        external\_link & VARCHAR, NULL \\
+        \hline
+        physical\_book\_name & VARCHAR, NULL \\
+        \hline
+        physical\_book\_page & VARCHAR, NULL \\
+        \hline
+        physical\_storage\_location & VARCHAR, NULL \\
+        \hline
+        summary\_metrics & VARCHAR, NULL \\
+        \hline
+        department\_code & VARCHAR, NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Handover Checklists}
+
+The Handover Checklists entity stores individual verification items associated with shift handover records. It records each checklist item's description and verification status, together with its corresponding handover reference.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Handover Checklists Entity}
+    \label{tab:handover_checklists_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        handover\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        item\_description & VARCHAR, NOT NULL \\
+        \hline
+        is\_verified & TINYINT, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Leave and Performance Entities}
+
+This group manages employee leave applications, leave entitlements, and monthly performance evaluation records. Leave Requests stores submitted leave applications, Leave Balances maintains annual leave information, and Monthly KPIs records employee performance indicators and evaluation results.
+
+\newpage
+\subsubsubsection{Leave Requests}
+
+The Leave Requests entity stores employee leave applications, including requested leave periods, leave types, application statuses, requested days, and reasons for leave.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Leave Requests Entity}
+    \label{tab:leave_requests_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        start\_date & DATE, NOT NULL \\
+        \hline
+        end\_date & DATE, NOT NULL \\
+        \hline
+        leave\_type & ENUM, NOT NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        day\_part & ENUM, NOT NULL \\
+        \hline
+        days\_requested & DECIMAL, NOT NULL \\
+        \hline
+        reason & TEXT, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Leave Balances}
+
+The Leave Balances entity maintains employee leave entitlements for each accrual year and leave type. It records the total allocated leave days and the number of days already used.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Leave Balances Entity}
+    \label{tab:leave_balances_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        accrual\_year & INT, NOT NULL \\
+        \hline
+        leave\_type & ENUM, NOT NULL \\
+        \hline
+        total\_days & DECIMAL, NOT NULL \\
+        \hline
+        used\_days & DECIMAL, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Monthly KPIs}
+
+The Monthly KPIs entity stores monthly performance evaluation records for hospital employees. It includes working targets and actual results, attendance and handover compliance rates, performance scores, disciplinary penalties, evaluation grades, evaluator information, and incident-related records.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Monthly KPIs Entity}
+    \label{tab:monthly_kpis_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        kpi\_month & VARCHAR, NOT NULL \\
+        \hline
+        target\_shifts & INT, NOT NULL \\
+        \hline
+        actual\_shifts & INT, NOT NULL \\
+        \hline
+        target\_hours & DECIMAL, NOT NULL \\
+        \hline
+        actual\_hours & DECIMAL, NOT NULL \\
+        \hline
+        on\_time\_attendance\_rate & DECIMAL, NOT NULL \\
+        \hline
+        handover\_compliance\_rate & DECIMAL, NOT NULL \\
+        \hline
+        clinical\_performance\_score & DECIMAL, NOT NULL \\
+        \hline
+        patient\_satisfaction\_score & DECIMAL, NOT NULL \\
+        \hline
+        disciplinary\_penalty\_points & DECIMAL, NOT NULL \\
+        \hline
+        total\_kpi\_score & DECIMAL, NOT NULL \\
+        \hline
+        kpi\_grade & ENUM, NOT NULL \\
+        \hline
+        evaluation\_notes & TEXT, NULL \\
+        \hline
+        evaluated\_by & VARCHAR, NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        score\_discipline & DECIMAL, NOT NULL \\
+        \hline
+        score\_task\_completion & DECIMAL, NOT NULL \\
+        \hline
+        score\_work\_quality & DECIMAL, NOT NULL \\
+        \hline
+        score\_communication & DECIMAL, NOT NULL \\
+        \hline
+        score\_competence & DECIMAL, NOT NULL \\
+        \hline
+        score\_innovation & DECIMAL, NOT NULL \\
+        \hline
+        incident\_cause & ENUM, NOT NULL \\
+        \hline
+        incident\_penalty\_points & DECIMAL, NOT NULL \\
+        \hline
+        incident\_notes & TEXT, NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Payroll and Compensation Entities}
+
+This group manages employee compensation information and payroll processing records. Pay Rates stores employee pay-rate information, Payment Elections maintains payment account preferences, Payroll Runs records payroll periods, and Pay Slips stores individual payroll results.
+
+\newpage
+\subsubsubsection{Pay Rates}
+
+The Pay Rates entity stores employee pay-rate information, including base hourly rates, tax tiers, and salary increment details. It also records the dates when salary information is updated and whether salary increment information is hidden.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Pay Rates Entity}
+    \label{tab:pay_rates_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        staff\_id & VARCHAR, PK/FK, NOT NULL \\
+        \hline
+        base\_hourly\_rate & DECIMAL, NOT NULL \\
+        \hline
+        tax\_tier & VARCHAR, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        last\_salary\_increment\_date & DATE, NULL \\
+        \hline
+        is\_salary\_increment\_hidden & TINYINT, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Payment Elections}
+
+The Payment Elections entity maintains employees' preferred payment account information. It stores bank details, account and routing numbers, and indicates whether an account is the employee's primary payment account.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Payment Elections Entity}
+    \label{tab:payment_elections_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        bank\_name & VARCHAR, NOT NULL \\
+        \hline
+        account\_number & VARCHAR, NOT NULL \\
+        \hline
+        routing\_number & VARCHAR, NOT NULL \\
+        \hline
+        is\_primary & TINYINT, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Payroll Runs}
+
+The Payroll Runs entity records payroll processing periods. It stores the start and end dates of each payroll period, its processing status, and the corresponding creation and update timestamps.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Payroll Runs Entity}
+    \label{tab:payroll_runs_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        start\_date & DATE, NOT NULL \\
+        \hline
+        end\_date & DATE, NOT NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage
+\subsubsubsection{Pay Slips}
+
+The Pay Slips entity stores individual payroll results for employees within a payroll run. It records base pay, additional allowances, overtime pay, deductions, net pay, payroll status, import source, and related notes.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Pay Slips Entity}
+    \label{tab:pay_slips_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        run\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        base\_pay & DECIMAL, NOT NULL \\
+        \hline
+        night\_differential & DECIMAL, NOT NULL \\
+        \hline
+        overtime\_pay & DECIMAL, NOT NULL \\
+        \hline
+        net\_pay & DECIMAL, NOT NULL \\
+        \hline
+        status & ENUM, NOT NULL \\
+        \hline
+        import\_source & ENUM, NOT NULL \\
+        \hline
+        notes & VARCHAR, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        on\_call\_allowance & DECIMAL, NOT NULL \\
+        \hline
+        surgery\_allowance & DECIMAL, NOT NULL \\
+        \hline
+        kpi\_bonus & DECIMAL, NOT NULL \\
+        \hline
+        social\_insurance & DECIMAL, NOT NULL \\
+        \hline
+        tax\_deductions & DECIMAL, NOT NULL \\
+        \hline
+        other\_deductions & DECIMAL, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{Access Control and System Record Entities}
+
+This group manages user accounts, role-based access control, notifications, and system activity records. Accounts stores login credentials and employee-role associations. Roles and Permissions define the access control structure, while Role Permissions links roles with their assigned permissions. Notifications and Audit Logs maintain communication and activity records.
+
+\subsubsubsection{Accounts}
+
+The Accounts entity stores user account information associated with hospital employees. It includes login credentials, role assignments, login timestamps, account lock status, and account creation and update timestamps.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Accounts Entity}
+    \label{tab:accounts_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        employee\_id & INT, FK, UNSIGNED, NOT NULL \\
+        \hline
+        username & VARCHAR, NOT NULL \\
+        \hline
+        role\_code & VARCHAR, FK, NOT NULL \\
+        \hline
+        password\_hash & VARCHAR, NOT NULL \\
+        \hline
+        last\_login & DATETIME, NULL \\
+        \hline
+        is\_locked & TINYINT, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Roles}
+
+The Roles entity defines the roles available in the system. It stores role identifiers, role codes, names, descriptions, and creation and update timestamps.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Roles Entity}
+    \label{tab:roles_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\
+        \hline
+        role\_code & VARCHAR, NOT NULL \\
+        \hline
+        name & VARCHAR, NOT NULL \\
+        \hline
+        description & TEXT, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Permissions}
+
+The Permissions entity stores the permissions available in the system. It records permission codes, associated modules, descriptions, and creation timestamps.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Permissions Entity}
+    \label{tab:permissions_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\
+        \hline
+        permission\_code & VARCHAR, NOT NULL \\
+        \hline
+        module & VARCHAR, NOT NULL \\
+        \hline
+        description & VARCHAR, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Role Permissions}
+
+The Role Permissions entity establishes the relationships between roles and permissions. Each record associates a role with a permission, supporting the system's role-based access control structure.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Role Permissions Entity}
+    \label{tab:role_permissions_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & INT, PK, UNSIGNED, NOT NULL \\
+        \hline
+        role\_id & INT, FK, UNSIGNED, NOT NULL \\
+        \hline
+        permission\_id & INT, FK, UNSIGNED, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\subsubsubsection{Notifications}
+
+The Notifications entity stores messages sent to hospital employees. It records notification titles, message contents, notification types, read statuses, and the timestamps associated with each notification.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Notifications Entity}
+    \label{tab:notifications_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        target\_staff\_id & VARCHAR, FK, NOT NULL \\
+        \hline
+        title & VARCHAR, NOT NULL \\
+        \hline
+        message & TEXT, NOT NULL \\
+        \hline
+        type & ENUM, NOT NULL \\
+        \hline
+        is\_read & TINYINT, NOT NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+        updated\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsubsection{Audit Logs}
+
+The Audit Logs entity maintains records of system activities. It stores information about the actor, performed actions, affected resources, previous and updated values, IP addresses, and activity timestamps.
+
+\begin{table}[H]
+    \centering
+    \caption{Attributes of the Audit Logs Entity}
+    \label{tab:audit_logs_attributes}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Attribute} & \textbf{Data Type / Constraint} \\
+        \hline
+        id & VARCHAR, PK, NOT NULL \\
+        \hline
+        actor\_id & VARCHAR, NOT NULL \\
+        \hline
+        actor\_name & VARCHAR, NULL \\
+        \hline
+        action & VARCHAR, NOT NULL \\
+        \hline
+        resource\_type & VARCHAR, NOT NULL \\
+        \hline
+        resource\_id & VARCHAR, NULL \\
+        \hline
+        old\_values & JSON, NULL \\
+        \hline
+        new\_values & JSON, NULL \\
+        \hline
+        ip\_address & VARCHAR, NULL \\
+        \hline
+        created\_at & TIMESTAMP, NOT NULL \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage
+\subsection{Entity Relationships}
+
+The database establishes relationships between entities through primary keys and foreign keys to maintain referential integrity. Most relationships follow a one-to-many (1:N) structure, in which one record in a referenced entity can be associated with multiple records in a referencing entity. The following table summarizes the foreign-key relationships defined in the database schema.
+
+\begin{table}[H]
+    \centering
+    \caption{Database Entity Relationships}
+    \label{tab:database_entity_relationships}
+    \small
+    \begin{tabular}{|p{0.32\textwidth}|p{0.32\textwidth}|p{0.20\textwidth}|}
+        \hline
+        \textbf{Referencing Entity} & \textbf{Referenced Entity} & \textbf{Relationship} \\
+        \hline
+        Academic Degrees & Employees & N:1 \\ \hline
+        Accounts & Employees & N:1 \\ \hline
+        Accounts & Roles & N:1 \\ \hline
+        Attendances & Shifts & N:1 \\ \hline
+        Attendances & Employees & N:1 \\ \hline
+        Commendations Disciplines & Employees & N:1 \\ \hline
+        Daily Tasks & Employees (assigned by) & N:1 \\ \hline
+        Daily Tasks & Employees (assigned to) & N:1 \\ \hline
+        Daily Tasks & Shifts & N:1 \\ \hline
+        Department Roster Delegations & Employees (assigner) & N:1 \\ \hline
+        Department Roster Delegations & Departments & N:1 \\ \hline
+        Department Roster Delegations & Employees (delegated staff) & N:1 \\ \hline
+        Documents & Employees & N:1 \\ \hline
+        Emergency Contacts & Employees & N:1 \\ \hline
+        Employees & Departments & N:1 \\ \hline
+        Employment Contracts & Employees & N:1 \\ \hline
+        Handover Checklists & Shift Handovers & N:1 \\ \hline
+        Leave Balances & Employees & N:1 \\ \hline
+        Leave Requests & Employees & N:1 \\ \hline
+        Medical Licenses & Employees & N:1 \\ \hline
+        Monthly KPIs & Employees & N:1 \\ \hline
+        Notifications & Employees & N:1 \\ \hline
+        Pay Rates & Employees & 1:1 \\ \hline
+        Pay Slips & Payroll Runs & N:1 \\ \hline
+        Pay Slips & Employees & N:1 \\ \hline
+        Payment Elections & Employees & N:1 \\ \hline
+        Role Permissions & Permissions & N:1 \\ \hline
+        Role Permissions & Roles & N:1 \\ \hline
+        Shift Handovers & Employees (acknowledged by) & N:1 \\ \hline
+        Shift Handovers & Shifts (incoming) & N:1 \\ \hline
+        Shift Handovers & Employees (logged by) & N:1 \\ \hline
+        Shift Handovers & Shifts (outgoing) & N:1 \\ \hline
+        Shifts & Departments & N:1 \\ \hline
+        Shifts & Employees & N:1 \\ \hline
+        Social Insurances & Employees & N:1 \\ \hline
+        Specialized Certifications & Employees & N:1 \\ \hline
+        Surge Dispatches & Departments & N:1 \\ \hline
+        Surge Dispatches & Employees (initiator) & N:1 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The Employees entity serves as the central reference for most employee-related records. It is connected to employment contracts, academic degrees, medical licenses, specialized certifications, commendation and disciplinary records, documents, emergency contacts, social insurance records, shifts, attendance records, leave requests, leave balances, monthly KPIs, payroll information, and notifications. These relationships allow the system to maintain employee information across different human resource management functions.\\
+
+The Departments entity is related to Employees, Shifts, Department Roster Delegations, and Surge Dispatches. These relationships associate personnel, scheduling activities, delegation records, and workforce dispatch requests with the corresponding hospital departments.\\
+
+The scheduling and operational entities establish additional relationships. Shifts are referenced by Attendances, Daily Tasks, and Shift Handovers. Shift Handovers also references Employees to identify the employees responsible for recording and acknowledging handover information. Handover Checklists references Shift Handovers to maintain individual checklist items for each handover record.\\
+
+The payroll entities are connected through Pay Slips, which references both Employees and Payroll Runs. This structure associates each employee's payroll result with the corresponding payroll processing period. Pay Rates maintains a one-to-one relationship with Employees, storing the pay-rate information associated with an employee.\\
+
+The access control structure uses Accounts to associate employees with system Roles. Roles and Permissions are connected through the Role Permissions entity, which implements a many-to-many relationship between them. This allows a role to be associated with multiple permissions, while a permission can also be assigned to multiple roles.\\

@@ -1,0 +1,371 @@
+\documentclass[12pt,a4paper]{report}
+% %\usepackage{vntex}
+% \usepackage[english,vietnamese]{babel}
+% %\usepackage[utf8]{inputenc}
+% \usepackage{mathptmx}[ptm]
+% %\usepackage[utf8]{inputenc}
+% %\usepackage[francais]{babel}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{etoolbox}
+
+
+\makeatletter
+\patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}
+\makeatother
+% Use fontspec for modern engines (XeLaTeX/LuaLaTeX)
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+\usepackage[vietnamese, english]{babel}
+\usepackage{pdflscape}
+\usepackage{a4wide,amssymb,epsfig,latexsym,array,hhline,fancyhdr}
+\usepackage[normalem]{ulem}
+%\usepackage{soul}
+\usepackage{float}
+\usepackage[makeroom]{cancel}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol,longtable,amscd}
+\usepackage{diagbox}%Make diagonal lines in tables
+\usepackage{booktabs}
+\usepackage{alltt}
+\usepackage[framemethod=tikz]{mdframed}% For highlighting paragraph backgrounds
+\usepackage{caption,subcaption}
+\usepackage{cite}
+\makeatletter
+\renewcommand\@cite[2]{\textsuperscript{#1\if@tempswa , #2\fi}}
+\makeatother
+\usepackage{lastpage}
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{graphicx}							% Standard graphics package
+\usepackage{array}
+\usepackage{tabularx, caption}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{graphics}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{tikz}
+
+\usetikzlibrary{arrows,snakes,backgrounds,calc}
+\usepackage[unicode]{hyperref}
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true} 
+\usepackage{listings}
+
+\usepackage{svg}
+%\usepackage{pstcol} 								% PSTricks with the standard color package
+
+\usepackage[normalem]{ulem}
+
+\newtheorem{theorem}{{\bf Định lý}}
+\newtheorem{property}{{\bf Tính chất}}
+\newtheorem{proposition}{{\bf Mệnh đề}}
+\newtheorem{corollary}[proposition]{{\bf Hệ quả}}
+\newtheorem{lemma}[proposition]{{\bf Bổ đề}}
+\theoremstyle{definition}
+\newtheorem{exer}{Bài toán}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+% Remove page number in contents page. 
+\addtocontents{lof}{\protect\thispagestyle{empty}}
+% Remove page number in list of figure page. 
+\addtocontents{lot}{\protect\thispagestyle{empty}}
+% Remove page number in list of table page. 
+\def\thesislayout{	% A4: 210 × 297
+	\geometry{
+		a4paper,
+		total={160mm,240mm},  % fix over page
+		left=30mm,
+		top=22mm,
+            right=20mm,
+            bottom=20mm,
+	}
+}
+\def\thesisheadlayout{	% A4: 210 × 297
+	\geometry{
+		a4paper,
+		total={160mm,240mm},  % fix over page
+		left=30mm,
+		top=10mm,
+	}
+}
+\thesislayout
+\lstset{
+language=R,
+basicstyle=\footnotesize\sffamily,
+commentstyle=\ttfamily\color{black},
+numbers=left,
+numberstyle=\ttfamily\color{black}\footnotesize,
+stepnumber=1,
+numbersep=5pt,
+backgroundcolor=\color{white},
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+frame=single,
+tabsize=2,
+captionpos=b,
+breaklines=true,
+breakatwhitespace=false,
+title=\lstname,
+escapeinside={},
+keywordstyle={},
+morekeywords={}
+}
+%\usepackage{fancyhdr}
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{} % clear all header fields
+\newif\ifAppendix
+\Appendixfalse
+\newif\ifFrontMatter
+\FrontMattertrue
+\renewcommand{\footruleskip}{1mm}
+
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=10mm, height=10mm]{Images/hcmut.png}}
+    %\put(0,-8){\epsfig{width=10mm,figure=hcmut.eps}}
+   \end{picture}&
+	%\includegraphics[width=8mm, height=8mm]{hcmut.png} & %
+	\begin{tabular}{l}
+		\textbf{  Ho Chi Minh City University of Technology  -Vietnam National University }\\
+		\textbf{ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
+	\end{tabular} 	
+ \end{tabular}
+}
+\fancyhead[R]{
+	\begin{tabular}{l}
+		\tiny \bf \\
+		\tiny \bf 
+	\end{tabular}  }
+\fancyfoot{} % clear all footer fields
+\fancyfoot[L]{\scriptsize  Graduation Thesis Capstone Project (CO4337) - Semester 261 (2026 - 2027)}
+\fancyfoot[R]{%
+    \scriptsize
+    \ifFrontMatter
+        \thepage
+    \else
+        \ifAppendix
+            Page \thepage
+        \else
+            Page \thepage/\pageref{MainLastPage}
+        \fi
+    \fi
+}
+
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+%%%
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+\makeatletter
+\newcounter {subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection .\@alph\c@subsubsubsection}
+\newcommand\subsubsubsection{\@startsection{subsubsubsection}{4}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\newcommand*\l@subsubsubsection{\@dottedtocline{3}{10.0em}{4.1em}}
+\newcommand*{\subsubsubsectionmark}[1]{}
+\makeatother
+
+\everymath{\color{black}}%make in-line maths symbols blue to read/check easily
+
+\sloppy
+\captionsetup[figure]{labelfont={small,bf},textfont={small,it},belowskip=6pt,aboveskip=6pt}
+%space remove between caption, figure, and text
+\captionsetup[table]{labelfont={small,bf},textfont={small,it},belowskip=-1pt,aboveskip=7pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\thesislayout
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width = 4pt] ($(current page.north west) + (0.4in,-0.5in)$) rectangle ($(current page.south east) + (-0.4in,0.5in)$);
+  \draw[line width=1.5pt]
+    ($ (current page.north west) + (0.45in,-0.55in) $)
+    rectangle
+    ($ (current page.south east) + (-0.45in,0.55in) $);
+\end{tikzpicture}
+
+\begin{center}
+\Large \textbf{VIETNAM NATIONAL UNIVERSITY} \\
+\vspace{0.2cm}
+\Large \textbf{HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY} \\
+\vspace{0.2cm}
+\Large \textbf{FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=4cm]{Images/hcmut.png}
+\end{center}
+\end{figure}
+
+\begin{center}
+{\bfseries \Large REPORT} \\[0.5cm]
+{\bfseries \Large GRADUATION THESIS
+CAPSTONE PROJECT- CO4337} \\
+{\bfseries \Large SEMESTER 261 - ACADEMIC YEAR 2026 - 2027} \\
+{\bfseries \Large DESIGN AND DEVELOPMENT OF A HUMAN RESOURCES \\
+MANAGEMENT SYSTEM WITH WORK PROCESS TRACKING \\
+FOR A HOSPITAL} \\[0.8cm]
+
+{\Large MAJOR: COMPUTER SCIENCE}
+\end{center}
+
+\vspace{0.3cm}
+% \begin{table}[h]
+% \begin{tabular}{rll}
+% \hspace{3 cm} &  \textbf{\Large EXAMINATION COMMITTEE:} {\Large}
+% \\
+% \\
+% \hspace{6 cm} &   \textbf{\Large SUPERVISOR:} {\Large }
+% \\
+% \\
+% \hspace{6 cm}  &   \textbf{\Large COMMITTEE SECRETARY:} {\Large }
+% \\
+% \\
+% % TKHĐ là THƯ KÝ HỘI ĐỒNG
+% \hspace{6 cm} &     \textbf{$\;$ $\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$$\;$ \Large ---o0o---}
+% \\
+% \\
+% \hspace{6 cm} &   \textbf{\Large Alumnus 1:} {\Large Trần Nguyễn Anh Khoa 2252364}
+% \\
+% \\
+% \hspace{6 cm}&   \textbf{\Large Alumnus 2:}  {\Large Phan Quang Minh  2252486}
+% \\
+% \\
+
+% \\
+% \\
+% \end{tabular}
+% \end{table}
+\vspace{0.2cm}
+\begin{center}
+    \begin{tabular}{r l}
+        \textbf{\Large COUNCIL} & {\Large : 1CC FOR COM{UTER SCIENCE}} \\[0.4cm]
+        \textbf{\Large INSTRUCTOR 1}    & {\Large : TRUONG TUAN ANH} \\[0.4cm]
+        \textbf{\Large INSTRUCTOR 2}    & {\Large : VU NGOC TU} \\[0.4cm]
+       
+        \multicolumn{2}{c}{\textbf{\Large ---o0o---}} \\[0.4cm]
+        \textbf{\Large STUDENT 1}          & {\Large : TRAN NGUYEN ANH KHOA - 2252364} \\[0.4cm]
+        \textbf{\Large STUDENT 2}                                 & {\Large : PHAN QUANG MINH - 2252486} \\
+    \end{tabular}
+\end{center}
+\vspace{0.5cm}
+\begin{center}
+{\Large HO CHI MINH CITY, NOV 2026 }
+\end{center}
+\end{titlepage}
+
+\begin{titlepage}
+    \begin{center}
+        \large \textbf{VIETNAM NATIONAL UNIVERSITY}\\
+        \large \textbf{HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY}\\
+        \large \textbf{FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
+
+        \vspace{1.5cm}
+
+        \includegraphics[width=3.5cm]{Images/hcmut.png}
+
+        \vspace{1cm}
+
+        {\large \textbf{GRADUATION THESIS}}\\[0.3cm]
+        {\large \textbf{CAPSTONE PROJECT -- CO4337}}\\[0.3cm]
+        {\large \textbf{SEMESTER 261 -- ACADEMIC YEAR 2026--2027}}
+
+        \vspace{1.2cm}
+
+        
+        \vspace{0.25cm}
+
+        {\large \textbf{DESIGN AND DEVELOPMENT OF A HUMAN RESOURCES}\\[0.15cm]
+        \textbf{MANAGEMENT SYSTEM WITH WORK PROCESS TRACKING}\\[0.15cm]
+        \textbf{FOR A HOSPITAL}}
+
+        \vspace{0.25cm}
+        
+
+        \vspace{1.2cm}
+
+        \begin{tabular}{r l}
+            \textbf{\large COUNCIL} & {\large : 2CC FOR SPECIALIZATION PROJECT} \\[0.3cm]
+            \textbf{\large INSTRUCTOR 1} & {\large : TRUONG TUAN ANH} \\[0.3cm]
+            \textbf{\large INSTRUCTOR 2} & {\large : VU NGOC TU} \\[0.3cm]
+            \multicolumn{2}{c}{\textbf{\large ---o0o---}} \\[0.3cm]
+            \textbf{\large STUDENT 1} & {\large : TRAN NGUYEN ANH KHOA - 2252364} \\[0.3cm]
+            \textbf{\large STUDENT 2} & {\large : PHAN QUANG MINH - 2252486}
+        \end{tabular}
+
+        \vfill
+
+        {\large HO CHI MINH CITY, 2026}
+    \end{center}
+\end{titlepage}
+\input{Contents/ins-signature}
+%\thispagestyle{empty}
+\newpage
+%%%%%%%%%%%%%%%%%INTRO%%%%%%%%%%%%%%%%%%%
+\pagenumbering{roman}
+\input{Intro/LoiCamOn}
+\input{Intro/LoiCamDoan}
+\input{Intro/TomTat}
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+\input{Intro/TuTomTat}
+
+\pagenumbering{arabic}
+\FrontMatterfalse
+
+%%%%%%%%%%%%%%%%%CONTENTS%%%%%%%%%%%%%%%%%%%
+\input{Contents/GioiThieu}
+\newpage
+\input{Contents/CoSoLyThuyet}
+\newpage
+\input{Contents/YeuCauHeThong}
+
+\input{Contents/DacTaChiTietCacUseCase}
+
+\input{Contents/PhanTichThietKeHeThong}
+
+\input{Contents/HienThuc}
+
+\input{Contents/KiemThuHeThong}
+\newpage
+\input{Contents/TrienKhai}
+\newpage
+\input{Contents/TongKet}
+%%%%%%%%%%%%%%%%%OUTRO%%%%%%%%%%%%%%%%%%%
+
+
+
+\include{Outro/TaiLieuThamKhao}
+\newpage
+
+
+\Appendixtrue
+\setcounter{page}{1}
+\renewcommand{\thepage}{A-\arabic{page}}
+\input{Outro/PhuLuc}
+
+\end{document}
+
+

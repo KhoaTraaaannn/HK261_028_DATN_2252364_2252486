@@ -1,0 +1,467 @@
+\chapter{System Requirements}
+
+\section{Stakeholders}
+
+The Hospital Human Resource Management System (HRMS) involves several stakeholder groups who participate in or are affected by hospital workforce administration and operational management. Each group has different responsibilities and expectations regarding the system.
+
+\subsection{Hospital Executive Leadership}
+
+Hospital executive leadership, including the Hospital Director and Vice Directors, is responsible for overseeing hospital-wide human resource activities and ensuring that workforce operations align with organizational policies.
+
+Their needs include:
+\begin{itemize}
+    \item Monitor overall workforce information and operational activities.
+    \item Review and approve important HR processes, including contracts, leave requests, and payroll.
+    \item Oversee workforce scheduling and staffing allocation.
+    \item Access relevant reports to support management decisions.
+\end{itemize}
+
+\subsection{Human Resources Department}
+
+The Human Resources Department is responsible for managing employee records and administrative HR processes. This group includes HR Managers, Heads of HR, and HR Staff.
+
+Their needs include:
+\begin{itemize}
+    \item Manage employee profiles, organizational information, and personnel documents.
+    \item Administer employment contracts, insurance records, and other HR-related information.
+    \item Process leave requests and manage employee leave balances.
+    \item Manage payroll preparation and related administrative procedures.
+    \item Maintain accurate and up-to-date employee records.
+\end{itemize}
+
+\subsection{Department and Clinical Supervisors}
+
+Department Heads, Chief Nurses, and other functional supervisors are responsible for coordinating workforce activities within their respective departments.
+
+Their needs include:
+\begin{itemize}
+    \item Manage and review employee work schedules.
+    \item Monitor attendance and workforce availability.
+    \item Coordinate shift handovers and daily work assignments.
+    \item Identify staffing shortages and coordinate employee dispatch when necessary.
+    \item Review employee performance and KPI results.
+\end{itemize}
+
+\subsection{Finance and Accounting Department}
+
+The Finance and Accounting Department is responsible for handling financial operations related to employee compensation and payroll processing.
+
+Their needs include:
+\begin{itemize}
+    \item Access relevant attendance and payroll information.
+    \item Import and process payroll data for accounting purposes.
+    \item Review salary details and related financial records.
+    \item Support accurate and consistent payroll processing.
+\end{itemize}
+
+\subsection{Hospital Employees}
+
+Hospital employees, including doctors, nurses, technicians, and other staff members, are the primary subjects of HR administration and users of operational features.
+
+Their needs include:
+\begin{itemize}
+    \item View and maintain their personal information.
+    \item Access work schedules and attendance records.
+    \item Submit leave requests and track their status.
+    \item View assigned tasks and participate in shift handover activities.
+    \item Receive notifications about relevant work and administrative updates.
+\end{itemize}
+
+\section{System Actors}
+
+Based on the system scope and implemented role-based access control, the system defines several actors representing users with different responsibilities in hospital workforce management.
+
+\subsection{Admin}
+
+The Admin represents the system administrator, corresponding to the SUPER\_ADMIN role. This actor is responsible for managing user accounts and controlling access to system functionalities.
+
+The Admin interacts with the system to:
+\begin{itemize}
+    \item Create, update, lock, and unlock user accounts.
+    \item Assign roles and manage user permissions.
+    \item Reset user passwords when necessary.
+    \item Monitor account-related activities and audit logs.
+\end{itemize}
+
+\subsection{HR Staff}
+
+The HR Staff represents personnel responsible for daily human resource administration. This actor interacts with the system to manage employee profiles, personnel documents, employment contracts, insurance records, leave requests, and other HR-related information.
+
+\subsection{Department Head}
+
+The Department Head represents the head of a hospital department, responsible for managing departmental employees and supervising activities within the assigned department.
+
+The Department Head interacts with the system to:
+\begin{itemize}
+    \item Review employee information and departmental workforce activities.
+    \item Manage and approve work schedules within the department where authorized.
+    \item Monitor employee attendance and workforce availability.
+    \item Evaluate employee performance through KPI-related functions.
+    \item Coordinate staffing activities and shift handovers within the department.
+\end{itemize}
+
+\subsection{Chief Nurse}
+
+The Chief Nurse represents the nursing supervisor responsible for overseeing nursing operations and coordinating nursing staff across the hospital.
+
+The Chief Nurse interacts with the system to:
+\begin{itemize}
+    \item Review and manage nursing staff schedules.
+    \item Monitor nursing staff attendance and availability.
+    \item Coordinate nursing shift handovers and daily activities.
+    \item Identify nursing staff shortages and coordinate employee dispatch.
+    \item Participate in nursing staff performance evaluation through KPI-related functions.
+\end{itemize}
+
+
+\subsection{Employee}
+
+The Employee represents hospital personnel, including doctors, nurses, technicians, and other staff members. This actor interacts with the system to manage personal information, view work schedules, record attendance, submit leave requests, access assigned tasks, and participate in shift handover activities.
+
+\section{User Story}
+\subsection{Admin User Stories}
+
+The following user stories describe the system administration needs of the Admin, who is responsible for managing user accounts and controlling access to the system.
+
+\begin{longtable}{|p{2cm}|p{12.5cm}|}
+\caption{Admin User Stories} \\
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endhead
+
+USA-01 & As an Admin, I want to create user accounts so that authorized personnel can access the system. \\
+\hline
+USA-02 & As an Admin, I want to update user account information so that account details remain accurate and up to date. \\
+\hline
+USA-03 & As an Admin, I want to lock and unlock user accounts so that access can be restricted or restored when necessary. \\
+\hline
+USA-04 & As an Admin, I want to assign roles and manage user permissions so that each user can access only the functionalities appropriate to their responsibilities. \\
+\hline
+USA-05 & As an Admin, I want to reset user passwords so that users can regain access when they forget their credentials or encounter account access issues. \\
+\hline
+USA-06 & As an Admin, I want to monitor account-related activities and audit logs so that I can review system access and administrative actions. \\
+\hline
+
+\end{longtable}
+
+\subsection{HR Staff User Stories}
+
+The following user stories describe the needs of HR Staff in managing employee information and carrying out daily human resource administration activities.
+
+\begin{longtable}{|p{2cm}|p{12.5cm}|}
+\caption{HR Staff User Stories} \\
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endhead
+
+USH-01 & As an HR Staff member, I want to view the employee list so that I can access an overview of hospital personnel. \\
+\hline
+USH-02 & As an HR Staff member, I want to view employee details so that I can review individual personnel information. \\
+\hline
+USH-03 & As an HR Staff member, I want to view full employee dossiers so that I can access comprehensive employee records. \\
+\hline
+USH-04 & As an HR Staff member, I want to create employee profiles so that new personnel can be registered in the system. \\
+\hline
+USH-05 & As an HR Staff member, I want to update employee profiles so that personnel information remains accurate and up to date. \\
+\hline
+USH-06 & As an HR Staff member, I want to view employee documents so that I can review the documents associated with each employee. \\
+\hline
+USH-07 & As an HR Staff member, I want to review employee documents so that submitted documents can be checked for validity and completeness. \\
+\hline
+USH-08 & As an HR Staff member, I want to approve or reject employee documents so that document verification results can be recorded. \\
+\hline
+USH-09 & As an HR Staff member, I want to manage departments so that the hospital's organizational structure can be maintained. \\
+\hline
+USH-10 & As an HR Staff member, I want to view shift schedules so that I can monitor workforce arrangements across departments. \\
+\hline
+USH-11 & As an HR Staff member, I want to create and manage shift schedules so that employee working arrangements can be organized. \\
+\hline
+USH-12 & As an HR Staff member, I want to view attendance records so that I can monitor employee attendance information. \\
+\hline
+USH-13 & As an HR Staff member, I want to view leave requests so that I can monitor employee absence requests. \\
+\hline
+USH-14 & As an HR Staff member, I want to manage employee leave balances so that available leave entitlements can be maintained. \\
+\hline
+USH-15 & As an HR Staff member, I want to manage payroll runs so that employee payroll processing can be administered. \\
+\hline
+USH-16 & As an HR Staff member, I want to manage employee pay rates so that compensation information can be maintained. \\
+\hline
+USH-17 & As an HR Staff member, I want to view employee pay slips so that I can review payroll information when necessary. \\
+\hline
+USH-18 & As an HR Staff member, I want to view employment contracts so that I can access employee contract information. \\
+\hline
+USH-19 & As an HR Staff member, I want to upload and update employment contracts so that employee contract records remain complete and current. \\
+\hline
+USH-20 & As an HR Staff member, I want to view and update employee insurance records so that insurance information can be maintained. \\
+\hline
+USH-21 & As an HR Staff member, I want to create and manage commendation and disciplinary records so that employee recognition and disciplinary information can be documented. \\
+\hline
+USH-22 & As an HR Staff member, I want to view monthly KPI results so that I can monitor employee performance information. \\
+\hline
+
+\end{longtable}
+
+\subsection{Department Head User Stories}
+
+The following user stories describe the needs of Department Heads in supervising departmental workforce activities, managing work schedules, and evaluating employee performance.
+
+\begin{longtable}{|p{2cm}|p{12.5cm}|}
+\caption{Department Head User Stories} \\
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endhead
+
+USDH-01 & As a Department Head, I want to view the employee list and employee details within my department so that I can review the personnel under my supervision. \\
+\hline
+USDH-02 & As a Department Head, I want to view departmental workforce information so that I can monitor the staffing situation within my department. \\
+\hline
+USDH-03 & As a Department Head, I want to view shift schedules so that I can monitor employee work assignments within my department. \\
+\hline
+USDH-04 & As a Department Head, I want to create and manage shift schedules so that work assignments can be organized according to departmental staffing needs. \\
+\hline
+USDH-05 & As a Department Head, I want to approve shift schedules so that proposed work arrangements can be reviewed before being finalized. \\
+\hline
+USDH-06 & As a Department Head, I want to review employee attendance records so that I can monitor attendance and identify workforce availability issues. \\
+\hline
+USDH-07 & As a Department Head, I want to review and approve leave requests so that employee absences can be managed without disrupting departmental operations. \\
+\hline
+USDH-08 & As a Department Head, I want to create and assign tasks to employees so that departmental work can be coordinated and tracked. \\
+\hline
+USDH-09 & As a Department Head, I want to monitor task progress so that I can follow up on assigned work and its completion status. \\
+\hline
+USDH-10 & As a Department Head, I want to review shift handover reports so that I can monitor the continuity of work between shifts. \\
+\hline
+USDH-11 & As a Department Head, I want to evaluate employee KPIs so that individual performance can be assessed based on work-related criteria. \\
+\hline
+USDH-12 & As a Department Head, I want to view monthly KPI results so that I can monitor employee performance over time. \\
+\hline
+USDH-13 & As a Department Head, I want to view commendation and disciplinary records so that I can consider relevant employee records when supervising personnel. \\
+\hline
+
+\end{longtable}
+
+\subsection{Chief Nurse User Stories}
+
+The following user stories describe the needs of the Chief Nurse in overseeing nursing workforce operations, coordinating staff schedules, and responding to staffing shortages across the hospital.
+
+\begin{longtable}{|p{2cm}|p{12.5cm}|}
+\caption{Chief Nurse User Stories} \\
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endhead
+
+USCN-01 & As a Chief Nurse, I want to view nursing staff information so that I can monitor the personnel under my operational supervision. \\
+\hline
+USCN-02 & As a Chief Nurse, I want to view nursing staff schedules so that I can monitor shift assignments across nursing departments. \\
+\hline
+USCN-03 & As a Chief Nurse, I want to manage department roster delegation so that scheduling responsibilities can be assigned to appropriate personnel. \\
+\hline
+USCN-04 & As a Chief Nurse, I want to monitor nursing staff attendance and availability so that I can identify potential staffing shortages. \\
+\hline
+USCN-05 & As a Chief Nurse, I want to coordinate emergency workforce dispatch so that departments facing unexpected staffing shortages can receive additional personnel. \\
+\hline
+USCN-06 & As a Chief Nurse, I want to review emergency dispatch activities so that I can monitor workforce allocation across departments. \\
+\hline
+USCN-07 & As a Chief Nurse, I want to view nursing shift handover information so that I can monitor continuity of nursing operations between shifts. \\
+\hline
+USCN-08 & As a Chief Nurse, I want to view monthly KPI results so that I can monitor nursing staff performance. \\
+\hline
+USCN-09 & As a Chief Nurse, I want to participate in nursing staff performance evaluation so that employee performance can be assessed within nursing operations. \\
+\hline
+
+\end{longtable}
+
+\subsection{Employee User Stories}
+
+The following user stories describe the needs of employees in accessing and maintaining their personal information, managing daily work activities, and viewing employment-related records through the system.
+
+\begin{longtable}{|p{2cm}|p{12.5cm}|}
+\caption{Employee User Stories} \\
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{User Story} \\
+\hline
+\endhead
+
+USE-01 & As an Employee, I want to view my employee profile so that I can review my personal and employment information. \\
+\hline
+USE-02 & As an Employee, I want to update my own profile so that my personal information remains accurate and up to date. \\
+\hline
+USE-03 & As an Employee, I want to manage my emergency contacts so that the hospital can access the appropriate contact information when necessary. \\
+\hline
+USE-04 & As an Employee, I want to upload my personal documents so that required employee records can be submitted and maintained in the system. \\
+\hline
+USE-05 & As an Employee, I want to view my submitted documents so that I can check the documents associated with my employee profile. \\
+\hline
+USE-06 & As an Employee, I want to view my assigned shift schedules so that I can know when I am expected to work. \\
+\hline
+USE-07 & As an Employee, I want to view shift details so that I can check the information related to my assigned shifts. \\
+\hline
+USE-08 & As an Employee, I want to clock in when starting work so that my attendance time can be recorded. \\
+\hline
+USE-09 & As an Employee, I want to clock out when finishing work so that my working time can be recorded. \\
+\hline
+USE-10 & As an Employee, I want to record a shift overrun so that additional working time beyond my scheduled shift can be reported. \\
+\hline
+USE-11 & As an Employee, I want to submit leave requests so that my requested absence can be reviewed by the responsible person. \\
+\hline
+USE-12 & As an Employee, I want to view my leave history so that I can track my previous leave requests and their statuses. \\
+\hline
+USE-13 & As an Employee, I want to view my leave balance so that I can check my remaining leave entitlement. \\
+\hline
+USE-14 & As an Employee, I want to view my pay slips so that I can review my salary and payroll information. \\
+\hline
+USE-15 & As an Employee, I want to view my pay rate so that I can understand the compensation rate applied to my work. \\
+\hline
+USE-16 & As an Employee, I want to add payment elections so that my payment preferences can be recorded in the system. \\
+\hline
+USE-17 & As an Employee, I want to view my payment elections so that I can review my recorded payment preferences. \\
+\hline
+USE-18 & As an Employee, I want to view my assigned tasks so that I can understand the work responsibilities assigned to me. \\
+\hline
+USE-19 & As an Employee, I want to view task details so that I can understand the requirements of each assigned task. \\
+\hline
+USE-20 & As an Employee, I want to update task status so that task progress can be communicated to the responsible person. \\
+\hline
+USE-21 & As an Employee, I want to create a handover report so that relevant work information can be communicated to the incoming shift. \\
+\hline
+USE-22 & As an Employee, I want to view handover reports so that I can review information recorded during shift transitions. \\
+\hline
+USE-23 & As an Employee, I want to update my handover report so that its information remains accurate before or during the handover process. \\
+\hline
+USE-24 & As an Employee, I want to acknowledge a handover so that the system can record that the incoming shift has received the handover information. \\
+\hline
+USE-25 & As an Employee, I want to view my employment contract so that I can review my employment terms and related information. \\
+\hline
+USE-26 & As an Employee, I want to view my insurance records so that I can check the insurance information maintained for me. \\
+\hline
+USE-27 & As an Employee, I want to view my commendation and disciplinary records so that I can review the records associated with my employment. \\
+\hline
+USE-28 & As an Employee, I want to view my personal KPI history so that I can track my performance evaluations over time. \\
+\hline
+
+\end{longtable}
+\section{Functional Requirements}
+
+The functional requirements define the main features and operations that the Hospital HRMS must provide to support human resource administration and workforce management.
+
+\begin{longtable}{|p{1cm}|p{3.2cm}|p{9.5cm}|}
+\caption{Functional Requirements}
+\label{tab:functional_requirements} \\
+
+\hline
+\textbf{ID} & \textbf{Category} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\multicolumn{3}{c}%
+{{\tablename\ \thetable{} -- Continued from previous page}} \\
+\hline
+\textbf{ID} & \textbf{Category} & \textbf{Description} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{3}{r}{{Continued on next page}} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+FR1 & Account Management & The system shall allow administrators to create, update, and manage user accounts. \\ \hline
+FR2 & Account Management & The system shall allow administrators to assign roles and control user access permissions. \\ \hline
+FR3 & Account Management & The system shall support account locking, unlocking, and password resetting. \\ \hline
+
+FR4 & Employee Management & The system shall store and manage employee profiles and personal information. \\ \hline
+FR5 & Employee Management & The system shall manage organizational information, including departments and positions. \\ \hline
+FR6 & Employee Management & The system shall allow authorized users to manage employee documents, qualifications, and professional records. \\ \hline
+
+FR7 & HR Administration & The system shall support the management of employment contracts and insurance records. \\ \hline
+FR8 & HR Administration & The system shall allow authorized users to manage employee commendations, disciplinary records, and salary increments. \\ \hline
+
+FR9 & Shift Management & The system shall allow authorized users to create and manage employee work schedules. \\ \hline
+FR10 & Shift Management & The system shall support recurring and batch shift scheduling. \\ \hline
+FR11 & Attendance Management & The system shall allow employees to record clock-in and clock-out times. \\ \hline
+FR12 & Attendance Management & The system shall maintain attendance records for authorized users to review. \\ \hline
+
+FR13 & Leave Management & The system shall allow employees to submit leave requests. \\ \hline
+FR14 & Leave Management & The system shall allow authorized users to review and process leave requests according to their permissions. \\ \hline
+FR15 & Leave Management & The system shall maintain employee leave balances and request histories. \\ \hline
+
+FR16 & Payroll Management & The system shall support payroll processing based on relevant employee and attendance information. \\ \hline
+FR17 & Payroll Management & The system shall allow authorized users to review payroll details, allowances, and deductions. \\ \hline
+FR18 & Payroll Management & The system shall support payroll data exchange with the accounting process. \\ \hline
+
+FR19 & Task Management & The system shall allow authorized users to create and assign daily tasks to employees. \\ \hline
+FR20 & Task Management & The system shall allow employees to view assigned tasks and update their progress. \\ \hline
+
+FR21 & Handover Management & The system shall allow employees to create and submit shift handover reports. \\ \hline
+FR22 & Handover Management & The system shall maintain handover information, including notes, checklists, and acknowledgment records. \\ \hline
+
+FR23 & Surge Dispatch Management & The system shall support the identification of staffing shortages and the recommendation of suitable employees for dispatch. \\ \hline
+FR24 & Surge Dispatch Management & The system shall allow authorized users to create and manage dispatch sessions and record dispatch results. \\ \hline
+
+FR25 & KPI Management & The system shall support the calculation and management of employee KPI evaluation records. \\ \hline
+FR26 & KPI Management & The system shall allow authorized evaluators to review and manage employee KPI results. \\ \hline
+
+FR27 & Notification Management & The system shall generate notifications related to relevant system activities and workflows. \\ \hline
+FR28 & Notification Management & The system shall allow users to view their notifications and mark them as read. \\ \hline
+
+\end{longtable}
+
+\section{Non-Functional Requirements}
+
+The non-functional requirements describe the quality attributes and constraints of the system, including performance, security, usability, reliability, and maintainability.
+
+\begin{table}[H]
+\centering
+\caption{Non-Functional Requirements}
+\small
+\begin{tabular}{|c|p{3.2cm}|p{8.8cm}|}
+\hline
+\textbf{ID} & \textbf{Category} & \textbf{Description} \\
+\hline
+
+NFR1 & Performance & The system shall process user requests and display relevant information within an acceptable response time under normal operating conditions. \\ \hline
+
+NFR2 & Security & The system shall enforce role-based access control to ensure that users can only access functionalities permitted by their roles. \\ \hline
+
+NFR3 & Data Protection & The system shall protect sensitive employee and payroll information from unauthorized access or modification. \\ \hline
+
+NFR4 & Usability & The system shall provide a consistent and intuitive user interface that supports users in performing their assigned tasks. \\ \hline
+
+NFR5 & Reliability & The system shall maintain data consistency and integrity when processing employee records and workforce-related transactions. \\ \hline
+
+NFR6 & Maintainability & The system shall use a modular structure that supports future maintenance and extension of its functionalities. \\ \hline
+
+\end{tabular}
+\label{tab:non_functional_requirements}
+\end{table}
